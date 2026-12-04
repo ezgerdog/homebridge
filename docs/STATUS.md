@@ -21,6 +21,7 @@ Phase 3.2 (static HTML screens) is replaced by designing each screen while it is
 | **R3 API foundation** | **Done** | `apps/api`: NestJS 12, Zod config, RFC 9457 errors, Zod validation pipe, health/readiness, Helmet, CORS, rate limit, pino logs with request ids, OpenAPI; 25 e2e tests; ADR-0005 |
 | **R4 Auth & profiles** | **Done** | `packages/shared` (Zod schemas), register / verify email / login / logout / password reset, server-side hashed sessions, CSRF origin guard, secure-by-default session guard, per-account lockout, student & host profiles with onboarding, universities endpoint; 31 new API tests + 18 schema tests; ADR-0006 |
 | **R5 Web app** | **Done** | `apps/web`: Next.js 16, next-intl EN/TR routing, landing, register, verify email, sign in, forgot/reset password, dashboard; runtime same-origin `/api` proxy; `TRUST_PROXY` in the API; 11 Playwright e2e tests with axe; ADR-0007 |
+| **Public demo** | **Live** | https://homebridge-ruby.vercel.app (Vercel) → API on Render → Supabase Postgres (schema `homebridge`, least-privilege role); `docs/DEPLOYMENT.md` |
 | R6 Onboarding wizard | Next | Student and host profile steps in the web app |
 
 Previous Phase 1 design files (`homebridge-design-doc.md`, `homebridge-landing.html`, `homebridge-cards.html`, `homebridge-dashboard.html`) were **not available** and have not been reviewed.

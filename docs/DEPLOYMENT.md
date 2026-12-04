@@ -40,8 +40,8 @@ API (Render):
 | Variable                 | Value                                   |
 | ------------------------ | --------------------------------------- |
 | `DATABASE_URL`           | pooler URL above (secret)               |
-| `CORS_ORIGINS`           | the Vercel URL, e.g. `https://….vercel.app` |
-| `WEB_BASE_URL`           | the same Vercel URL                     |
+| `CORS_ORIGINS`           | `https://homebridge-ruby.vercel.app` |
+| `WEB_BASE_URL`           | `https://homebridge-ruby.vercel.app` |
 | `TRUST_PROXY`            | `2` (Vercel proxy + Render load balancer) |
 | `DEMO_AUTO_VERIFY_EMAIL` | `true`                                  |
 
@@ -49,5 +49,5 @@ Web (Vercel):
 
 | Variable    | Value                                |
 | ----------- | ------------------------------------ |
-| `API_URL`   | the Render URL, e.g. `https://homebridge-api.onrender.com` |
+| `API_URL`   | `https://homebridge-api-2jrm.onrender.com` |
 | `DEMO_MODE` | `true`                               |

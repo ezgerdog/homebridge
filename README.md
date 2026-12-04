@@ -4,6 +4,10 @@
 
 The hard part of this product is not listing rooms. It is helping two strangers live together safely: explaining why they might fit, making expectations explicit, and making sure nothing changes without both people agreeing. This repository is built around that.
 
+**Live demo: [homebridge-ruby.vercel.app](https://homebridge-ruby.vercel.app)** · API docs: [Swagger](https://homebridge-api-2jrm.onrender.com/api/docs)
+
+> The demo runs on free tiers; the first request after a quiet period can take up to a minute while the API wakes up. No email is sent in the demo, so new accounts are treated as verified.
+
 > **Portfolio prototype, in active development.** There are no real users, partners or measured outcomes. All people, homes and universities in this repository are fictional.
 
 ## Highlights
