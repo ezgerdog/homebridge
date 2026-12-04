@@ -71,7 +71,7 @@ function pickDefined<T extends Record<string, number | null>>(
 }
 
 /** Collects `column = $n` assignments with parameters, so updates stay fully parameterized. */
-class UpdateBuilder {
+export class UpdateBuilder {
   readonly sets: string[] = [];
   readonly params: unknown[] = [];
 

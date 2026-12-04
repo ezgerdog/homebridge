@@ -28,6 +28,9 @@ services:
       # Demo only: no email is sent, so new accounts count as verified.
       - key: DEMO_AUTO_VERIFY_EMAIL
         value: 'true'
+      # Demo only: there is no moderator yet, so submitted listings are approved at once.
+      - key: DEMO_AUTO_APPROVE_LISTINGS
+        value: 'true'
       - key: API_DOCS_ENABLED
         value: 'true'
       - key: LOG_LEVEL

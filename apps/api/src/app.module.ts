@@ -12,6 +12,9 @@ import { SessionGuard } from './auth/session.guard.js';
 import { APP_CONFIG, type AppConfig } from './config/env.js';
 import { DatabaseModule } from './database/database.module.js';
 import { HealthController } from './health/health.controller.js';
+import { ListingsController } from './listings/listings.controller.js';
+import { ListingsRepository } from './listings/listings.repository.js';
+import { ListingsService } from './listings/listings.service.js';
 import { LogMailer, MAILER, type Mailer } from './mail/mailer.js';
 import { PhotoController } from './profiles/photo.controller.js';
 import { PhotoService } from './profiles/photo.service.js';
@@ -69,6 +72,7 @@ export class AppModule {
         AuthController,
         ProfilesController,
         PhotoController,
+        ListingsController,
         UniversitiesController,
       ],
       providers: [
@@ -82,6 +86,8 @@ export class AppModule {
         ProfilesRepository,
         ProfilesService,
         PhotoService,
+        ListingsRepository,
+        ListingsService,
         // Guards run in this order: reject foreign origins, then rate-limit, then authenticate.
         { provide: APP_GUARD, useClass: OriginGuard },
         { provide: APP_GUARD, useClass: ThrottlerGuard },

@@ -208,6 +208,11 @@ export function messageFor(code: string, te: (key: string) => string): string {
     'ORIGIN_NOT_ALLOWED',
     'UNAUTHENTICATED',
     'VALIDATION_FAILED',
+    'PROFILE_INCOMPLETE',
+    'LISTING_INCOMPLETE',
+    'LISTING_LOCKED',
+    'LISTING_NOT_FOUND',
+    'INVALID_TRANSITION',
   ];
   if (known.includes(code)) return te(code);
   if (code === 'NETWORK') return te('network');

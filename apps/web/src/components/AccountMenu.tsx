@@ -12,10 +12,13 @@ import { api } from '@/lib/api-client';
 export function AccountMenu({
   name,
   photoUrl,
+  matchesHref,
   labels,
 }: {
   name: string;
   photoUrl: string | null;
+  /** Students: their matches (search); hosts: their listings. */
+  matchesHref: '/search' | '/listings/mine';
   labels: {
     account: string;
     dashboard: string;
@@ -96,7 +99,7 @@ export function AccountMenu({
         <Link href="/onboarding" className="account-item">
           {labels.profile}
         </Link>
-        <Link href="/matches" className="account-item">
+        <Link href={matchesHref} className="account-item">
           {labels.matches}
         </Link>
         <Link href="/settings" className="account-item">

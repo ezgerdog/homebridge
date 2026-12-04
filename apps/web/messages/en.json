@@ -19,7 +19,9 @@
     "profile": "My profile",
     "account": "Account menu",
     "matches": "Matches",
-    "settings": "Settings"
+    "settings": "Settings",
+    "search": "Matches",
+    "myListings": "My listings"
   },
   "landing": {
     "heroLine1": "A room near campus.",
@@ -113,7 +115,7 @@
     "profileTitle": "Your profile",
     "profileComplete": "Your profile is complete.",
     "profileMissing": "Still needed before you can apply or receive applications:",
-    "nextSteps": "Listings, matches and applications arrive in the next releases.",
+    "nextSteps": "Applications and messaging arrive in the next release.",
     "fields": {
       "universityId": "University",
       "budget": "Monthly budget",
@@ -127,7 +129,13 @@
     "completeCta": "Complete your profile",
     "editCta": "Edit your profile",
     "profileDone": "Your profile is complete.",
-    "welcome": "Your profile is saved. Thank you!"
+    "welcome": "Your profile is saved. Thank you!",
+    "listingsTitle": "Your room listing",
+    "listingsBody": "Describe your room in a few short steps. Suitable students see it along with why you'd get on.",
+    "listingsCta": "My listings",
+    "searchTitle": "Homes that suit you",
+    "searchBody": "Hosts' listings are sorted by your profile answers, each with the reasons you might get on.",
+    "searchCta": "Browse homes"
   },
   "errors": {
     "generic": "Something went wrong on our side. Please try again.",
@@ -142,7 +150,11 @@
     "ORIGIN_NOT_ALLOWED": "This request was blocked for your security.",
     "UNAUTHENTICATED": "Please sign in.",
     "VALIDATION_FAILED": "Please fix the highlighted fields.",
-    "PROFILE_INCOMPLETE": "Some required answers are still missing."
+    "PROFILE_INCOMPLETE": "Some required answers are still missing.",
+    "LISTING_INCOMPLETE": "Fill in the missing details before publishing.",
+    "LISTING_LOCKED": "This listing can no longer be edited.",
+    "LISTING_NOT_FOUND": "Listing not found.",
+    "INVALID_TRANSITION": "That isn't possible in the listing's current state."
   },
   "fieldErrors": {
     "required": "This field is required.",
@@ -157,7 +169,11 @@
     "UNKNOWN_UNIVERSITY": "Choose a university from the list.",
     "LIFESTYLE_MIN": "Answer at least two of the first four questions.",
     "CATEGORY_REQUIRED": "Choose at least one kind of help, or choose companionship only.",
-    "DATE_IN_PAST": "Choose today or a later date."
+    "DATE_IN_PAST": "Choose today or a later date.",
+    "DEPOSIT_TOO_HIGH": "The deposit can be at most three months' rent.",
+    "END_BEFORE_START": "The end date can't be before the start date.",
+    "MAX_BELOW_MIN": "The longest stay can't be shorter than the shortest.",
+    "DUPLICATE_RULE": "Choose each rule once."
   },
   "onboarding": {
     "title": "Your profile",
@@ -398,7 +414,8 @@
     "hostBody": "Once you publish your room, compatible students will appear here with the reasons you'd fit.",
     "soon": "Matching opens in an upcoming release.",
     "completeFirst": "Complete your profile first",
-    "profileDone": "Your profile is ready for matching."
+    "profileDone": "Your profile is ready for matching.",
+    "hostRedirect": "My listings"
   },
   "settings": {
     "title": "Settings",
@@ -414,5 +431,313 @@
     "passwordBody": "To change your password, request a reset link.",
     "passwordCta": "Request a reset link",
     "demoNote": "In this demo no emails are sent."
+  },
+  "listing": {
+    "newTitle": "New room listing",
+    "steps": {
+      "room": "Room and home",
+      "costs": "Rent and dates",
+      "household": "Daily life at home",
+      "help": "Help you'd like",
+      "review": "Check and publish"
+    },
+    "publish": "Publish listing",
+    "publishing": "Publishing…",
+    "saveDraft": "Save and continue later",
+    "f": {
+      "title": "Listing title",
+      "titleHint": "Short and clear. For example: Quiet, bright room in Moda.",
+      "district": "District",
+      "districtPlaceholder": "Choose a district",
+      "districtHint": "Only the district is shown. Your exact address is never shared.",
+      "roomType": "Room type",
+      "features": "Room",
+      "privateBathroom": "The room has its own bathroom",
+      "furnished": "The room is furnished",
+      "kitchenAccess": "The student can use the kitchen",
+      "amenities": "What does the home have?",
+      "accessibility": "Accessibility",
+      "description": "Describe the room and the home",
+      "descriptionHint": "What is the room like, how are transport links, what is the home like? 20 to 2000 characters.",
+      "rent": "Monthly rent (TRY)",
+      "utilitiesIncluded": "Bills are included in the rent",
+      "utilitiesEstimate": "Estimated monthly bills (TRY)",
+      "utilitiesHint": "The student's share of electricity, water, gas and internet.",
+      "otherCharges": "Other monthly charges (TRY)",
+      "otherHint": "Leave at 0 if the student pays nothing else.",
+      "deposit": "Deposit (TRY)",
+      "depositHint": "The legal maximum is three months' rent.",
+      "availableFrom": "From when is the room free?",
+      "availableTo": "Until",
+      "availableToHint": "Leave empty if there is no end date.",
+      "minMonths": "Shortest stay (months)",
+      "maxMonths": "Longest stay (months)",
+      "maxMonthsHint": "Leave empty if there is no limit.",
+      "total": "Monthly total for the student: {amount}",
+      "householdIntro": "There are no right or wrong answers. Describe daily life in your home; it is compared with students' answers. Answer at least two of the first four questions.",
+      "smoking": "Smoking at home",
+      "pets": "There are pets at home",
+      "rulesLegend": "House rules",
+      "rulesHint": "Students who don't accept a \"must have\" rule won't see your listing. \"Preference\" rules affect the match but exclude no one.",
+      "hoursLegend": "How many hours of help a week would you like?",
+      "categoriesLegend": "Help with what?",
+      "categoriesHint": "If you chose hours, tick at least one.",
+      "notCare": "Porchlight is not a care service. Personal care, medical tasks, overnight care and handling money can't be requested."
+    },
+    "likert": {
+      "sleepSchedule": {
+        "q": "When does the household usually go to sleep?",
+        "low": "Early, before 22:00",
+        "high": "Late, after 01:00"
+      },
+      "noiseLevel": {
+        "q": "How quiet is the home?",
+        "low": "Very quiet",
+        "high": "Lively"
+      },
+      "guestFrequency": {
+        "q": "How often do guests come over?",
+        "low": "Rarely",
+        "high": "Several times a week"
+      },
+      "tidiness": {
+        "q": "How tidy are shared spaces kept?",
+        "low": "Relaxed",
+        "high": "Very tidy"
+      },
+      "interactionLevel": {
+        "q": "How much time would you like to spend with the student?",
+        "low": "Mostly our own lives",
+        "high": "A lot"
+      },
+      "sharedMeals": {
+        "q": "Would you like to share meals?",
+        "low": "Rarely",
+        "high": "Often"
+      }
+    },
+    "ruleMode": {
+      "off": "No",
+      "soft": "Preference",
+      "must": "Must have"
+    },
+    "smoking": {
+      "NONE": "No smoking at home",
+      "OUTSIDE": "Smoking on the balcony or outside",
+      "INSIDE": "Smoking indoors"
+    },
+    "roomType": {
+      "SINGLE_ROOM": "Single room",
+      "DOUBLE_ROOM": "Large room",
+      "ROOM_WITH_LIVING_AREA": "Room with a sitting area"
+    },
+    "amenity": {
+      "WIFI": "Internet",
+      "WASHING_MACHINE": "Washing machine",
+      "DISHWASHER": "Dishwasher",
+      "HEATING": "Heating",
+      "AIR_CONDITIONING": "Air conditioning",
+      "DESK": "Desk",
+      "BALCONY": "Balcony",
+      "ELEVATOR": "Lift"
+    },
+    "access": {
+      "STEP_FREE_ENTRANCE": "Step-free entrance",
+      "ELEVATOR_ACCESS": "Lift access",
+      "GROUND_FLOOR_ROOM": "Ground-floor room",
+      "GRAB_RAILS": "Grab rails",
+      "WIDE_DOORWAYS": "Wide doorways"
+    },
+    "hours": {
+      "none": "No help needed",
+      "noneDesc": "Someone at home and an occasional chat is enough.",
+      "n": "{hours} hours a week"
+    },
+    "status": {
+      "DRAFT": "Draft",
+      "PENDING_REVIEW": "In review",
+      "PUBLISHED": "Published",
+      "PAUSED": "Paused",
+      "REJECTED": "Needs changes",
+      "RESERVED": "Reserved",
+      "OCCUPIED": "Occupied",
+      "ARCHIVED": "Removed"
+    },
+    "review": {
+      "intro": "Check your listing. You can still change it after publishing.",
+      "missing": "Needed before publishing:",
+      "ready": "Everything required is filled in.",
+      "demoNote": "In this demo, listings go live without review. In real use a coordinator checks them first.",
+      "hostProfileFirst": "Complete your profile before publishing a listing.",
+      "hostProfileCta": "Complete my profile"
+    },
+    "missingField": {
+      "rentMonthly": "Monthly rent",
+      "availableFrom": "The date the room is free",
+      "description": "A description of at least 20 characters",
+      "householdLifestyle": "Daily life at home (at least two of the first four questions)",
+      "availableTo": "An end date that isn't in the past"
+    },
+    "summary": {
+      "title": "Title",
+      "district": "District",
+      "roomType": "Room type",
+      "features": "Room",
+      "amenities": "At home",
+      "description": "Description",
+      "cost": "Monthly total",
+      "deposit": "Deposit",
+      "dates": "Dates",
+      "household": "Daily life",
+      "smoking": "Smoking",
+      "pets": "Pets",
+      "rules": "House rules",
+      "help": "Help"
+    },
+    "value": {
+      "yes": "Yes",
+      "no": "No",
+      "fromTo": "{from} – {to}",
+      "from": "From {from}",
+      "months": "{min}–{max} months",
+      "minMonths": "At least {min} months",
+      "answered": "{count} of 6 questions answered"
+    },
+    "mine": {
+      "title": "My listings",
+      "lead": "Describe your room, and suitable students will see it along with why you'd get on.",
+      "new": "Create a listing",
+      "empty": "You don't have a listing yet.",
+      "edit": "Edit",
+      "continue": "Continue",
+      "preview": "Preview",
+      "pause": "Pause",
+      "resume": "Publish again",
+      "archive": "Remove",
+      "archiveConfirm": "Remove this listing? This can't be undone.",
+      "publishedNote": "Published. Suitable students see it in their search.",
+      "pendingNote": "Waiting for a coordinator's approval.",
+      "pausedNote": "Paused. Students can't see it right now.",
+      "draftNote": "Not published yet.",
+      "perMonth": "{amount} / month",
+      "saved": "Listing updated.",
+      "published": "Your listing is live."
+    }
+  },
+  "search": {
+    "title": "Homes that suit you",
+    "lead": "Sorted using your profile answers. Each listing shows why you might get on.",
+    "filters": "Filters",
+    "district": "District",
+    "anyDistrict": "All districts",
+    "maxPrice": "Maximum monthly total (TRY)",
+    "maxHours": "Weekly help",
+    "anyHours": "Any",
+    "noHelp": "No help asked",
+    "upTo": "Up to {hours} hours",
+    "roomType": "Room type",
+    "anyRoom": "Any",
+    "privateBathroom": "Own bathroom",
+    "sort": "Sort by",
+    "sortBest": "Best match",
+    "sortPrice": "Lowest price",
+    "sortNewest": "Newest",
+    "apply": "Show results",
+    "clear": "Clear filters",
+    "count": "{count, plural, =0 {No suitable homes found} one {# home found} other {# homes found}}",
+    "hidden": "{count, plural, one {# listing is} other {# listings are}} hidden because they conflict with your must-haves ({reasons}).",
+    "profileIncomplete": "Complete your profile to see how well each home suits you. For now, listings are sorted newest first.",
+    "completeCta": "Complete your profile",
+    "empty": "No suitable homes with these filters. Try loosening them.",
+    "hostNote": "Search is for students. You can manage your listings here.",
+    "card": {
+      "perMonth": "{amount} / month",
+      "utilitiesIncluded": "bills included",
+      "utilitiesEstimated": "including estimated bills",
+      "distance": "About {km} km from your university",
+      "help": "{hours} hours of help a week",
+      "noHelp": "No tasks, companionship only",
+      "from": "From {date}",
+      "demo": "Example listing",
+      "host": "Host: {name}",
+      "privateBathroom": "Own bathroom"
+    },
+    "band": {
+      "STRONG": "Strong match",
+      "GOOD": "Good match",
+      "MODERATE": "Moderate match",
+      "LIMITED": "Limited match",
+      "INSUFFICIENT_INFORMATION": "Not enough information"
+    },
+    "reason": {
+      "LIFESTYLE_SIMILAR": "Your daily routines are similar",
+      "LIFESTYLE_ITEM_DIFFERS": "You differ on {item}",
+      "SOCIAL_EXPECTATIONS_ALIGNED": "You expect similar amounts of time together",
+      "SOCIAL_ITEM_DIFFERS": "Different expectations about {item}",
+      "COMPANIONSHIP_ONLY": "No tasks, companionship only",
+      "ASSISTANCE_COMFORTABLE": "{requested} hours of help asked, within your {offered}",
+      "ASSISTANCE_AT_CAPACITY": "{requested} hours of help asked, at your limit",
+      "HOUSE_RULES_ACCEPTED": "You accept the house rules",
+      "HOUSE_RULES_NOT_ACCEPTED": "You haven't accepted some house rules",
+      "BUDGET_WITHIN": "{headroom} under your budget",
+      "BUDGET_ABOVE": "{difference} over your budget",
+      "COMMUTE_WITHIN_PREFERENCE": "About {estimatedMinutes} minutes to campus, within your preference",
+      "COMMUTE_LONGER": "About {estimatedMinutes} minutes to campus; you preferred {preferredMinutes}",
+      "DURATION_FULLY_COVERED": "Fits the length of stay you want",
+      "DURATION_PARTIAL": "Covers {monthsCovered} months of the stay you want",
+      "BUDGET_EXACT": "Exactly your budget"
+    },
+    "item": {
+      "sleepSchedule": "sleeping hours",
+      "noiseLevel": "noise",
+      "guestFrequency": "guests",
+      "tidiness": "tidiness",
+      "interactionLevel": "time together",
+      "sharedMeals": "shared meals"
+    },
+    "ineligible": {
+      "LISTING_NOT_AVAILABLE": "the listing isn't published",
+      "DATES_DO_NOT_OVERLAP": "dates",
+      "ASSISTANCE_HOURS_EXCEEDED": "help hours",
+      "ASSISTANCE_CATEGORY_NOT_OFFERED": "type of help",
+      "SMOKING_CONFLICT": "smoking",
+      "PETS_CONFLICT": "pets",
+      "OVER_MANDATORY_BUDGET": "firm budget",
+      "MANDATORY_RULE_NOT_ACCEPTED": "a must-have house rule",
+      "HOUSEMATE_PREFERENCE": "housemate preference"
+    }
+  },
+  "detail": {
+    "back": "Back to search",
+    "backMine": "Back to my listings",
+    "cost": "Monthly cost",
+    "rent": "Rent",
+    "utilities": "Bills (estimated)",
+    "utilitiesIncluded": "Included in rent",
+    "other": "Other charges",
+    "total": "Total",
+    "deposit": "Deposit",
+    "room": "Room and home",
+    "household": "Daily life at home",
+    "help": "Help asked",
+    "rules": "House rules",
+    "ruleMust": "must have",
+    "ruleSoft": "preference",
+    "noRules": "No house rules listed.",
+    "host": "Host",
+    "languages": "Languages",
+    "availability": "Dates",
+    "match": "Your match",
+    "whyFit": "Why you might get on",
+    "differences": "Worth talking about when you meet",
+    "ineligible": "This listing doesn't suit you:",
+    "notScored": "Complete your profile to see how well this home suits you.",
+    "apply": "Apply",
+    "applySoon": "Applications and messages open in the next release.",
+    "locationNote": "The exact address is shared once you've met.",
+    "hostPreview": "Preview of what students see. The match is worked out separately for each student.",
+    "noSmoking": "No smoking at home",
+    "petsYes": "There are pets at home",
+    "petsNo": "No pets at home"
   }
 }

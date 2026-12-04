@@ -15,6 +15,10 @@ export interface WizardShellProps {
   onBack: () => void;
   onSubmit: (mode: 'next' | 'later') => void;
   children: ReactNode;
+  /** Overrides the last-step and "later" button texts (e.g. the listing form). */
+  labels?: { finish: string; finishing: string; later: string };
+  /** Content above the step heading, e.g. a page-level title. */
+  eyebrow?: string;
 }
 
 /**
@@ -31,6 +35,8 @@ export function WizardShell({
   onBack,
   onSubmit,
   children,
+  labels,
+  eyebrow,
 }: WizardShellProps) {
   const t = useTranslations('onboarding');
   const heading = useRef<HTMLHeadingElement>(null);
@@ -61,6 +67,7 @@ export function WizardShell({
         noValidate
         aria-labelledby="step-title"
       >
+        {eyebrow && <p className="wizard-eyebrow muted">{eyebrow}</p>}
         <div className="stepper">
           <p className="step-label">
             <span className="muted">
@@ -80,7 +87,13 @@ export function WizardShell({
         {children}
         <div className="wizard-actions">
           <button type="submit" value="next" className="btn btn-primary" disabled={busy}>
-            {busy ? (isLast ? t('finishing') : t('saving')) : isLast ? t('finish') : t('continue')}
+            {busy
+              ? isLast
+                ? (labels?.finishing ?? t('finishing'))
+                : t('saving')
+              : isLast
+                ? (labels?.finish ?? t('finish'))
+                : t('continue')}
           </button>
           {index > 0 && (
             <button type="button" className="btn btn-secondary" onClick={onBack} disabled={busy}>
@@ -89,7 +102,7 @@ export function WizardShell({
           )}
           {!isLast && (
             <button type="submit" value="later" className="btn btn-ghost" disabled={busy}>
-              {t('later')}
+              {labels?.later ?? t('later')}
             </button>
           )}
         </div>

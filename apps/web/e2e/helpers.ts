@@ -74,3 +74,30 @@ export async function signUpAndSignIn(
   await expect(page).toHaveURL(new RegExp(`/${opts.locale}/dashboard$`));
   return email;
 }
+
+/** Fills a profile through the API from inside the signed-in page (the UI is covered elsewhere). */
+export async function completeProfile(
+  page: Page,
+  role: 'STUDENT' | 'HOST',
+  profile: Record<string, unknown>,
+): Promise<void> {
+  const statuses = await page.evaluate(
+    async ({ role, profile }) => {
+      const universities = (await (await fetch('/api/v1/universities')).json()) as { id: string }[];
+      const body = role === 'STUDENT' ? { universityId: universities[0]?.id, ...profile } : profile;
+      const patch = await fetch(`/api/v1/profiles/me/${role === 'HOST' ? 'host' : 'student'}`, {
+        method: 'PATCH',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(body),
+      });
+      const done = await fetch('/api/v1/profiles/me/complete-onboarding', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: '{}',
+      });
+      return [patch.status, done.status];
+    },
+    { role, profile },
+  );
+  expect(statuses).toEqual([200, 200]);
+}

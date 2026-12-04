@@ -19,7 +19,9 @@
     "profile": "Profilim",
     "account": "Hesap menüsü",
     "matches": "Eşleşmeler",
-    "settings": "Ayarlar"
+    "settings": "Ayarlar",
+    "search": "Eşleşmeler",
+    "myListings": "İlanlarım"
   },
   "landing": {
     "heroLine1": "Kampüse yakın bir oda.",
@@ -113,7 +115,7 @@
     "profileTitle": "Profilin",
     "profileComplete": "Profilin tamam.",
     "profileMissing": "Başvuru yapabilmen ya da başvuru alabilmen için gerekenler:",
-    "nextSteps": "İlanlar, eşleşmeler ve başvurular sonraki sürümlerde geliyor.",
+    "nextSteps": "Başvuru ve mesajlaşma bir sonraki sürümde geliyor.",
     "fields": {
       "universityId": "Üniversite",
       "budget": "Aylık bütçe",
@@ -127,7 +129,13 @@
     "completeCta": "Profilini tamamla",
     "editCta": "Profilini düzenle",
     "profileDone": "Profilin tamam.",
-    "welcome": "Profilin kaydedildi. Teşekkürler!"
+    "welcome": "Profilin kaydedildi. Teşekkürler!",
+    "listingsTitle": "Oda ilanınız",
+    "listingsBody": "Odanızı birkaç kısa adımda anlatın. Uygun öğrenciler ilanınızı neden uyumlu olduklarıyla birlikte görür.",
+    "listingsCta": "İlanlarım",
+    "searchTitle": "Sana uygun evler",
+    "searchBody": "Ev sahiplerinin ilanları, profilindeki cevaplara göre sıralanır ve her birinde neden uyumlu olduğunuz yazar.",
+    "searchCta": "Evlere bak"
   },
   "errors": {
     "generic": "Bizim tarafımızda bir sorun oluştu. Lütfen tekrar dene.",
@@ -142,7 +150,11 @@
     "ORIGIN_NOT_ALLOWED": "Bu istek güvenliğin için engellendi.",
     "UNAUTHENTICATED": "Lütfen giriş yap.",
     "VALIDATION_FAILED": "Lütfen işaretli alanları düzelt.",
-    "PROFILE_INCOMPLETE": "Bazı gerekli cevaplar hâlâ eksik."
+    "PROFILE_INCOMPLETE": "Bazı gerekli cevaplar hâlâ eksik.",
+    "LISTING_INCOMPLETE": "Yayınlamadan önce eksik bilgileri tamamlayın.",
+    "LISTING_LOCKED": "Bu ilan artık düzenlenemez.",
+    "LISTING_NOT_FOUND": "İlan bulunamadı.",
+    "INVALID_TRANSITION": "Bu işlem ilanın şu anki durumunda yapılamaz."
   },
   "fieldErrors": {
     "required": "Bu alan zorunlu.",
@@ -157,7 +169,11 @@
     "UNKNOWN_UNIVERSITY": "Listeden bir üniversite seç.",
     "LIFESTYLE_MIN": "İlk dört sorudan en az ikisini cevapla.",
     "CATEGORY_REQUIRED": "En az bir yardım türü seç ya da yalnızca arkadaşlığı seç.",
-    "DATE_IN_PAST": "Bugünü ya da daha sonraki bir tarihi seç."
+    "DATE_IN_PAST": "Bugünü ya da daha sonraki bir tarihi seç.",
+    "DEPOSIT_TOO_HIGH": "Depozito en fazla üç aylık kira olabilir.",
+    "END_BEFORE_START": "Bitiş tarihi başlangıçtan önce olamaz.",
+    "MAX_BELOW_MIN": "En fazla süre en az süreden kısa olamaz.",
+    "DUPLICATE_RULE": "Her kuralı bir kez seçin."
   },
   "onboarding": {
     "title": "Profilin",
@@ -398,7 +414,8 @@
     "hostBody": "Odanızı yayınladığınızda, size uygun öğrenciler neden uyumlu olduğunuzla birlikte burada listelenecek.",
     "soon": "Eşleştirme yakında açılacak.",
     "completeFirst": "Önce profilini tamamla",
-    "profileDone": "Profilin eşleştirmeye hazır."
+    "profileDone": "Profilin eşleştirmeye hazır.",
+    "hostRedirect": "İlanlarım"
   },
   "settings": {
     "title": "Ayarlar",
@@ -414,5 +431,313 @@
     "passwordBody": "Şifreni değiştirmek için bir sıfırlama bağlantısı iste.",
     "passwordCta": "Sıfırlama bağlantısı iste",
     "demoNote": "Bu demoda e-posta gönderilmez."
+  },
+  "listing": {
+    "newTitle": "Yeni oda ilanı",
+    "steps": {
+      "room": "Oda ve ev",
+      "costs": "Kira ve tarihler",
+      "household": "Evdeki düzen",
+      "help": "İstediğiniz yardım",
+      "review": "Kontrol edin ve yayınlayın"
+    },
+    "publish": "İlanı yayınla",
+    "publishing": "Yayınlanıyor…",
+    "saveDraft": "Kaydet, sonra devam et",
+    "f": {
+      "title": "İlan başlığı",
+      "titleHint": "Kısa ve açık olsun. Örneğin: Moda'da sakin, aydınlık oda.",
+      "district": "İlçe",
+      "districtPlaceholder": "İlçe seçin",
+      "districtHint": "İlanda yalnızca ilçe görünür. Tam adresiniz paylaşılmaz.",
+      "roomType": "Oda türü",
+      "features": "Oda",
+      "privateBathroom": "Odanın kendi banyosu var",
+      "furnished": "Oda eşyalı",
+      "kitchenAccess": "Öğrenci mutfağı kullanabilir",
+      "amenities": "Evde neler var?",
+      "accessibility": "Erişilebilirlik",
+      "description": "Odayı ve evi anlatın",
+      "descriptionHint": "Oda nasıl, ulaşım nasıl, evin havası nasıl? En az 20, en fazla 2000 karakter.",
+      "rent": "Aylık kira (TL)",
+      "utilitiesIncluded": "Faturalar kiraya dahil",
+      "utilitiesEstimate": "Aylık fatura tahmini (TL)",
+      "utilitiesHint": "Elektrik, su, doğalgaz ve internet için öğrencinin payı.",
+      "otherCharges": "Diğer aylık giderler (TL)",
+      "otherHint": "Öğrencinin ödeyeceği başka bir tutar yoksa 0 bırakın.",
+      "deposit": "Depozito (TL)",
+      "depositHint": "Yasal üst sınır üç aylık kiradır.",
+      "availableFrom": "Oda hangi tarihten itibaren boş?",
+      "availableTo": "Son tarih",
+      "availableToHint": "Belirli bir bitiş tarihi yoksa boş bırakın.",
+      "minMonths": "En az kaç ay?",
+      "maxMonths": "En fazla kaç ay?",
+      "maxMonthsHint": "Sınır yoksa boş bırakın.",
+      "total": "Öğrencinin ödeyeceği aylık toplam: {amount}",
+      "householdIntro": "Doğru ya da yanlış cevap yok. Evinizdeki günlük düzeni anlatın; öğrencilerin cevaplarıyla karşılaştırılır. İlk dört sorudan en az ikisini cevaplayın.",
+      "smoking": "Evde sigara",
+      "pets": "Evde evcil hayvan var",
+      "rulesLegend": "Ev kuralları",
+      "rulesHint": "\"Olmazsa olmaz\" kuralları kabul etmeyen öğrenciler ilanınızı görmez. \"Rica\" kurallar uyumu etkiler ama kimseyi elemez.",
+      "hoursLegend": "Haftada kaç saat yardım istiyorsunuz?",
+      "categoriesLegend": "Hangi konularda yardım istersiniz?",
+      "categoriesHint": "Saat seçtiyseniz en az birini işaretleyin.",
+      "notCare": "Porchlight bir bakım hizmeti değildir. Kişisel bakım, tıbbi işler, gece bakımı ve para işleri istenemez."
+    },
+    "likert": {
+      "sleepSchedule": {
+        "q": "Evde genelde ne zaman uyunur?",
+        "low": "Erken, 22:00'den önce",
+        "high": "Geç, 01:00'den sonra"
+      },
+      "noiseLevel": {
+        "q": "Ev ne kadar sessizdir?",
+        "low": "Çok sessiz",
+        "high": "Hareketli"
+      },
+      "guestFrequency": {
+        "q": "Ne sıklıkla misafir gelir?",
+        "low": "Nadiren",
+        "high": "Haftada birkaç kez"
+      },
+      "tidiness": {
+        "q": "Ortak alanlar ne kadar düzenli tutulur?",
+        "low": "Rahat",
+        "high": "Çok düzenli"
+      },
+      "interactionLevel": {
+        "q": "Öğrenciyle ne kadar vakit geçirmek istersiniz?",
+        "low": "Herkes kendi halinde",
+        "high": "Çok"
+      },
+      "sharedMeals": {
+        "q": "Birlikte yemek yemek ister misiniz?",
+        "low": "Nadiren",
+        "high": "Sık sık"
+      }
+    },
+    "ruleMode": {
+      "off": "Yok",
+      "soft": "Rica",
+      "must": "Olmazsa olmaz"
+    },
+    "smoking": {
+      "NONE": "Evde sigara içilmez",
+      "OUTSIDE": "Balkonda ya da dışarıda içilir",
+      "INSIDE": "Evin içinde içilir"
+    },
+    "roomType": {
+      "SINGLE_ROOM": "Tek kişilik oda",
+      "DOUBLE_ROOM": "Geniş oda",
+      "ROOM_WITH_LIVING_AREA": "Oturma alanı olan oda"
+    },
+    "amenity": {
+      "WIFI": "İnternet",
+      "WASHING_MACHINE": "Çamaşır makinesi",
+      "DISHWASHER": "Bulaşık makinesi",
+      "HEATING": "Isıtma",
+      "AIR_CONDITIONING": "Klima",
+      "DESK": "Çalışma masası",
+      "BALCONY": "Balkon",
+      "ELEVATOR": "Asansör"
+    },
+    "access": {
+      "STEP_FREE_ENTRANCE": "Basamaksız giriş",
+      "ELEVATOR_ACCESS": "Asansörle erişim",
+      "GROUND_FLOOR_ROOM": "Zemin katta oda",
+      "GRAB_RAILS": "Tutunma barları",
+      "WIDE_DOORWAYS": "Geniş kapılar"
+    },
+    "hours": {
+      "none": "Yardım istemiyorum",
+      "noneDesc": "Evde biri olsun, ara sıra sohbet edelim yeter.",
+      "n": "Haftada {hours} saat"
+    },
+    "status": {
+      "DRAFT": "Taslak",
+      "PENDING_REVIEW": "İncelemede",
+      "PUBLISHED": "Yayında",
+      "PAUSED": "Duraklatıldı",
+      "REJECTED": "Düzeltme gerekiyor",
+      "RESERVED": "Ayrıldı",
+      "OCCUPIED": "Dolu",
+      "ARCHIVED": "Kaldırıldı"
+    },
+    "review": {
+      "intro": "İlanınızı kontrol edin. Yayınladıktan sonra da değiştirebilirsiniz.",
+      "missing": "Yayınlamadan önce gerekenler:",
+      "ready": "Gerekli her şey dolduruldu.",
+      "demoNote": "Bu demoda ilanlar inceleme beklemeden yayına alınır. Gerçek kullanımda bir koordinatör önce kontrol eder.",
+      "hostProfileFirst": "İlan yayınlamadan önce profilinizi tamamlayın.",
+      "hostProfileCta": "Profilimi tamamla"
+    },
+    "missingField": {
+      "rentMonthly": "Aylık kira",
+      "availableFrom": "Odanın boş olduğu tarih",
+      "description": "En az 20 karakterlik açıklama",
+      "householdLifestyle": "Evdeki düzen (ilk dört sorudan en az ikisi)",
+      "availableTo": "Geçmişte kalmamış bir son tarih"
+    },
+    "summary": {
+      "title": "Başlık",
+      "district": "İlçe",
+      "roomType": "Oda türü",
+      "features": "Oda",
+      "amenities": "Evde",
+      "description": "Açıklama",
+      "cost": "Aylık toplam",
+      "deposit": "Depozito",
+      "dates": "Tarihler",
+      "household": "Evdeki düzen",
+      "smoking": "Sigara",
+      "pets": "Evcil hayvan",
+      "rules": "Ev kuralları",
+      "help": "Yardım"
+    },
+    "value": {
+      "yes": "Var",
+      "no": "Yok",
+      "fromTo": "{from} – {to}",
+      "from": "{from} tarihinden itibaren",
+      "months": "{min}–{max} ay",
+      "minMonths": "En az {min} ay",
+      "answered": "6 sorudan {count} tanesi cevaplandı"
+    },
+    "mine": {
+      "title": "İlanlarım",
+      "lead": "Odanızı anlatın; uygun öğrenciler ilanınızı neden uyumlu olduklarıyla birlikte görsün.",
+      "new": "Yeni ilan oluştur",
+      "empty": "Henüz bir ilanınız yok.",
+      "edit": "Düzenle",
+      "continue": "Devam et",
+      "preview": "Önizle",
+      "pause": "Duraklat",
+      "resume": "Yeniden yayınla",
+      "archive": "Kaldır",
+      "archiveConfirm": "İlanı kaldırmak istediğinize emin misiniz? Bu işlem geri alınamaz.",
+      "publishedNote": "Yayında. Uygun öğrenciler aramalarında görüyor.",
+      "pendingNote": "Bir koordinatörün onayını bekliyor.",
+      "pausedNote": "Duraklatıldı. Öğrenciler şu an göremiyor.",
+      "draftNote": "Henüz yayında değil.",
+      "perMonth": "{amount} / ay",
+      "saved": "İlan güncellendi.",
+      "published": "İlanınız yayında."
+    }
+  },
+  "search": {
+    "title": "Sana uygun evler",
+    "lead": "Profilindeki cevaplara göre sıralandı. Her ilanda neden uyumlu olduğunuzu görebilirsin.",
+    "filters": "Filtreler",
+    "district": "İlçe",
+    "anyDistrict": "Tüm ilçeler",
+    "maxPrice": "En fazla aylık toplam (TL)",
+    "maxHours": "Haftalık yardım",
+    "anyHours": "Fark etmez",
+    "noHelp": "Yardım istenmeyenler",
+    "upTo": "En fazla {hours} saat",
+    "roomType": "Oda türü",
+    "anyRoom": "Fark etmez",
+    "privateBathroom": "Kendi banyosu olsun",
+    "sort": "Sıralama",
+    "sortBest": "En uyumlu",
+    "sortPrice": "En düşük fiyat",
+    "sortNewest": "En yeni",
+    "apply": "Sonuçları göster",
+    "clear": "Filtreleri temizle",
+    "count": "{count, plural, =0 {Uygun ev bulunamadı} one {# ev bulundu} other {# ev bulundu}}",
+    "hidden": "{count, plural, one {# ilan} other {# ilan}} olmazsa olmazlarınla çakıştığı için gösterilmiyor ({reasons}).",
+    "profileIncomplete": "Uyum durumunu görmek için profilini tamamla. Şimdilik ilanlar en yeniden eskiye sıralı.",
+    "completeCta": "Profilini tamamla",
+    "empty": "Bu filtrelerle uygun ev yok. Filtreleri gevşetmeyi dene.",
+    "hostNote": "Arama öğrenciler içindir. İlanlarınızı buradan yönetebilirsiniz.",
+    "card": {
+      "perMonth": "{amount} / ay",
+      "utilitiesIncluded": "faturalar dahil",
+      "utilitiesEstimated": "fatura tahmini dahil",
+      "distance": "Üniversitene yaklaşık {km} km",
+      "help": "Haftada {hours} saat yardım",
+      "noHelp": "Yardım yok, sadece arkadaşlık",
+      "from": "{date} itibarıyla",
+      "demo": "Örnek ilan",
+      "host": "Ev sahibi: {name}",
+      "privateBathroom": "Kendi banyosu"
+    },
+    "band": {
+      "STRONG": "Çok uyumlu",
+      "GOOD": "İyi uyum",
+      "MODERATE": "Orta uyum",
+      "LIMITED": "Sınırlı uyum",
+      "INSUFFICIENT_INFORMATION": "Bilgi eksik"
+    },
+    "reason": {
+      "LIFESTYLE_SIMILAR": "Günlük düzeniniz benziyor",
+      "LIFESTYLE_ITEM_DIFFERS": "{item} konusunda farklısınız",
+      "SOCIAL_EXPECTATIONS_ALIGNED": "Birlikte vakit geçirme beklentileriniz uyumlu",
+      "SOCIAL_ITEM_DIFFERS": "{item} beklentiniz farklı",
+      "COMPANIONSHIP_ONLY": "Görev yok, yalnızca arkadaşlık",
+      "ASSISTANCE_COMFORTABLE": "İstenen {requested} saat yardım, verebileceğin {offered} saatin içinde",
+      "ASSISTANCE_AT_CAPACITY": "İstenen {requested} saat yardım, verebileceğin sınırda",
+      "HOUSE_RULES_ACCEPTED": "Ev kurallarına uyuyorsun",
+      "HOUSE_RULES_NOT_ACCEPTED": "Bazı ev kurallarını kabul etmedin",
+      "BUDGET_WITHIN": "Bütçenin {headroom} altında",
+      "BUDGET_ABOVE": "Bütçenin {difference} üstünde",
+      "COMMUTE_WITHIN_PREFERENCE": "Okula yaklaşık {estimatedMinutes} dakika, tercihinin içinde",
+      "COMMUTE_LONGER": "Okula yaklaşık {estimatedMinutes} dakika, tercihin {preferredMinutes} dakikaydı",
+      "DURATION_FULLY_COVERED": "İstediğin kalış süresine uyuyor",
+      "DURATION_PARTIAL": "İstediğin sürenin {monthsCovered} ayı karşılanıyor",
+      "BUDGET_EXACT": "Tam bütçende"
+    },
+    "item": {
+      "sleepSchedule": "Uyku saatleri",
+      "noiseLevel": "Ses düzeyi",
+      "guestFrequency": "Misafir sıklığı",
+      "tidiness": "Düzen",
+      "interactionLevel": "Birlikte vakit",
+      "sharedMeals": "Ortak yemek"
+    },
+    "ineligible": {
+      "LISTING_NOT_AVAILABLE": "ilan şu an yayında değil",
+      "DATES_DO_NOT_OVERLAP": "tarihler",
+      "ASSISTANCE_HOURS_EXCEEDED": "yardım saati",
+      "ASSISTANCE_CATEGORY_NOT_OFFERED": "yardım türü",
+      "SMOKING_CONFLICT": "sigara",
+      "PETS_CONFLICT": "evcil hayvan",
+      "OVER_MANDATORY_BUDGET": "kesin bütçe",
+      "MANDATORY_RULE_NOT_ACCEPTED": "olmazsa olmaz ev kuralı",
+      "HOUSEMATE_PREFERENCE": "ev arkadaşı tercihi"
+    }
+  },
+  "detail": {
+    "back": "Aramaya dön",
+    "backMine": "İlanlarıma dön",
+    "cost": "Aylık maliyet",
+    "rent": "Kira",
+    "utilities": "Faturalar (tahmini)",
+    "utilitiesIncluded": "Kiraya dahil",
+    "other": "Diğer giderler",
+    "total": "Toplam",
+    "deposit": "Depozito",
+    "room": "Oda ve ev",
+    "household": "Evde günlük düzen",
+    "help": "İstenen yardım",
+    "rules": "Ev kuralları",
+    "ruleMust": "olmazsa olmaz",
+    "ruleSoft": "rica",
+    "noRules": "Belirtilmiş bir kural yok.",
+    "host": "Ev sahibi",
+    "languages": "Konuştuğu diller",
+    "availability": "Tarihler",
+    "match": "Uyumunuz",
+    "whyFit": "Neden uyumlu olabilirsiniz",
+    "differences": "Görüşürken konuşmanız gerekenler",
+    "ineligible": "Bu ilan sana uymuyor:",
+    "notScored": "Uyum durumunu görmek için profilini tamamla.",
+    "apply": "Başvur",
+    "applySoon": "Başvuru ve mesajlaşma bir sonraki sürümde açılacak.",
+    "locationNote": "Tam adres, iki taraf tanıştıktan sonra paylaşılır.",
+    "hostPreview": "Öğrencilerin göreceği önizleme. Uyum durumu her öğrenci için ayrı hesaplanır.",
+    "noSmoking": "Evde sigara içilmez",
+    "petsYes": "Evde evcil hayvan var",
+    "petsNo": "Evde evcil hayvan yok"
   }
 }

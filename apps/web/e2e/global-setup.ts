@@ -1,5 +1,5 @@
 import { spawn, type ChildProcess } from 'node:child_process';
-import { mkdtempSync, openSync } from 'node:fs';
+import { mkdtempSync, openSync, readFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join, resolve } from 'node:path';
 import { applyMigrations } from '@homebridge/db';
@@ -41,6 +41,8 @@ export default async function globalSetup(): Promise<() => Promise<void>> {
     `INSERT INTO university (name_en, name_tr, city, lat, lng, is_demo)
      VALUES ('Demo University of Istanbul', 'İstanbul Demo Üniversitesi', 'Istanbul', 41.0, 29.0, true)`,
   );
+  // The same fictional, labelled listings as the public demo.
+  await client.query(readFileSync(join(ROOT, 'packages/db/seed/demo-listings.sql'), 'utf8'));
   await client.end();
 
   // The API's LogMailer writes email links to its log; tests read them from this file.
@@ -58,6 +60,7 @@ export default async function globalSetup(): Promise<() => Promise<void>> {
       CORS_ORIGINS: `http://localhost:${WEB_PORT}`,
       WEB_BASE_URL: `http://localhost:${WEB_PORT}`,
       AUTH_RATE_LIMIT_PER_MINUTE: '200',
+      DEMO_AUTO_APPROVE_LISTINGS: 'true',
       LOG_LEVEL: 'info',
     },
     stdio: ['ignore', openSync(apiLog, 'a'), openSync(apiLog, 'a')],

@@ -21,13 +21,13 @@ test.describe('account pages', () => {
   });
 
   test('menu reaches matches and settings; settings switches language', async ({ page }) => {
-    await signUpAndSignIn(page, { name: 'Kemal', role: 'HOST', locale: 'tr' });
+    await signUpAndSignIn(page, { name: 'Kemal', role: 'STUDENT', locale: 'tr' });
     const menu = page.getByRole('button', { name: /Hesap menüsü/ });
 
     await menu.click();
     await page.getByRole('link', { name: 'Eşleşmeler' }).click();
-    await expect(page).toHaveURL(/\/tr\/matches$/);
-    await expect(page.getByRole('heading', { level: 1 })).toHaveText('Eşleşmeler');
+    await expect(page).toHaveURL(/\/tr\/search$/);
+    await expect(page.getByRole('heading', { level: 1 })).toHaveText('Sana uygun evler');
     await expectNoA11yViolations(page);
 
     await menu.click();
@@ -44,7 +44,7 @@ test.describe('account pages', () => {
   test('account pages require a session', async ({ page }) => {
     await open(page, '/en/settings');
     await expect(page).toHaveURL(/\/en\/login$/);
-    await open(page, '/en/matches');
+    await open(page, '/en/search');
     await expect(page).toHaveURL(/\/en\/login$/);
   });
 });

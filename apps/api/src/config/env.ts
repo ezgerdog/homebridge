@@ -47,6 +47,14 @@ export const EnvSchema = z.object({
     .enum(['true', 'false'])
     .default('false')
     .transform((v) => v === 'true'),
+  /**
+   * Public demo deployments only: listings submitted for review are approved at once,
+   * because there is no moderator yet (the coordinator console comes in R11).
+   */
+  DEMO_AUTO_APPROVE_LISTINGS: z
+    .enum(['true', 'false'])
+    .default('false')
+    .transform((v) => v === 'true'),
   /** Serve OpenAPI docs at /api/docs. Defaults to off in production. */
   API_DOCS_ENABLED: z
     .enum(['true', 'false'])
@@ -69,6 +77,8 @@ export interface AppConfig {
   trustProxy: string | number;
   /** See DEMO_AUTO_VERIFY_EMAIL. */
   demoAutoVerifyEmail: boolean;
+  /** See DEMO_AUTO_APPROVE_LISTINGS. */
+  demoAutoApproveListings: boolean;
   /** Secure cookies (HTTPS only, `__Host-` prefix) in production. */
   secureCookies: boolean;
   apiDocsEnabled: boolean;
@@ -105,6 +115,7 @@ export function loadConfig(source: Record<string, string | undefined> = process.
     sessionTtlDays: env.SESSION_TTL_DAYS,
     trustProxy: env.TRUST_PROXY,
     demoAutoVerifyEmail: env.DEMO_AUTO_VERIFY_EMAIL,
+    demoAutoApproveListings: env.DEMO_AUTO_APPROVE_LISTINGS,
     secureCookies: env.NODE_ENV === 'production',
     apiDocsEnabled: env.API_DOCS_ENABLED ?? env.NODE_ENV !== 'production',
   };

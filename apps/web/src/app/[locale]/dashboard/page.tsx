@@ -69,8 +69,29 @@ export default async function DashboardPage({
               {profile?.onboardingCompletedAt ? t('editCta') : t('completeCta')}
             </Link>
           </div>
-          <p className="muted">{t('nextSteps')}</p>
         </section>
+
+        {user.role === 'HOST' ? (
+          <section className="card panel" aria-labelledby="listings">
+            <h2 id="listings">{t('listingsTitle')}</h2>
+            <p>{t('listingsBody')}</p>
+            <div className="row-wrap">
+              <Link href="/listings/mine" className="btn btn-primary">
+                {t('listingsCta')}
+              </Link>
+            </div>
+          </section>
+        ) : (
+          <section className="card panel" aria-labelledby="search">
+            <h2 id="search">{t('searchTitle')}</h2>
+            <p>{t('searchBody')}</p>
+            <div>
+              <Link href="/search" className="btn btn-primary">
+                {t('searchCta')}
+              </Link>
+            </div>
+          </section>
+        )}
       </div>
     </div>
   );

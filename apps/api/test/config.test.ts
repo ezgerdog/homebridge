@@ -17,6 +17,7 @@ describe('loadConfig', () => {
       sessionTtlDays: 14,
       trustProxy: 'loopback',
       demoAutoVerifyEmail: false,
+      demoAutoApproveListings: false,
       secureCookies: false,
       apiDocsEnabled: true,
     });

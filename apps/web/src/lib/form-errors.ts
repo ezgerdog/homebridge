@@ -18,11 +18,19 @@ const KNOWN = new Set([
   'PASSWORD_TOO_SIMPLE',
   'PASSWORD_CONTAINS_EMAIL',
   'AGE_CONFIRMATION_REQUIRED',
+  'UNKNOWN_UNIVERSITY',
+  'CATEGORY_REQUIRED',
+  'DATE_IN_PAST',
+  'DEPOSIT_TOO_HIGH',
+  'END_BEFORE_START',
+  'MAX_BELOW_MIN',
+  'DUPLICATE_RULE',
 ]);
 
 function keyFor(message: string, code: string): string {
   if (KNOWN.has(message)) return message;
-  if (code === 'too_small' || code === 'invalid_type') return 'required';
+  if (KNOWN.has(code)) return code;
+  if (code === 'required' || code === 'too_small' || code === 'invalid_type') return 'required';
   return 'invalid';
 }
 

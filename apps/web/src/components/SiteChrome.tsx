@@ -38,11 +38,12 @@ export async function SiteHeader({ textSize }: { textSize: TextSize }) {
             <AccountMenu
               name={name}
               photoUrl={profile?.photoUrl ?? null}
+              matchesHref={user.role === 'HOST' ? '/listings/mine' : '/search'}
               labels={{
                 account: t('account'),
                 dashboard: t('dashboard'),
                 profile: t('profile'),
-                matches: t('matches'),
+                matches: user.role === 'HOST' ? t('myListings') : t('search'),
                 settings: t('settings'),
                 logout: t('logout'),
               }}

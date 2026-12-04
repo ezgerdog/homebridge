@@ -198,4 +198,20 @@ describe('listing_photo', () => {
       );
     });
   });
+
+  it('allows drafts without rent or dates, but not listings that left DRAFT', async () => {
+    await inTx(pool, async (db) => {
+      const host = await createHost(db);
+      const draft = { rent_monthly: null, total_monthly_cost: null, available_from: null };
+      await createListing(db, host, draft);
+      await expectDbError(db, () => createListing(db, host, { ...draft, ...PUBLISHED }), {
+        code: PG.checkViolation,
+        constraint: 'listing_submitted_is_complete',
+      });
+      await expectDbError(db, () => createListing(db, host, { total_monthly_cost: null }), {
+        code: PG.checkViolation,
+        constraint: 'listing_total_cost_present',
+      });
+    });
+  });
 });

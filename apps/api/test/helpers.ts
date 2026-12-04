@@ -17,6 +17,7 @@ export function testConfig(overrides: Partial<AppConfig> = {}): AppConfig {
     sessionTtlDays: 14,
     trustProxy: 'loopback',
     demoAutoVerifyEmail: false,
+    demoAutoApproveListings: false,
     secureCookies: false,
     apiDocsEnabled: true,
     ...overrides,
