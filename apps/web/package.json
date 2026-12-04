@@ -1,0 +1,38 @@
+{
+  "name": "@homebridge/web",
+  "version": "0.1.0",
+  "private": true,
+  "description": "HomeBridge web app (Next.js, EN/TR)",
+  "type": "module",
+  "scripts": {
+    "dev": "next dev --port 3000",
+    "build": "next build",
+    "start": "next start --port 3000",
+    "typecheck": "tsc --noEmit",
+    "test:e2e": "playwright test"
+  },
+  "dependencies": {
+    "@fontsource/atkinson-hyperlegible-next": "^5.3.0",
+    "@fontsource/dm-mono": "^5.3.0",
+    "@fontsource/dm-serif-display": "^5.3.0",
+    "@homebridge/shared": "workspace:*",
+    "next": "^16.5.0",
+    "next-intl": "^4.16.3",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "server-only": "^0.0.1",
+    "zod": "^4.6.7"
+  },
+  "devDependencies": {
+    "@axe-core/playwright": "^4.14.1",
+    "@homebridge/db": "workspace:*",
+    "@playwright/test": "^1.65.2",
+    "@tailwindcss/postcss": "^4.3.5",
+    "@types/pg": "^8.23.1",
+    "@types/react": "^19.3.3",
+    "@types/react-dom": "^19.3.0",
+    "dotenv": "^18.0.10",
+    "pg": "^8.23.1",
+    "tailwindcss": "^4.3.5"
+  }
+}

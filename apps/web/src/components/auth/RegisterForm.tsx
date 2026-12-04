@@ -1,0 +1,201 @@
+'use client';
+
+import { RegisterSchema } from '@homebridge/shared';
+import { useLocale, useTranslations } from 'next-intl';
+import { useSearchParams } from 'next/navigation';
+import { useState, type FormEvent } from 'react';
+import { Field, FormAlert } from '@/components/Field';
+import { Link } from '@/i18n/navigation';
+import { api } from '@/lib/api-client';
+import { fromProblem, fromZod, type FieldErrors } from '@/lib/form-errors';
+
+export function RegisterForm() {
+  const t = useTranslations('register');
+  const te = useTranslations('errors');
+  const tf = useTranslations('fieldErrors');
+  const tn = useTranslations('nav');
+  const locale = useLocale();
+  const preset = useSearchParams().get('role');
+  const [role, setRole] = useState<'STUDENT' | 'HOST'>(preset === 'HOST' ? 'HOST' : 'STUDENT');
+  const [errors, setErrors] = useState<FieldErrors>({});
+  const [alert, setAlert] = useState<string>();
+  const [busy, setBusy] = useState(false);
+  const [attempt, setAttempt] = useState(0);
+  const [doneEmail, setDoneEmail] = useState<string>();
+  const [resent, setResent] = useState(false);
+
+  async function onSubmit(event: FormEvent<HTMLFormElement>) {
+    event.preventDefault();
+    setAttempt((n) => n + 1);
+    const form = new FormData(event.currentTarget);
+    const input = {
+      role,
+      displayName: String(form.get('displayName') ?? ''),
+      email: String(form.get('email') ?? ''),
+      password: String(form.get('password') ?? ''),
+      locale,
+      ageConfirmed: form.get('ageConfirmed') === 'on',
+    };
+    // Same schema as the API: rules cannot drift between client and server.
+    const parsed = RegisterSchema.safeParse(input);
+    if (!parsed.success) {
+      setErrors(fromZod(parsed.error));
+      setAlert(te('summary'));
+      return;
+    }
+    setErrors({});
+    setAlert(undefined);
+    setBusy(true);
+    const res = await api('/auth/register', { body: parsed.data });
+    setBusy(false);
+    if (res.ok) {
+      setDoneEmail(parsed.data.email);
+      return;
+    }
+    setErrors(fromProblem(res.problem));
+    setAlert(messageFor(res.problem.code, te));
+  }
+
+  if (doneEmail) {
+    return (
+      <div className="card form-card" role="status">
+        <h1 className="page-title">{t('doneTitle')}</h1>
+        <p>{t('doneBody')}</p>
+        {process.env.NODE_ENV !== 'production' && <p className="muted">{t('doneDevNote')}</p>}
+        <div>
+          <button
+            type="button"
+            className="btn btn-secondary btn-sm"
+            onClick={async () => {
+              await api('/auth/resend-verification', { body: { email: doneEmail } });
+              setResent(true);
+            }}
+          >
+            {t('resend')}
+          </button>
+        </div>
+        {resent && <p aria-live="polite">{t('resent')}</p>}
+      </div>
+    );
+  }
+
+  return (
+    <form
+      method="post"
+      className="card form-card"
+      onSubmit={onSubmit}
+      noValidate
+      aria-labelledby="register-title"
+    >
+      <div className="stack">
+        <h1 className="page-title" id="register-title">
+          {t('title')}
+        </h1>
+        <p className="muted">{t('lead')}</p>
+      </div>
+      <FormAlert key={attempt} message={alert} />
+
+      <fieldset className="choices">
+        <legend className="font-bold mb-2">{t('roleLegend')}</legend>
+        {(['STUDENT', 'HOST'] as const).map((r) => (
+          <label key={r} className="choice">
+            <input
+              type="radio"
+              name="role"
+              value={r}
+              checked={role === r}
+              onChange={() => setRole(r)}
+            />
+            <span className="choice-body">
+              <span className="choice-title">
+                {t(r === 'STUDENT' ? 'roleStudent' : 'roleHost')}
+              </span>
+              <span className="choice-desc">
+                {t(r === 'STUDENT' ? 'roleStudentDesc' : 'roleHostDesc')}
+              </span>
+            </span>
+          </label>
+        ))}
+      </fieldset>
+
+      <Field
+        name="displayName"
+        label={t('displayName')}
+        hint={t('displayNameHint')}
+        autoComplete="given-name"
+        errorKey={errors['displayName']}
+        required
+        maxLength={60}
+      />
+      <Field
+        name="email"
+        type="email"
+        label={t('email')}
+        autoComplete="email"
+        errorKey={errors['email']}
+        required
+      />
+      <Field
+        name="password"
+        type="password"
+        label={t('password')}
+        hint={t('passwordHint')}
+        autoComplete="new-password"
+        errorKey={errors['password']}
+        required
+        minLength={12}
+        maxLength={128}
+      />
+
+      <div className="field">
+        <label className="check">
+          <input
+            type="checkbox"
+            name="ageConfirmed"
+            aria-describedby={errors['ageConfirmed'] ? 'f-age-error' : undefined}
+          />
+          <span>{t('ageConfirm')}</span>
+        </label>
+        {errors['ageConfirmed'] && (
+          <p className="error" id="f-age-error">
+            {tf(errors['ageConfirmed'])}
+          </p>
+        )}
+      </div>
+
+      <div className="row-wrap">
+        <button
+          type="submit"
+          className="btn btn-primary"
+          aria-disabled={busy || undefined}
+          disabled={busy}
+        >
+          {busy ? t('submitting') : t('submit')}
+        </button>
+      </div>
+      <p>
+        {t('haveAccount')}{' '}
+        <Link href="/login" className="inline-link">
+          {tn('login')}
+        </Link>
+      </p>
+    </form>
+  );
+}
+
+export function messageFor(code: string, te: (key: string) => string): string {
+  const known = [
+    'INVALID_CREDENTIALS',
+    'EMAIL_NOT_VERIFIED',
+    'ACCOUNT_SUSPENDED',
+    'LOGIN_THROTTLED',
+    'RATE_LIMITED',
+    'TOKEN_INVALID',
+    'ORIGIN_NOT_ALLOWED',
+    'UNAUTHENTICATED',
+    'VALIDATION_FAILED',
+  ];
+  if (known.includes(code)) return te(code);
+  if (code === 'NETWORK') return te('network');
+  return te('generic');
+}

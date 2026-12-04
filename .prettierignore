@@ -3,3 +3,7 @@ dist/
 coverage/
 design/
 docs/
+.next/
+next-env.d.ts
+test-results/
+playwright-report/

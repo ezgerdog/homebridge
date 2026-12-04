@@ -31,3 +31,9 @@ __pycache__/
 
 # Prisma generated client
 packages/db/src/generated/
+
+# Next.js and Playwright output
+.next/
+next-env.d.ts
+test-results/
+playwright-report/

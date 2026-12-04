@@ -1,0 +1,146 @@
+{
+  "meta": {
+    "title": "HomeBridge — kampüse yakın bir oda, evde bir komşu",
+    "description": "HomeBridge, uygun fiyatlı oda arayan üniversite öğrencilerini boş odası olan yaşlı ev sahipleriyle buluşturur."
+  },
+  "common": {
+    "skip": "İçeriğe geç",
+    "demo": "Prototip: tüm kişiler ve evler kurgusaldır",
+    "language": "Dil",
+    "loading": "Yükleniyor…",
+    "backHome": "Ana sayfaya dön"
+  },
+  "nav": {
+    "home": "HomeBridge ana sayfa",
+    "login": "Giriş yap",
+    "register": "Hesap oluştur",
+    "dashboard": "HomeBridge'im",
+    "logout": "Çıkış yap"
+  },
+  "landing": {
+    "heroTitle": "Kampüse yakın bir oda. Evde bir komşu.",
+    "heroLead": "HomeBridge, uygun fiyatlı oda arayan öğrencileri boş odası olan ve biraz arkadaşlık isteyen yaşlı ev sahipleriyle buluşturur.",
+    "ctaStudent": "Oda arıyorum",
+    "ctaHost": "Boş odam var",
+    "howTitle": "Nasıl çalışır?",
+    "how1Title": "Nasıl yaşadığını anlat",
+    "how1Body": "Günlük düzenin, bütçen, tarihlerin ve ne kadar günlük yardım verebileceğin. Yaşın, sağlığın ya da geçmişinle ilgili hiçbir şey sorulmaz.",
+    "how2Title": "Neden uyuştuğunuzu gör",
+    "how2Body": "Her eşleşme neyin uyuştuğunu, neyin konuşulmaya değer olduğunu ve neyin eksik olduğunu gösterir. Gizemli yüzdeler yok.",
+    "how3Title": "Tanışın, sonra yazılı anlaşın",
+    "how3Body": "İlk görüşmeden sonra ikiniz de bir ortak yaşam anlaşmasını kabul edersiniz. İkiniz de onaylamadıkça anlaşmada hiçbir şey değişmez.",
+    "studentsTitle": "Öğrenciler için",
+    "studentsBody": "Bütçene uygun sakin bir oda, baştan belli toplam aylık maliyet ve yalnızca senin seçtiğin kadar yardım: haftada en fazla altı saat.",
+    "hostsTitle": "Ev sahipleri için",
+    "hostsBody": "Akşamları sohbet, haftalık alışverişte ya da yeni telefonda bir yardım eli ve eviniz ile kurallarınız hakkında net bir anlaşma.",
+    "safetyTitle": "Güven üzerine kurulu",
+    "safety1": "Rozetler tam olarak neyin kontrol edildiğini söyler. Hiçbir rozet bir güvenlik garantisi değildir.",
+    "safety2": "Tam adresiniz, ikiniz de anlaşmayı kabul edene kadar gizli kalır.",
+    "safety3": "HomeBridge bir bakım hizmeti değildir: tıbbi ya da kişisel bakım yok, para işlerine karışmak yok.",
+    "safety4": "İstediğin zaman endişe bildirebilir ya da birini engelleyebilirsin.",
+    "finalTitle": "Bir profille başla. Yaklaşık beş dakika sürer.",
+    "finalCta": "Hesap oluştur"
+  },
+  "register": {
+    "title": "Hesabını oluştur",
+    "lead": "Hesap türü dışındaki her şeyi daha sonra değiştirebilirsin.",
+    "roleLegend": "Katılıyorum:",
+    "roleStudent": "Öğrenci olarak",
+    "roleStudentDesc": "Üniversiteme yakın bir oda arıyorum.",
+    "roleHost": "Ev sahibi olarak",
+    "roleHostDesc": "Evimde boş bir oda var.",
+    "displayName": "Adın",
+    "displayNameHint": "Profilinde görünür. Takma ad da kullanabilirsin.",
+    "email": "E-posta",
+    "password": "Şifre",
+    "passwordHint": "En az 12 karakter. Kısa bir cümle, rastgele sembollerden daha kolay hatırlanır.",
+    "ageConfirm": "18 yaşında veya daha büyüğüm",
+    "submit": "Hesap oluştur",
+    "submitting": "Hesap oluşturuluyor…",
+    "haveAccount": "Zaten hesabın var mı?",
+    "doneTitle": "E-postanı kontrol et",
+    "doneBody": "Bu e-posta kullanılabiliyorsa, doğrulamak için bir bağlantı gönderdik. Bağlantı 24 saat geçerlidir.",
+    "doneDevNote": "Geliştirme modu: e-postalar gönderilmek yerine API loguna yazılır.",
+    "resend": "Bağlantıyı tekrar gönder",
+    "resent": "Hesap varsa ve henüz doğrulanmadıysa yeni bir bağlantı yolda."
+  },
+  "verify": {
+    "title": "E-postan doğrulanıyor",
+    "success": "E-postan doğrulandı",
+    "successBody": "Artık giriş yapabilirsin.",
+    "failed": "Bu bağlantı geçersiz ya da süresi dolmuş",
+    "failedBody": "Bağlantılar tek kullanımlıktır ve 24 saat geçerlidir. Yeni bir bağlantı için giriş yap ya da tekrar kayıt ol.",
+    "missing": "Bu sayfa, e-postandaki bağlantıyla açılmalı.",
+    "goLogin": "Giriş yap"
+  },
+  "login": {
+    "title": "Giriş yap",
+    "email": "E-posta",
+    "password": "Şifre",
+    "submit": "Giriş yap",
+    "submitting": "Giriş yapılıyor…",
+    "forgot": "Şifreni mi unuttun?",
+    "noAccount": "HomeBridge'de yeni misin?"
+  },
+  "forgot": {
+    "title": "Şifreni sıfırla",
+    "lead": "Kayıt olduğun e-postayı yaz. Bir hesaba aitse 30 dakika geçerli bir bağlantı göndereceğiz.",
+    "submit": "Sıfırlama bağlantısı gönder",
+    "done": "Bu e-postayı kullanan bir hesap varsa sıfırlama bağlantısı yolda."
+  },
+  "reset": {
+    "title": "Yeni bir şifre belirle",
+    "newPassword": "Yeni şifre",
+    "submit": "Yeni şifreyi kaydet",
+    "done": "Şifren güncellendi. Güvenliğin için tüm cihazlardan çıkış yapıldı.",
+    "goLogin": "Giriş yap"
+  },
+  "dashboard": {
+    "greeting": "Merhaba {name}",
+    "studentLead": "Sana bir oda bulalım. Profilin ne kadar eksiksiz olursa eşleşmeler o kadar doğru olur.",
+    "hostLead": "Evini doğru öğrenci için hazırlayalım.",
+    "accountType": "Hesap türü",
+    "roleSTUDENT": "Öğrenci",
+    "roleHOST": "Ev sahibi",
+    "roleADMIN": "Yönetici",
+    "emailVerified": "E-posta doğrulandı",
+    "profileTitle": "Profilin",
+    "profileComplete": "Profilin tamam.",
+    "profileMissing": "Başvuru yapabilmen ya da başvuru alabilmen için gerekenler:",
+    "nextSteps": "Profil düzenleme ve onboarding bir sonraki sürümde geliyor.",
+    "fields": {
+      "universityId": "Üniversite",
+      "budget": "Aylık bütçe",
+      "dates": "Taşınma tarihi ve kalış süresi",
+      "lifestyle": "Günlük düzen (en az iki cevap)",
+      "assistance": "Vermeye hazır olduğun yardım",
+      "generalArea": "Evinin bulunduğu genel bölge",
+      "householdDescription": "Evinizi anlatan kısa bir açıklama"
+    }
+  },
+  "errors": {
+    "generic": "Bizim tarafımızda bir sorun oluştu. Lütfen tekrar dene.",
+    "network": "HomeBridge'e ulaşılamadı. Bağlantını kontrol edip tekrar dene.",
+    "summary": "Lütfen işaretli alanları düzelt.",
+    "INVALID_CREDENTIALS": "E-posta ya da şifre hatalı.",
+    "EMAIL_NOT_VERIFIED": "Önce e-posta adresini doğrula. Bağlantı için gelen kutunu kontrol et.",
+    "ACCOUNT_SUSPENDED": "Bu hesap askıya alınmış. Bir hata olduğunu düşünüyorsan destekle iletişime geç.",
+    "LOGIN_THROTTLED": "Çok fazla hatalı deneme yapıldı. 15 dakika sonra tekrar dene ya da şifreni sıfırla.",
+    "RATE_LIMITED": "Çok fazla istek gönderildi. Bir dakika bekleyip tekrar dene.",
+    "TOKEN_INVALID": "Bu bağlantı geçersiz ya da süresi dolmuş.",
+    "ORIGIN_NOT_ALLOWED": "Bu istek güvenliğin için engellendi.",
+    "UNAUTHENTICATED": "Lütfen giriş yap.",
+    "VALIDATION_FAILED": "Lütfen işaretli alanları düzelt."
+  },
+  "fieldErrors": {
+    "required": "Bu alan zorunlu.",
+    "EMAIL_INVALID": "Geçerli bir e-posta adresi yaz.",
+    "PASSWORD_TOO_SHORT": "En az 12 karakter kullan.",
+    "PASSWORD_TOO_LONG": "En fazla 128 karakter kullan.",
+    "PASSWORD_TOO_COMMON": "Bu şifre çok yaygın. Bunun yerine kısa bir cümle dene.",
+    "PASSWORD_TOO_SIMPLE": "Daha çeşitli karakterler kullan.",
+    "PASSWORD_CONTAINS_EMAIL": "Şifrende e-posta adresini kullanma.",
+    "AGE_CONFIRMATION_REQUIRED": "HomeBridge yalnızca yetişkinler içindir.",
+    "invalid": "Bu alanı kontrol et."
+  }
+}

@@ -34,6 +34,16 @@ describe('rate limiting', async () => {
     expect(res.body).toMatchObject({ status: 429, code: 'RATE_LIMITED' });
   });
 
+  it('counts clients separately behind the trusted local proxy (X-Forwarded-For)', async () => {
+    const http = request(app.getHttpServer());
+    for (let i = 0; i < 3; i++) {
+      await http.get('/api/v1/test/ping').set('X-Forwarded-For', '203.0.113.10').expect(200);
+    }
+    await http.get('/api/v1/test/ping').set('X-Forwarded-For', '203.0.113.10').expect(429);
+    // A different visitor behind the same proxy is not affected.
+    await http.get('/api/v1/test/ping').set('X-Forwarded-For', '198.51.100.7').expect(200);
+  });
+
   it('never rate-limits health checks (used by orchestrators)', async () => {
     const http = request(app.getHttpServer());
     for (let i = 0; i < 10; i++) await http.get('/api/v1/health').expect(200);

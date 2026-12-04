@@ -1,10 +1,10 @@
 # HomeBridge — Development Status
 
-_Last updated: 2026-12-04 (R4)_
+_Last updated: 2026-12-04 (R5)_
 
 ## Current phase
 
-**R1 (compatibility engine), R2 (database schema), R3 (API foundation) and R4 (authentication + profiles) are done. Next: R5 web app shell with the first real screens.**
+**R1 (compatibility engine), R2 (database schema), R3 (API foundation), R4 (authentication + profiles) and R5 (web app with the first real screens) are done. Next: R6 onboarding wizard (student and host profiles in the web app).**
 
 Phase 3.2 (static HTML screens) is replaced by designing each screen while it is built in the real web app, using the design system from 3.1. This avoids building every screen twice.
 
@@ -20,7 +20,8 @@ Phase 3.2 (static HTML screens) is replaced by designing each screen while it is
 | **R2 Data model** | **Done** | `packages/db`: SQL migration (35 tables, 12 triggers, 148 constraints), 67 database tests, `docs/DATA_MODEL.md` (ERD), ADR-0004, docker-compose. Prisma models not yet generated (see blockers) |
 | **R3 API foundation** | **Done** | `apps/api`: NestJS 12, Zod config, RFC 9457 errors, Zod validation pipe, health/readiness, Helmet, CORS, rate limit, pino logs with request ids, OpenAPI; 25 e2e tests; ADR-0005 |
 | **R4 Auth & profiles** | **Done** | `packages/shared` (Zod schemas), register / verify email / login / logout / password reset, server-side hashed sessions, CSRF origin guard, secure-by-default session guard, per-account lockout, student & host profiles with onboarding, universities endpoint; 31 new API tests + 18 schema tests; ADR-0006 |
-| R5 Web app shell | Next | Next.js, design tokens in Tailwind, EN/TR routing, first real screens |
+| **R5 Web app** | **Done** | `apps/web`: Next.js 16, next-intl EN/TR routing, landing, register, verify email, sign in, forgot/reset password, dashboard; runtime same-origin `/api` proxy; `TRUST_PROXY` in the API; 11 Playwright e2e tests with axe; ADR-0007 |
+| R6 Onboarding wizard | Next | Student and host profile steps in the web app |
 
 Previous Phase 1 design files (`homebridge-design-doc.md`, `homebridge-landing.html`, `homebridge-cards.html`, `homebridge-dashboard.html`) were **not available** and have not been reviewed.
 
@@ -28,7 +29,9 @@ Previous Phase 1 design files (`homebridge-design-doc.md`, `homebridge-landing.h
 
 Verified (commands actually run, results observed):
 
-- `pnpm check` passes from a clean build: Prettier, ESLint, build, `tsc --noEmit`, 193 tests (52 matching + 18 shared + 67 database + 56 API e2e), against PostgreSQL 16.15. (2026-12-04)
+- `pnpm check` passes from a clean build: Prettier, ESLint, build (including `next build`), `tsc --noEmit`, 194 tests (52 matching + 18 shared + 67 database + 57 API), against PostgreSQL 16.15. (2026-12-04)
+- `pnpm test:e2e`: 11 Playwright tests pass in Chrome against production builds and a throwaway database: register → link from log → verify → sign in → dashboard → sign out → protected redirect; unverified sign-in refused; generic wrong-password error with focus; shared-schema validation; password reset end to end; bogus verification link; locale negotiation; language switch; axe 0 violations (landing EN/TR/mobile, registration errors, dashboard). (2026-12-04)
+- The e2e suite caught two real bugs, both fixed: Next.js rewrites froze `API_URL` at build time (replaced by a runtime proxy route), and the error alert sometimes did not receive focus.
 - Auth mutation check: disabling the session guard, origin guard, account lockout and session revocation on password reset made 19 tests fail; restoring made all pass.
 - Real-process auth smoke test: register → verification link from log → verify → login → profile with cookie → logout → 401; no password or session token in logs.
 - The built API was started as a real process: liveness, readiness (against a migrated database), 404 problem response and Swagger UI answered as expected; an invalid environment made it exit with code 1 and a list of invalid variables.
@@ -46,7 +49,7 @@ Assumptions (not validated):
 
 ## Toolchain versions (pinned)
 
-Node 22 · pnpm 10.28 · TypeScript 6.0.3 (not 7, see ADR-0003) · ESLint 10 · typescript-eslint 8.74 · Prettier 3.10 · Vitest 5.1 · fast-check 4.11 · PostgreSQL 16 · pg 8.23 · Prisma 7.10.1 (not the 8.0 RC, see ADR-0004) · NestJS 12.6 (ESM, Express 5) · Zod 4.6 · Helmet 8 · nestjs-pino 5 · @nestjs/throttler 6 · SWC 1.16 · @node-rs/argon2 2.2
+Node 22 · pnpm 10.28 · TypeScript 6.0.3 (not 7, see ADR-0003) · ESLint 10 · typescript-eslint 8.74 · Prettier 3.10 · Vitest 5.1 · fast-check 4.11 · PostgreSQL 16 · pg 8.23 · Prisma 7.10.1 (not the 8.0 RC, see ADR-0004) · NestJS 12.6 (ESM, Express 5) · Next.js 16.5 · React 19.3 · next-intl 4.16 · Tailwind 4.3 · Playwright 1.65 · Zod 4.6 · Helmet 8 · nestjs-pino 5 · @nestjs/throttler 6 · SWC 1.16 · @node-rs/argon2 2.2
 
 ## Decision impact map
 
@@ -65,6 +68,7 @@ Node 22 · pnpm 10.28 · TypeScript 6.0.3 (not 7, see ADR-0003) · ESLint 10 · 
 | ADR-0004 data layer | `packages/db`, `docs/DATA_MODEL.md` |
 | ADR-0005 API foundation | `apps/api` (supersedes the Jest assumption in ADR-0003) |
 | ADR-0006 auth & sessions | `apps/api/src/auth`, `apps/api/src/profiles`, `packages/shared` |
+| ADR-0007 web app | `apps/web`, `TRUST_PROXY` in `apps/api` |
 
 ## Blockers
 

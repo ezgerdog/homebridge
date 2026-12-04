@@ -15,6 +15,7 @@ describe('loadConfig', () => {
       authRateLimitPerMinute: 10,
       webBaseUrl: 'http://localhost:3000',
       sessionTtlDays: 14,
+      trustProxy: 'loopback',
       secureCookies: false,
       apiDocsEnabled: true,
     });

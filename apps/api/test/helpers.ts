@@ -15,6 +15,7 @@ export function testConfig(overrides: Partial<AppConfig> = {}): AppConfig {
     authRateLimitPerMinute: 1_000,
     webBaseUrl: 'http://localhost:3000',
     sessionTtlDays: 14,
+    trustProxy: 'loopback',
     secureCookies: false,
     apiDocsEnabled: true,
     ...overrides,

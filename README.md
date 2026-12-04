@@ -12,13 +12,24 @@ The hard part of this product is not listing rooms. It is helping two strangers 
 - **Rules the database itself enforces.** A room cannot be double-booked (PostgreSQL exclusion constraint on date ranges). An agreement version comes into force only after _both_ people accepted that exact content hash. Messages cannot cross a block. Audit records are append-only. Even a bug in the API cannot break these.
 - **Defensive authentication.** argon2id, hashed server-side session tokens, `__Host-` cookies, CSRF origin checks, no account enumeration, per-account lockout, instant session revocation, and every route private unless explicitly marked public.
 - **Bilingual and accessible by design.** English and Turkish from day one. The design system targets WCAG 2.2 AA (axe-checked), with large touch targets and an optional larger-text mode for older users, without a separate "senior mode".
-- **Tested where it matters.** 193 automated tests run against a real PostgreSQL database. For the most important rules, the code was deliberately broken to confirm that the tests fail.
+- **Tested where it matters.** 194 unit and integration tests run against a real PostgreSQL database, plus 11 browser end-to-end tests (register → verify → sign in → dashboard, password reset, language switching, axe accessibility scans). For the most important rules, the code was deliberately broken to confirm that the tests fail.
+
+## Screens
+
+| Landing (English, desktop)                                                                        | Landing (Turkish, mobile)                                                                          |
+| ------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------- |
+| ![HomeBridge landing page in English](docs/screenshots/landing-en.png)                            | ![HomeBridge landing page in Turkish on a phone](docs/screenshots/landing-tr-mobile.png)           |
+| **Registration with validation errors**                                                           | **Signed-in dashboard**                                                                            |
+| ![Registration form showing field errors in Turkish](docs/screenshots/register-validation-tr.png) | ![Dashboard greeting a host and listing missing profile fields](docs/screenshots/dashboard-tr.png) |
+
+All names and content in the screenshots are fictional demo data.
 
 ## Architecture
 
 ```mermaid
 flowchart LR
-  web["Web app (Next.js)<br/><i>planned</i>"] -->|"REST /api/v1<br/>session cookie"| api
+  browser(["Browser"]) -->|"same-origin /api/*"| web
+  web["apps/web (Next.js 16)<br/>EN/TR · /api proxy"] -->|"REST /api/v1<br/>session cookie"| api
   subgraph api["apps/api (NestJS 12)"]
     guards["Origin → rate limit → session guards"] --> modules["Auth · Profiles · Universities · Health"]
   end
@@ -32,17 +43,17 @@ A modular monolith: one deployable API, clear module boundaries, shared validati
 
 ## What works today
 
-| Area                                                               | Status         | Tests                         |
-| ------------------------------------------------------------------ | -------------- | ----------------------------- |
-| Compatibility engine (`packages/matching`)                         | Implemented    | 52 (incl. 7 property-based)   |
-| Validation schemas (`packages/shared`)                             | Implemented    | 18                            |
-| Database schema, 35 tables (`packages/db`)                         | Implemented    | 67 (incl. a concurrency race) |
-| API foundation: config, RFC 9457 errors, health, security, OpenAPI | Implemented    | 25                            |
-| Registration, email verification, login, sessions, password reset  | Implemented    | 19                            |
-| Student and host profiles, onboarding                              | Implemented    | 12                            |
-| Design system v0.1 (EN/TR, light/dark)                             | HTML prototype | axe: 0 violations             |
-| Listings, search, applications, messaging, agreements              | Planned        |                               |
-| Web app                                                            | Planned        |                               |
+| Area                                                                  | Status         | Tests                         |
+| --------------------------------------------------------------------- | -------------- | ----------------------------- |
+| Compatibility engine (`packages/matching`)                            | Implemented    | 52 (incl. 7 property-based)   |
+| Validation schemas (`packages/shared`)                                | Implemented    | 18                            |
+| Database schema, 35 tables (`packages/db`)                            | Implemented    | 67 (incl. a concurrency race) |
+| API foundation: config, RFC 9457 errors, health, security, OpenAPI    | Implemented    | 26                            |
+| Registration, email verification, login, sessions, password reset     | Implemented    | 19                            |
+| Student and host profiles, onboarding                                 | Implemented    | 12                            |
+| Design system v0.1 (EN/TR, light/dark)                                | HTML prototype | axe: 0 violations             |
+| Listings, search, applications, messaging, agreements                 | Planned        |                               |
+| Web app: landing, register, verify, sign in, reset, dashboard (EN/TR) | Implemented    | 11 e2e, axe: 0 violations     |
 
 ### API endpoints (v1)
 
@@ -67,9 +78,10 @@ Interactive documentation: `/api/docs` (Swagger UI) when the API runs locally.
 | API      | NestJS 12 (Express 5), Zod 4, pino, Helmet, @nestjs/throttler                    |
 | Database | PostgreSQL 16 (citext, btree_gist), hand-written SQL migrations in Prisma format |
 | Auth     | argon2id, opaque server-side sessions, HttpOnly cookies                          |
-| Testing  | Vitest, fast-check, Supertest, axe-core, real PostgreSQL                         |
+| Testing  | Vitest, fast-check, Supertest, Playwright, axe-core, real PostgreSQL             |
 | Tooling  | pnpm workspaces, ESLint (typescript-eslint strict), Prettier, Docker Compose     |
-| Planned  | Next.js, Tailwind CSS, shadcn/ui, Prisma client                                  |
+| Web      | Next.js 16 (App Router), React 19, next-intl 4, Tailwind CSS 4, Fontsource       |
+| Planned  | shadcn/ui, Prisma client                                                         |
 
 ## Running locally
 
@@ -83,6 +95,8 @@ pnpm check                                                   # format, lint, bui
 
 pnpm --filter @homebridge/db prisma:migrate:deploy           # apply migrations to your dev database
 pnpm --filter @homebridge/api start:local                    # http://localhost:3001/api/docs
+pnpm --filter @homebridge/web dev                            # http://localhost:3000
+pnpm test:e2e                                                # browser tests (after pnpm build)
 ```
 
 In development, emails (verification and reset links) are written to the API log instead of being sent.
@@ -92,9 +106,10 @@ Tests create a throwaway database for each run and drop it afterwards; they neve
 ## Repository layout
 
 ```
+apps/web/            Next.js web app (EN/TR), same-origin /api proxy, Playwright e2e
 apps/api/            NestJS REST API
 packages/matching/   compatibility engine (pure TypeScript)
-packages/shared/     Zod schemas and types shared with the future web app
+packages/shared/     Zod schemas and types shared by the API and the web app
 packages/db/         PostgreSQL migrations, Prisma config, database constraint tests
 design/              design tokens, component prototypes, EN/TR strings
 docs/                product requirements, specs, data model, decision records

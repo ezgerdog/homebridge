@@ -1,0 +1,146 @@
+{
+  "meta": {
+    "title": "HomeBridge — a room near campus, a neighbour at home",
+    "description": "HomeBridge matches university students who need an affordable room with older homeowners who have one to spare."
+  },
+  "common": {
+    "skip": "Skip to content",
+    "demo": "Prototype: all people and homes are fictional",
+    "language": "Language",
+    "loading": "Loading…",
+    "backHome": "Back to the home page"
+  },
+  "nav": {
+    "home": "HomeBridge home",
+    "login": "Sign in",
+    "register": "Create account",
+    "dashboard": "My HomeBridge",
+    "logout": "Sign out"
+  },
+  "landing": {
+    "heroTitle": "A room near campus. A neighbour at home.",
+    "heroLead": "HomeBridge matches students who need an affordable room with older homeowners who have one to spare and would like some company.",
+    "ctaStudent": "I'm looking for a room",
+    "ctaHost": "I have a spare room",
+    "howTitle": "How it works",
+    "how1Title": "Tell us how you live",
+    "how1Body": "Your routine, budget, dates and how much everyday help you're comfortable with. Nothing about your age, health or background.",
+    "how2Title": "See why you'd fit",
+    "how2Body": "Every match shows what lines up, what's worth talking about and what's still missing. No mystery percentages.",
+    "how3Title": "Meet, then agree in writing",
+    "how3Body": "After a first meeting you both accept a shared living agreement. Nothing in it can change unless you both agree.",
+    "studentsTitle": "For students",
+    "studentsBody": "A quiet room you can afford, the total monthly cost up front, and help limited to what you choose: at most six hours a week.",
+    "hostsTitle": "For hosts",
+    "hostsBody": "Company in the evenings, a hand with the weekly shop or a new phone, and a clear agreement about your home and your rules.",
+    "safetyTitle": "Built around trust",
+    "safety1": "Badges say exactly what was checked. A badge is never a safety guarantee.",
+    "safety2": "Your exact address stays private until you both accept an agreement.",
+    "safety3": "HomeBridge is not a care service: no medical or personal care, no handling money.",
+    "safety4": "Report a concern or block someone at any time.",
+    "finalTitle": "Start with a profile. It takes about five minutes.",
+    "finalCta": "Create an account"
+  },
+  "register": {
+    "title": "Create your account",
+    "lead": "You can change everything except your account type later.",
+    "roleLegend": "I'm joining as",
+    "roleStudent": "A student",
+    "roleStudentDesc": "Looking for a room near my university.",
+    "roleHost": "A host",
+    "roleHostDesc": "I have a spare room in my home.",
+    "displayName": "First name",
+    "displayNameHint": "Shown on your profile. You can use a nickname.",
+    "email": "Email",
+    "password": "Password",
+    "passwordHint": "At least 12 characters. A short sentence is easier to remember than random symbols.",
+    "ageConfirm": "I am 18 or older",
+    "submit": "Create account",
+    "submitting": "Creating account…",
+    "haveAccount": "Already have an account?",
+    "doneTitle": "Check your email",
+    "doneBody": "If this email can be used, we've sent a link to confirm it. The link works for 24 hours.",
+    "doneDevNote": "Development mode: emails are written to the API log instead of being sent.",
+    "resend": "Send the link again",
+    "resent": "If the account exists and is unconfirmed, a new link is on its way."
+  },
+  "verify": {
+    "title": "Confirming your email",
+    "success": "Your email is confirmed",
+    "successBody": "You can sign in now.",
+    "failed": "This link is invalid or has expired",
+    "failedBody": "Links work once and for 24 hours. Sign in or register again to get a new one.",
+    "missing": "This page needs the link from your email.",
+    "goLogin": "Sign in"
+  },
+  "login": {
+    "title": "Sign in",
+    "email": "Email",
+    "password": "Password",
+    "submit": "Sign in",
+    "submitting": "Signing in…",
+    "forgot": "Forgot your password?",
+    "noAccount": "New to HomeBridge?"
+  },
+  "forgot": {
+    "title": "Reset your password",
+    "lead": "Enter the email you signed up with. If it belongs to an account, we'll send a link that works for 30 minutes.",
+    "submit": "Send reset link",
+    "done": "If an account uses this email, a reset link is on its way."
+  },
+  "reset": {
+    "title": "Choose a new password",
+    "newPassword": "New password",
+    "submit": "Save new password",
+    "done": "Your password is updated. For your security, you've been signed out everywhere.",
+    "goLogin": "Sign in"
+  },
+  "dashboard": {
+    "greeting": "Hello, {name}",
+    "studentLead": "Let's find you a room. A complete profile gives you more accurate matches.",
+    "hostLead": "Let's get your home ready for the right student.",
+    "accountType": "Account type",
+    "roleSTUDENT": "Student",
+    "roleHOST": "Host",
+    "roleADMIN": "Administrator",
+    "emailVerified": "Email verified",
+    "profileTitle": "Your profile",
+    "profileComplete": "Your profile is complete.",
+    "profileMissing": "Still needed before you can apply or receive applications:",
+    "nextSteps": "Profile editing and onboarding arrive in the next release.",
+    "fields": {
+      "universityId": "University",
+      "budget": "Monthly budget",
+      "dates": "Move-in date and length of stay",
+      "lifestyle": "Daily routine (at least two answers)",
+      "assistance": "Help you're comfortable offering",
+      "generalArea": "General area of your home",
+      "householdDescription": "A short description of your household"
+    }
+  },
+  "errors": {
+    "generic": "Something went wrong on our side. Please try again.",
+    "network": "We couldn't reach HomeBridge. Check your connection and try again.",
+    "summary": "Please fix the highlighted fields.",
+    "INVALID_CREDENTIALS": "Email or password is incorrect.",
+    "EMAIL_NOT_VERIFIED": "Confirm your email address first. Check your inbox for the link.",
+    "ACCOUNT_SUSPENDED": "This account is suspended. Contact support if you think this is a mistake.",
+    "LOGIN_THROTTLED": "Too many failed attempts. Try again in 15 minutes or reset your password.",
+    "RATE_LIMITED": "Too many requests. Wait a minute and try again.",
+    "TOKEN_INVALID": "This link is invalid or has expired.",
+    "ORIGIN_NOT_ALLOWED": "This request was blocked for your security.",
+    "UNAUTHENTICATED": "Please sign in.",
+    "VALIDATION_FAILED": "Please fix the highlighted fields."
+  },
+  "fieldErrors": {
+    "required": "This field is required.",
+    "EMAIL_INVALID": "Enter a valid email address.",
+    "PASSWORD_TOO_SHORT": "Use at least 12 characters.",
+    "PASSWORD_TOO_LONG": "Use at most 128 characters.",
+    "PASSWORD_TOO_COMMON": "This password is too common. Try a short sentence instead.",
+    "PASSWORD_TOO_SIMPLE": "Use more varied characters.",
+    "PASSWORD_CONTAINS_EMAIL": "Don't include your email address in the password.",
+    "AGE_CONFIRMATION_REQUIRED": "HomeBridge is for adults only.",
+    "invalid": "Check this field."
+  }
+}

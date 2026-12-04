@@ -1,0 +1,55 @@
+import { getTranslations } from 'next-intl/server';
+import { Suspense } from 'react';
+import { Link } from '@/i18n/navigation';
+import { getCurrentUser } from '@/lib/api-server';
+import { LanguageSwitcher } from './LanguageSwitcher';
+import { Logo } from './Logo';
+import { LogoutButton } from './LogoutButton';
+
+export async function SiteHeader() {
+  const t = await getTranslations('nav');
+  const user = await getCurrentUser();
+  return (
+    <header className="site-header">
+      <div className="shell">
+        <Link href="/" className="brand" aria-label={t('home')}>
+          <Logo />
+          <span>HomeBridge</span>
+        </Link>
+        <nav className="site-nav" aria-label="Main">
+          {user ? (
+            <>
+              <Link href="/dashboard" className="btn btn-ghost btn-sm">
+                {t('dashboard')}
+              </Link>
+              <LogoutButton label={t('logout')} />
+            </>
+          ) : (
+            <>
+              <Link href="/login" className="btn btn-ghost btn-sm">
+                {t('login')}
+              </Link>
+              <Link href="/register" className="btn btn-primary btn-sm">
+                {t('register')}
+              </Link>
+            </>
+          )}
+          <Suspense>
+            <LanguageSwitcher />
+          </Suspense>
+        </nav>
+      </div>
+    </header>
+  );
+}
+
+export async function SiteFooter() {
+  const t = await getTranslations('common');
+  return (
+    <footer className="site-footer">
+      <div className="shell">
+        <p>{t('demo')}</p>
+      </div>
+    </footer>
+  );
+}

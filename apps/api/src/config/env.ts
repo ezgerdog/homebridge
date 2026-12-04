@@ -28,6 +28,13 @@ export const EnvSchema = z.object({
   /** Base URL of the web app, used to build links in emails. */
   WEB_BASE_URL: z.url().default('http://localhost:3000'),
   SESSION_TTL_DAYS: z.coerce.number().int().min(1).max(90).default(14),
+  /**
+   * Express "trust proxy" setting: which upstream addresses may set X-Forwarded-For.
+   * Default `loopback`: only a proxy on the same machine (the Next.js web app) is trusted,
+   * so clients cannot spoof their IP to bypass rate limits. Behind a load balancer, set
+   * this to its address range or hop count.
+   */
+  TRUST_PROXY: z.string().min(1).default('loopback'),
   /** Serve OpenAPI docs at /api/docs. Defaults to off in production. */
   API_DOCS_ENABLED: z
     .enum(['true', 'false'])
@@ -47,6 +54,7 @@ export interface AppConfig {
   authRateLimitPerMinute: number;
   webBaseUrl: string;
   sessionTtlDays: number;
+  trustProxy: string;
   /** Secure cookies (HTTPS only, `__Host-` prefix) in production. */
   secureCookies: boolean;
   apiDocsEnabled: boolean;
@@ -81,6 +89,7 @@ export function loadConfig(source: Record<string, string | undefined> = process.
     authRateLimitPerMinute: env.AUTH_RATE_LIMIT_PER_MINUTE,
     webBaseUrl: env.WEB_BASE_URL.replace(/\/$/, ''),
     sessionTtlDays: env.SESSION_TTL_DAYS,
+    trustProxy: env.TRUST_PROXY,
     secureCookies: env.NODE_ENV === 'production',
     apiDocsEnabled: env.API_DOCS_ENABLED ?? env.NODE_ENV !== 'production',
   };

@@ -29,6 +29,8 @@ export async function createApp(
   // Read by request-time resolvers (e.g. the stricter auth rate limit).
   (app.getHttpAdapter().getInstance() as { locals: Record<string, unknown> }).locals['hbConfig'] =
     config;
+  // Lets rate limiting and audit logs see the real client IP behind the web app's proxy.
+  app.set('trust proxy', config.trustProxy);
   app.disable('x-powered-by');
   app.use(helmet());
   app.useBodyParser('json', { limit: '100kb' });
