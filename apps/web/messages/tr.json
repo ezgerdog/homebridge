@@ -30,14 +30,14 @@
     "how3Title": "Tanışın, ardından yazılı olarak anlaşın",
     "how3Body": "İlk görüşmenin ardından ev kuralları, yardım saatleri ve masraflar yazılı bir anlaşmayla belirlenir. Anlaşma, iki tarafın onayı olmadan değiştirilemez.",
     "studentsTitle": "Öğrenciler için",
-    "studentsBody": "Bütçene uygun sakin bir oda, baştan belli toplam aylık maliyet ve yalnızca senin seçtiğin kadar yardım: haftada en fazla altı saat.",
+    "studentsBody": "Bütçene uygun, sakin bir oda. Toplam aylık maliyet en baştan bellidir; vereceğin yardımın süresini sen belirlersin ve bu süre haftada altı saati aşamaz.",
     "hostsTitle": "Ev sahipleri için",
-    "hostsBody": "Akşamları sohbet, haftalık alışverişte ya da yeni telefonda bir yardım eli ve eviniz ile kurallarınız hakkında net bir anlaşma.",
+    "hostsBody": "Akşam sohbetleri için güvenilir bir ev arkadaşı, alışveriş ya da teknoloji gibi gündelik işlerde destek ve ev kurallarının yazılı olarak belirlendiği açık bir anlaşma.",
     "safetyTitle": "Güven üzerine kurulu",
-    "safety1": "Her profilde neyin doğrulandığını görürsün, örneğin e-posta adresi. Yine de karar vermeden önce mutlaka yüz yüze tanışın.",
-    "safety2": "Evin tam adresi, ikiniz de anlaşmayı kabul edene kadar gizli kalır.",
-    "safety3": "Porchlight bir bakım hizmeti değil: tıbbi ya da kişisel bakım ve para işleri hiçbir anlaşmaya girmez.",
-    "safety4": "Seni rahatsız eden bir durumu her an bildirebilir, istediğin kişiyi engelleyebilirsin."
+    "safety1": "Profillerde hangi bilgilerin doğrulandığı açıkça belirtilir (örneğin e-posta adresi). Karar vermeden önce yüz yüze tanışılması önerilir.",
+    "safety2": "Evin tam adresi, iki taraf da anlaşmayı onaylayana kadar paylaşılmaz.",
+    "safety3": "Porchlight bir bakım hizmeti değildir. Tıbbi ya da kişisel bakım ve para işleri hiçbir anlaşmanın kapsamına girmez.",
+    "safety4": "Kullanıcılar, yaşadıkları herhangi bir sorunu her an bildirebilir ve karşı tarafı engelleyebilir."
   },
   "register": {
     "title": "Hesabını oluştur",
