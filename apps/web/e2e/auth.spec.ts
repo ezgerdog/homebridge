@@ -21,6 +21,15 @@ test.describe('account lifecycle', () => {
     await expect(page.getByText('E-posta doğrulandı')).toBeVisible();
     await expectNoA11yViolations(page);
 
+    // Account menu: compact button, links revealed on demand, Escape closes it.
+    const menuButton = page.getByRole('button', { name: /Hesap menüsü/ });
+    await menuButton.click();
+    await expect(menuButton).toHaveAttribute('aria-expanded', 'true');
+    await expect(page.getByRole('link', { name: 'Profilim' })).toBeVisible();
+    await page.keyboard.press('Escape');
+    await expect(menuButton).toHaveAttribute('aria-expanded', 'false');
+    await expect(menuButton).toBeFocused();
+    await menuButton.click();
     await page.getByRole('button', { name: 'Çıkış yap' }).click();
     await expect(page).toHaveURL(/\/tr\/login$/);
     await open(page, '/tr/dashboard');

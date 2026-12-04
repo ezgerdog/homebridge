@@ -15,6 +15,9 @@ test.describe('onboarding (R6)', () => {
     await next(page);
     await expect(page.locator('#form-alert')).toBeFocused();
     await expect(page.locator('#f-universityId')).toHaveAttribute('aria-invalid', 'true');
+    await expect(page.locator('#g-gender-error')).toBeVisible();
+    await page.locator('input[name=gender][value=FEMALE] >> xpath=..').click();
+    await page.locator('input[name=housemateGenderPreference][value=FEMALE] >> xpath=..').click();
     await page.locator('#f-universityId').selectOption({ index: 1 });
     await page.getByLabel('English').check();
     await next(page);
@@ -62,6 +65,7 @@ test.describe('onboarding (R6)', () => {
     await expect(page.getByRole('heading', { level: 1 })).toHaveText('Check and finish');
     await expect(page.getByText('Everything required is filled in.')).toBeVisible();
     await expect(page.getByText('Up to 4 hours a week')).toBeVisible();
+    await expect(page.getByRole('definition').filter({ hasText: 'A woman' })).toBeVisible();
     await expectNoA11yViolations(page);
     await page.getByRole('button', { name: 'Finish my profile' }).click();
     await expect(page).toHaveURL(/\/en\/dashboard\?welcome=1$/);
@@ -76,6 +80,7 @@ test.describe('onboarding (R6)', () => {
     await expect(page.locator('html')).toHaveAttribute('data-text-size', 'large');
     await open(page, '/tr/onboarding');
     await expect(page.getByRole('heading', { level: 1 })).toHaveText('Seni tanıyalım');
+    await page.locator('input[name=gender][value=FEMALE] >> xpath=..').click();
     await page.locator('#f-generalArea').fill('Moda, Kadıköy');
     await next(page);
     await page

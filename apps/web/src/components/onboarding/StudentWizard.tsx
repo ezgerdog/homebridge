@@ -13,8 +13,15 @@ import { useState } from 'react';
 import { Field } from '@/components/Field';
 import type { FieldErrors } from '@/lib/form-errors';
 import { Check, Choice, Group, LabelText, Likert, SelectField, TextArea } from './controls';
+import { GenderFields } from './GenderFields';
 import { ReviewList, type ReviewRow } from './ReviewList';
-import { LANGUAGE_OPTIONS, type StudentProfile, type University } from './types';
+import {
+  LANGUAGE_OPTIONS,
+  type Gender,
+  type HousematePref,
+  type StudentProfile,
+  type University,
+} from './types';
 import { useWizard } from './use-wizard';
 import { WizardShell } from './WizardShell';
 
@@ -47,6 +54,8 @@ export function StudentWizard({
 
   const [profile, setProfile] = useState(initial);
   const [displayName, setDisplayName] = useState(initial.displayName);
+  const [gender, setGender] = useState<Gender | undefined>(initial.gender ?? undefined);
+  const [genderPref, setGenderPref] = useState<HousematePref>(initial.housemateGenderPreference);
   const [universityId, setUniversityId] = useState(initial.universityId ?? '');
   const [fieldOfStudy, setFieldOfStudy] = useState(initial.fieldOfStudy ?? '');
   const [languages, setLanguages] = useState<string[]>(initial.languages);
@@ -85,11 +94,14 @@ export function StudentWizard({
     switch (step) {
       case 'about':
         if (!displayName.trim()) errors['displayName'] = 'required';
+        if (!gender) errors['gender'] = 'required';
         if (!universityId) errors['universityId'] = 'required';
         return {
           errors,
           patch: {
             displayName,
+            ...(gender ? { gender } : {}),
+            housemateGenderPreference: genderPref,
             universityId: universityId || null,
             fieldOfStudy: fieldOfStudy.trim() || null,
             languages,
@@ -180,6 +192,16 @@ export function StudentWizard({
 
   const rows: ReviewRow[] = [
     { label: t('summary.displayName'), value: profile.displayName, step: 0 },
+    {
+      label: t('summary.gender'),
+      value: profile.gender ? t(`gender.${profile.gender}`) : undefined,
+      step: 0,
+    },
+    {
+      label: t('summary.housemateGenderPreference'),
+      value: t(`pref.${profile.housemateGenderPreference}`),
+      step: 0,
+    },
     { label: t('summary.universityId'), value: universityName(profile.universityId), step: 0 },
     { label: t('summary.fieldOfStudy'), value: profile.fieldOfStudy ?? undefined, step: 0 },
     {
@@ -274,6 +296,14 @@ export function StudentWizard({
             onChange={(e) => setDisplayName(e.target.value)}
             errorKey={w.errors['displayName']}
             required
+          />
+          <GenderFields
+            audience="student"
+            gender={gender}
+            onGender={setGender}
+            preference={genderPref}
+            onPreference={setGenderPref}
+            errorKey={w.errors['gender']}
           />
           <SelectField
             name="universityId"

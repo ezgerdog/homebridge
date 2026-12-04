@@ -1,15 +1,16 @@
 import { getTranslations } from 'next-intl/server';
 import { Suspense } from 'react';
 import { Link } from '@/i18n/navigation';
-import { getCurrentUser } from '@/lib/api-server';
+import { getCurrentUser, getDisplayName } from '@/lib/api-server';
+import { AccountMenu } from './AccountMenu';
 import { LanguageSwitcher } from './LanguageSwitcher';
 import { Logo } from './Logo';
-import { LogoutButton } from './LogoutButton';
 import { TextSizeSwitcher, type TextSize } from './TextSizeSwitcher';
 
 export async function SiteHeader({ textSize }: { textSize: TextSize }) {
   const t = await getTranslations('nav');
   const user = await getCurrentUser();
+  const name = user ? ((await getDisplayName()) ?? user.email) : undefined;
   return (
     <header className="site-header">
       <div className="shell">
@@ -18,14 +19,7 @@ export async function SiteHeader({ textSize }: { textSize: TextSize }) {
           <span>Porchlight</span>
         </Link>
         <nav className="site-nav" aria-label="Main">
-          {user ? (
-            <>
-              <Link href="/dashboard" className="btn btn-ghost btn-sm">
-                {t('dashboard')}
-              </Link>
-              <LogoutButton label={t('logout')} />
-            </>
-          ) : (
+          {!user && (
             <>
               <Link href="/login" className="btn btn-ghost btn-sm">
                 {t('login')}
@@ -39,6 +33,17 @@ export async function SiteHeader({ textSize }: { textSize: TextSize }) {
           <Suspense>
             <LanguageSwitcher />
           </Suspense>
+          {user && name && (
+            <AccountMenu
+              name={name}
+              labels={{
+                account: t('account'),
+                dashboard: t('dashboard'),
+                profile: t('profile'),
+                logout: t('logout'),
+              }}
+            />
+          )}
         </nav>
       </div>
     </header>

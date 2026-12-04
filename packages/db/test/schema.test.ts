@@ -43,7 +43,7 @@ const EXPECTED_TABLES = [
 
 describe('schema', () => {
   it('applies every migration on a fresh database', () => {
-    expect(inject('migrations')).toEqual(['20261203000000_init']);
+    expect(inject('migrations')).toEqual(['20261203000000_init', '20261204000000_gender']);
   });
 
   it('creates exactly the expected tables', async () => {
@@ -61,13 +61,20 @@ describe('schema', () => {
     expect(rows.map((r) => r.extname)).toEqual(['btree_gist', 'citext']);
   });
 
-  it('stores no date of birth, gender or health columns anywhere', async () => {
+  it('stores no date of birth, religion, ethnicity or health columns anywhere', async () => {
     const { rows } = await pool.query<{ table_name: string; column_name: string }>(
       `SELECT table_name, column_name FROM information_schema.columns
        WHERE table_schema = 'public'
-         AND column_name ~* '(birth|gender|sex|religion|ethnic|nationality|health|disab|diagnos)'`,
+         AND column_name ~* '(birth|gender|sex|religion|ethnic|nationality|health|disab|diagnos)'
+       ORDER BY table_name, column_name`,
     );
-    expect(rows).toEqual([]);
+    // ADR-0008: gender exists only to honour an opt-in housemate preference, on profiles.
+    expect(rows).toEqual([
+      { table_name: 'host_profile', column_name: 'gender' },
+      { table_name: 'host_profile', column_name: 'housemate_gender_preference' },
+      { table_name: 'student_profile', column_name: 'gender' },
+      { table_name: 'student_profile', column_name: 'housemate_gender_preference' },
+    ]);
   });
 
   it('enum values match the compatibility engine catalogs', async () => {

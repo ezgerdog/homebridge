@@ -30,6 +30,8 @@ export interface StudentProfileView {
   smokingPreference: 'NEVER' | 'OUTSIDE_OK' | 'ANY';
   petsPreference: 'NONE' | 'OK';
   preferredCommuteMinutes: number | null;
+  gender: Gender | null;
+  housemateGenderPreference: HousemateGenderPreference;
   ruleAnswers: Record<string, boolean>;
   version: number;
   onboardingStep: number;
@@ -43,12 +45,16 @@ export interface HostProfileView {
   generalArea: string | null;
   languages: string[];
   householdDescription: string | null;
+  gender: Gender | null;
+  housemateGenderPreference: HousemateGenderPreference;
   version: number;
   onboardingStep: number;
   onboardingCompletedAt: string | null;
 }
 
 type Row = Record<string, unknown>;
+type Gender = 'FEMALE' | 'MALE' | 'OTHER' | 'UNDISCLOSED';
+type HousemateGenderPreference = 'ANY' | 'FEMALE' | 'MALE';
 
 function pickDefined<T extends Record<string, number | null>>(
   source: T,
@@ -124,6 +130,8 @@ export class ProfilesRepository {
       smokingPreference: r['smoking_preference'] as StudentProfileView['smokingPreference'],
       petsPreference: r['pets_preference'] as StudentProfileView['petsPreference'],
       preferredCommuteMinutes: r['preferred_commute_minutes'] as number | null,
+      gender: r['gender'] as Gender | null,
+      housemateGenderPreference: r['housemate_gender_preference'] as HousemateGenderPreference,
       ruleAnswers: r['rules'] as Record<string, boolean>,
       version: r['version'] as number,
       onboardingStep: r['onboarding_step'] as number,
@@ -142,6 +150,8 @@ export class ProfilesRepository {
       generalArea: r['general_area'] as string | null,
       languages: r['languages'] as string[],
       householdDescription: r['household_description'] as string | null,
+      gender: r['gender'] as Gender | null,
+      housemateGenderPreference: r['housemate_gender_preference'] as HousemateGenderPreference,
       version: r['version'] as number,
       onboardingStep: r['onboarding_step'] as number,
       onboardingCompletedAt: (r['onboarding_completed_at'] as Date | null)?.toISOString() ?? null,
@@ -210,6 +220,14 @@ export class ProfilesRepository {
       u.set('preferred_commute_minutes', patch.preferredCommuteMinutes);
       affectsMatching = true;
     }
+    if (patch.gender !== undefined) {
+      u.set('gender', patch.gender);
+      affectsMatching = true;
+    }
+    if (patch.housemateGenderPreference !== undefined) {
+      u.set('housemate_gender_preference', patch.housemateGenderPreference);
+      affectsMatching = true;
+    }
 
     if (patch.ruleAnswers) {
       for (const [rule, accepted] of Object.entries(patch.ruleAnswers)) {
@@ -239,6 +257,9 @@ export class ProfilesRepository {
     if (patch.languages !== undefined) u.set('languages', patch.languages);
     if (patch.householdDescription !== undefined)
       u.set('household_description', patch.householdDescription);
+    if (patch.gender !== undefined) u.set('gender', patch.gender);
+    if (patch.housemateGenderPreference !== undefined)
+      u.set('housemate_gender_preference', patch.housemateGenderPreference);
     if (patch.onboardingStep !== undefined) u.set('onboarding_step', patch.onboardingStep);
     u.raw('version = version + 1');
     u.raw('updated_at = now()');

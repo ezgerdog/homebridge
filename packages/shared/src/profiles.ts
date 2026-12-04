@@ -11,6 +11,10 @@ export {
 } from '@homebridge/matching';
 
 const Likert = z.number().int().min(1).max(5);
+
+/** Used only to honour housemate preferences; never shown on a profile. */
+export const GENDERS = ['FEMALE', 'MALE', 'OTHER', 'UNDISCLOSED'] as const;
+export const HOUSEMATE_GENDER_PREFERENCES = ['ANY', 'FEMALE', 'MALE'] as const;
 const IsoDate = z.iso.date();
 const LanguageCode = z.string().regex(/^[a-z]{2}$/);
 
@@ -60,6 +64,8 @@ export const StudentProfilePatchSchema = z
     smokingPreference: z.enum(['NEVER', 'OUTSIDE_OK', 'ANY']),
     petsPreference: z.enum(['NONE', 'OK']),
     preferredCommuteMinutes: z.number().int().min(1).max(240).nullable(),
+    gender: z.enum(GENDERS),
+    housemateGenderPreference: z.enum(HOUSEMATE_GENDER_PREFERENCES),
     ruleAnswers: z.partialRecord(z.enum(HOUSE_RULES), z.boolean()),
     onboardingStep: z.number().int().min(0).max(20),
     locale: z.enum(LOCALES),
@@ -76,6 +82,8 @@ export const HostProfilePatchSchema = z
     generalArea: z.string().trim().max(120).nullable(),
     languages: z.array(LanguageCode).max(10),
     householdDescription: z.string().trim().max(600).nullable(),
+    gender: z.enum(GENDERS),
+    housemateGenderPreference: z.enum(HOUSEMATE_GENDER_PREFERENCES),
     onboardingStep: z.number().int().min(0).max(20),
     locale: z.enum(LOCALES),
   })
@@ -90,6 +98,7 @@ export type HostProfilePatch = z.infer<typeof HostProfilePatchSchema>;
  */
 export const STUDENT_REQUIRED_FOR_ONBOARDING = [
   'displayName',
+  'gender',
   'universityId',
   'budget',
   'dates',
@@ -102,6 +111,7 @@ export const MIN_LIFESTYLE_ITEMS = MODEL_V0.minLifestyleItems;
 
 export const HOST_REQUIRED_FOR_ONBOARDING = [
   'displayName',
+  'gender',
   'generalArea',
   'householdDescription',
 ] as const;

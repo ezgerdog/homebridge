@@ -23,6 +23,7 @@ const noProfile = () =>
 /** Required before onboarding can be completed (MVP_SPEC US-2.1 / US-2.2). */
 export function missingForStudent(p: StudentProfileView): string[] {
   const missing: string[] = [];
+  if (!p.gender) missing.push('gender');
   if (!p.universityId) missing.push('universityId');
   if (!p.budget) missing.push('budget');
   if (!p.dates) missing.push('dates');
@@ -33,6 +34,7 @@ export function missingForStudent(p: StudentProfileView): string[] {
 
 export function missingForHost(p: HostProfileView): string[] {
   const missing: string[] = [];
+  if (!p.gender) missing.push('gender');
   if (!p.generalArea) missing.push('generalArea');
   if (!p.householdDescription) missing.push('householdDescription');
   return missing;

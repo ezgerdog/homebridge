@@ -1,3 +1,6 @@
+export type Gender = 'FEMALE' | 'MALE' | 'OTHER' | 'UNDISCLOSED';
+export type HousematePref = 'ANY' | 'FEMALE' | 'MALE';
+
 /** Shapes returned by GET/PATCH /api/v1/profiles/me (apps/api/src/profiles/profiles.repository.ts). */
 export interface StudentProfile {
   role: 'STUDENT';
@@ -16,6 +19,8 @@ export interface StudentProfile {
   smokingPreference: 'NEVER' | 'OUTSIDE_OK' | 'ANY';
   petsPreference: 'NONE' | 'OK';
   preferredCommuteMinutes: number | null;
+  gender: Gender | null;
+  housemateGenderPreference: HousematePref;
   ruleAnswers: Record<string, boolean>;
   onboardingStep: number;
   onboardingCompletedAt: string | null;
@@ -29,6 +34,8 @@ export interface HostProfile {
   generalArea: string | null;
   languages: string[];
   householdDescription: string | null;
+  gender: Gender | null;
+  housemateGenderPreference: HousematePref;
   onboardingStep: number;
   onboardingCompletedAt: string | null;
   missingForOnboarding: string[];

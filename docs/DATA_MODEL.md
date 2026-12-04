@@ -117,7 +117,7 @@ A mutation check was run on 2026-12-03: removing rules 1, 5, 8 and 13 from the m
 | Agreements | `agreement*` | Parties only; T&S during a dispute |
 | Verification | `verification_request` | Demo records only; no documents stored |
 
-Not stored at all: date of birth (only an 18+ confirmation timestamp), gender, religion, ethnicity, nationality, health or disability data. A schema test fails if a column with such a name appears.
+Not stored at all: date of birth (only an 18+ confirmation timestamp), religion, ethnicity, nationality, health or disability data. A schema test fails if a column with such a name appears. Gender is the one exception (ADR-0008): `gender` and `housemate_gender_preference` on the two profile tables, used only for an opt-in housemate preference, never shown or scored.
 
 ## 5. Deletion and retention
 

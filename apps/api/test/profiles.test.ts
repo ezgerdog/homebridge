@@ -24,6 +24,8 @@ const COMPLETE_STUDENT = () => ({
   dates: { moveIn: '2027-02-01', desiredMonths: 9 },
   lifestyle: { sleepSchedule: 3, noiseLevel: 2, tidiness: 4 },
   assistance: { maxWeeklyHours: 4, categories: ['GROCERY_SHOPPING', 'TECH_HELP'] },
+  gender: 'FEMALE',
+  housemateGenderPreference: 'ANY',
 });
 
 describe('student profile', () => {
@@ -37,6 +39,7 @@ describe('student profile', () => {
       onboardingCompletedAt: null,
     });
     expect(res.body.missingForOnboarding).toEqual([
+      'gender',
       'universityId',
       'budget',
       'dates',
@@ -125,6 +128,7 @@ describe('student profile', () => {
     const early = await agent.post('/api/v1/profiles/me/complete-onboarding').expect(422);
     expect(early.body.code).toBe('PROFILE_INCOMPLETE');
     expect(early.body.errors.map((e: { path: string }) => e.path)).toEqual([
+      'gender',
       'universityId',
       'budget',
       'dates',
@@ -155,11 +159,15 @@ describe('host profile', () => {
         generalArea: 'Kadıköy, Istanbul',
         householdDescription: 'A quiet flat with a garden.',
         languages: ['tr', 'en'],
+        gender: 'FEMALE',
+        housemateGenderPreference: 'FEMALE',
       })
       .expect(200);
     expect(res.body).toMatchObject({
       role: 'HOST',
       generalArea: 'Kadıköy, Istanbul',
+      gender: 'FEMALE',
+      housemateGenderPreference: 'FEMALE',
       missingForOnboarding: [],
     });
     await agent.post('/api/v1/profiles/me/complete-onboarding').expect(200);
@@ -181,6 +189,31 @@ describe('universities', () => {
       city: 'Istanbul',
       isDemo: true,
     });
+  });
+});
+
+describe('gender and housemate preference', () => {
+  it('is required for onboarding, bumps the matching version and rejects unknown values', async () => {
+    const { agent } = await signedInAgent(app, mailer, 'STUDENT');
+    const before = (await agent.get('/api/v1/profiles/me').expect(200)).body;
+    expect(before).toMatchObject({ gender: null, housemateGenderPreference: 'ANY' });
+
+    const res = await agent
+      .patch('/api/v1/profiles/me/student')
+      .send({ gender: 'UNDISCLOSED', housemateGenderPreference: 'FEMALE' })
+      .expect(200);
+    expect(res.body).toMatchObject({
+      gender: 'UNDISCLOSED',
+      housemateGenderPreference: 'FEMALE',
+      version: before.version + 1,
+    });
+    expect(res.body.missingForOnboarding).not.toContain('gender');
+
+    const bad = await agent
+      .patch('/api/v1/profiles/me/student')
+      .send({ gender: 'WOMAN' })
+      .expect(400);
+    expect(bad.body.errors[0]).toMatchObject({ path: 'gender' });
   });
 });
 

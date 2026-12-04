@@ -14,8 +14,10 @@
     "home": "Porchlight home",
     "login": "Sign in",
     "register": "Create account",
-    "dashboard": "My Porchlight",
-    "logout": "Sign out"
+    "dashboard": "Dashboard",
+    "logout": "Sign out",
+    "profile": "My profile",
+    "account": "Account menu"
   },
   "landing": {
     "heroLine1": "A room near campus.",
@@ -117,7 +119,8 @@
       "lifestyle": "Daily routine (at least two answers)",
       "assistance": "Help you're comfortable offering",
       "generalArea": "General area of your home",
-      "householdDescription": "A short description of your household"
+      "householdDescription": "A short description of your household",
+      "gender": "Gender"
     },
     "completeCta": "Complete your profile",
     "editCta": "Edit your profile",
@@ -207,7 +210,14 @@
       "householdDescription": "Tell students about your home",
       "householdDescriptionHint": "Who lives there, what a normal day looks like and anything a student should know. Up to 600 characters.",
       "hostBio": "A few words about you",
-      "hostBioHint": "Your interests, your routine, what you'd enjoy doing together. Up to 600 characters."
+      "hostBioHint": "Your interests, your routine, what you'd enjoy doing together. Up to 600 characters.",
+      "gender": "Your gender",
+      "genderHint": "Used only to match housemate preferences. It is never shown on your profile.",
+      "hostGender": "Your gender",
+      "hostGenderHint": "Used only to match housemate preferences. It is never shown on your profile.",
+      "prefStudent": "Who would you prefer to live with?",
+      "prefHost": "Which student would you prefer to live with?",
+      "prefHint": "If you choose a preference, you are only matched with people it fits, which can mean fewer options."
     },
     "lang": {
       "tr": "Turkish",
@@ -344,9 +354,22 @@
       "ruleAnswers": "House rules you accept",
       "generalArea": "Area",
       "householdDescription": "Your home",
-      "displayName": "Name"
+      "displayName": "Name",
+      "gender": "Gender",
+      "housemateGenderPreference": "Housemate preference"
     },
-    "answered": "{count} of {total} answered"
+    "answered": "{count} of {total} answered",
+    "gender": {
+      "FEMALE": "Female",
+      "MALE": "Male",
+      "OTHER": "Other",
+      "UNDISCLOSED": "Prefer not to say"
+    },
+    "pref": {
+      "ANY": "No preference",
+      "FEMALE": "A woman",
+      "MALE": "A man"
+    }
   },
   "textSize": {
     "label": "Text size",

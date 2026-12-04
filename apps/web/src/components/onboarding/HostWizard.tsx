@@ -6,8 +6,9 @@ import { useState } from 'react';
 import { Field } from '@/components/Field';
 import type { FieldErrors } from '@/lib/form-errors';
 import { Check, Group, LabelText, TextArea } from './controls';
+import { GenderFields } from './GenderFields';
 import { ReviewList, type ReviewRow } from './ReviewList';
-import { LANGUAGE_OPTIONS, type HostProfile } from './types';
+import { LANGUAGE_OPTIONS, type Gender, type HostProfile, type HousematePref } from './types';
 import { useWizard } from './use-wizard';
 import { WizardShell } from './WizardShell';
 
@@ -25,6 +26,8 @@ export function HostWizard({
   const tf = useTranslations('dashboard.fields');
   const [profile, setProfile] = useState(initial);
   const [displayName, setDisplayName] = useState(initial.displayName);
+  const [gender, setGender] = useState<Gender | undefined>(initial.gender ?? undefined);
+  const [genderPref, setGenderPref] = useState<HousematePref>(initial.housemateGenderPreference);
   const [generalArea, setGeneralArea] = useState(initial.generalArea ?? '');
   const [languages, setLanguages] = useState<string[]>(initial.languages);
   const [household, setHousehold] = useState(initial.householdDescription ?? '');
@@ -44,8 +47,18 @@ export function HostWizard({
     const errors: FieldErrors = {};
     if (step === 'about') {
       if (!displayName.trim()) errors['displayName'] = 'required';
+      if (!gender) errors['gender'] = 'required';
       if (!generalArea.trim()) errors['generalArea'] = 'required';
-      return { errors, patch: { displayName, generalArea: generalArea.trim() || null, languages } };
+      return {
+        errors,
+        patch: {
+          displayName,
+          ...(gender ? { gender } : {}),
+          housemateGenderPreference: genderPref,
+          generalArea: generalArea.trim() || null,
+          languages,
+        },
+      };
     }
     if (!household.trim()) errors['householdDescription'] = 'required';
     return {
@@ -73,6 +86,16 @@ export function HostWizard({
 
   const rows: ReviewRow[] = [
     { label: t('summary.displayName'), value: profile.displayName, step: 0 },
+    {
+      label: t('summary.gender'),
+      value: profile.gender ? t(`gender.${profile.gender}`) : undefined,
+      step: 0,
+    },
+    {
+      label: t('summary.housemateGenderPreference'),
+      value: t(`pref.${profile.housemateGenderPreference}`),
+      step: 0,
+    },
     { label: t('summary.generalArea'), value: profile.generalArea ?? undefined, step: 0 },
     {
       label: t('summary.languages'),
@@ -110,6 +133,14 @@ export function HostWizard({
             onChange={(e) => setDisplayName(e.target.value)}
             errorKey={w.errors['displayName']}
             required
+          />
+          <GenderFields
+            audience="host"
+            gender={gender}
+            onGender={setGender}
+            preference={genderPref}
+            onPreference={setGenderPref}
+            errorKey={w.errors['gender']}
           />
           <Field
             name="generalArea"

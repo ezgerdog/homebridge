@@ -14,8 +14,10 @@
     "home": "Porchlight ana sayfa",
     "login": "Giriş yap",
     "register": "Hesap oluştur",
-    "dashboard": "Porchlight'ım",
-    "logout": "Çıkış yap"
+    "dashboard": "Panelim",
+    "logout": "Çıkış yap",
+    "profile": "Profilim",
+    "account": "Hesap menüsü"
   },
   "landing": {
     "heroLine1": "Kampüse yakın bir oda.",
@@ -117,7 +119,8 @@
       "lifestyle": "Günlük düzen (en az iki cevap)",
       "assistance": "Vermeye hazır olduğun yardım",
       "generalArea": "Evinin bulunduğu genel bölge",
-      "householdDescription": "Evinizi anlatan kısa bir açıklama"
+      "householdDescription": "Evinizi anlatan kısa bir açıklama",
+      "gender": "Cinsiyet"
     },
     "completeCta": "Profilini tamamla",
     "editCta": "Profilini düzenle",
@@ -207,7 +210,14 @@
       "householdDescription": "Öğrencilere evinizi anlatın",
       "householdDescriptionHint": "Evde kimler yaşıyor, sıradan bir gün nasıl geçiyor, öğrencinin bilmesi gereken bir şey var mı? En fazla 600 karakter.",
       "hostBio": "Kendinizden biraz bahsedin",
-      "hostBioHint": "İlgi alanlarınız, günlük düzeniniz, birlikte neler yapmaktan hoşlanırsınız? En fazla 600 karakter."
+      "hostBioHint": "İlgi alanlarınız, günlük düzeniniz, birlikte neler yapmaktan hoşlanırsınız? En fazla 600 karakter.",
+      "gender": "Cinsiyetin",
+      "genderHint": "Yalnızca ev arkadaşı tercihlerini eşleştirmek için kullanılır, profilinde gösterilmez.",
+      "hostGender": "Cinsiyetiniz",
+      "hostGenderHint": "Yalnızca ev arkadaşı tercihlerini eşleştirmek için kullanılır, profilinizde gösterilmez.",
+      "prefStudent": "Hangi cinsiyetten bir ev sahibiyle yaşamayı tercih edersin?",
+      "prefHost": "Hangi cinsiyetten bir öğrenciyle yaşamayı tercih edersiniz?",
+      "prefHint": "Bir tercih belirtirsen yalnızca bu tercihe uyan kişilerle eşleşirsin; bu, seçeneklerini azaltabilir."
     },
     "lang": {
       "tr": "Türkçe",
@@ -344,9 +354,22 @@
       "ruleAnswers": "Kabul ettiğin ev kuralları",
       "generalArea": "Semt",
       "householdDescription": "Eviniz",
-      "displayName": "Ad"
+      "displayName": "Ad",
+      "gender": "Cinsiyet",
+      "housemateGenderPreference": "Ev arkadaşı tercihi"
     },
-    "answered": "{total} sorudan {count} tanesi cevaplandı"
+    "answered": "{total} sorudan {count} tanesi cevaplandı",
+    "gender": {
+      "FEMALE": "Kadın",
+      "MALE": "Erkek",
+      "OTHER": "Diğer",
+      "UNDISCLOSED": "Belirtmek istemiyorum"
+    },
+    "pref": {
+      "ANY": "Fark etmez",
+      "FEMALE": "Kadın",
+      "MALE": "Erkek"
+    }
   },
   "textSize": {
     "label": "Yazı boyutu",

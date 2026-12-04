@@ -23,6 +23,7 @@ Phase 3.2 (static HTML screens) is replaced by designing each screen while it is
 | **R5 Web app** | **Done** | `apps/web`: Next.js 16, next-intl EN/TR routing, landing, register, verify email, sign in, forgot/reset password, dashboard; runtime same-origin `/api` proxy; `TRUST_PROXY` in the API; 11 Playwright e2e tests with axe; ADR-0007 |
 | **Public demo** | **Live** | https://homebridge-ruby.vercel.app (Vercel) → API on Render → Supabase Postgres (schema `homebridge`, least-privilege role); `docs/DEPLOYMENT.md` |
 | **R6 Onboarding** | **Done** | Student wizard (6 steps: about, budget and dates, routine, help, living together, review) and host wizard (3 steps); saves per step and resumes where you left off; shared Zod schemas; Standard/Larger text switch, larger by default for hosts; 5 new e2e tests with axe. Room size moves to R8 with listings. |
+| **R6.1 Gender and account menu** | **Done** | Gender (required, "prefer not to say" allowed) and an opt-in housemate gender preference on both profiles, never shown or scored (ADR-0008, migration `20261204000000_gender`, applied to Supabase); header account menu (Dashboard, My profile, Sign out) and compact header controls |
 | R7 Trusted contacts | Planned | Family member or friend helps the host; only the host accepts |
 | R8 Listings and matching | Planned | Listing form with suggested help hours, compatibility results |
 | R9 Applications and messaging | Planned | Apply, intro meeting, conversation |
@@ -35,7 +36,7 @@ Previous Phase 1 design files (`homebridge-design-doc.md`, `homebridge-landing.h
 
 Verified (commands actually run, results observed):
 
-- `pnpm check` passes from a clean build: Prettier, ESLint, build (including `next build`), `tsc --noEmit`, 197 tests (52 matching + 18 shared + 67 database + 60 API), against PostgreSQL 16.15. (2026-12-04)
+- `pnpm check` passes from a clean build: Prettier, ESLint, build (including `next build`), `tsc --noEmit`, 198 tests (52 matching + 18 shared + 67 database + 61 API), against PostgreSQL 16.15. (2026-12-04)
 - `pnpm test:e2e`: 16 Playwright tests pass (R6 added the student and host wizards, text size and the onboarding guard). Earlier 11 in Chrome against production builds and a throwaway database: register → link from log → verify → sign in → dashboard → sign out → protected redirect; unverified sign-in refused; generic wrong-password error with focus; shared-schema validation; password reset end to end; bogus verification link; locale negotiation; language switch; axe 0 violations (landing EN/TR/mobile, registration errors, dashboard). (2026-12-04)
 - The e2e suite caught two real bugs, both fixed: Next.js rewrites froze `API_URL` at build time (replaced by a runtime proxy route), and the error alert sometimes did not receive focus.
 - Auth mutation check: disabling the session guard, origin guard, account lockout and session revocation on password reset made 19 tests fail; restoring made all pass.
@@ -74,6 +75,7 @@ Node 22 · pnpm 10.28 · TypeScript 6.0.3 (not 7, see ADR-0003) · ESLint 10 · 
 | ADR-0004 data layer | `packages/db`, `docs/DATA_MODEL.md` |
 | ADR-0005 API foundation | `apps/api` (supersedes the Jest assumption in ADR-0003) |
 | ADR-0006 auth & sessions | `apps/api/src/auth`, `apps/api/src/profiles`, `packages/shared` |
+| ADR-0008 gender preference | `20261204000000_gender`, `packages/shared/src/profiles.ts`, onboarding wizards |
 | ADR-0007 web app | `apps/web`, `TRUST_PROXY` in `apps/api` |
 
 ## Blockers
