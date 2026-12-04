@@ -2,6 +2,14 @@ import { ASSISTANCE_CATEGORIES, HOUSE_RULES, MODEL_V0 } from '@homebridge/matchi
 import { z } from 'zod';
 import { DisplayNameSchema, LOCALES } from './auth.js';
 
+// Catalogs re-exported so the web app can build forms from the same lists the engine uses.
+export {
+  ASSISTANCE_CATEGORIES,
+  HOUSE_RULES,
+  LIFESTYLE_ITEMS,
+  SOCIAL_ITEMS,
+} from '@homebridge/matching';
+
 const Likert = z.number().int().min(1).max(5);
 const IsoDate = z.iso.date();
 const LanguageCode = z.string().regex(/^[a-z]{2}$/);

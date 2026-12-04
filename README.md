@@ -16,7 +16,7 @@ The hard part of this product is not listing rooms. It is helping two strangers 
 - **Rules the database itself enforces.** A room cannot be double-booked (PostgreSQL exclusion constraint on date ranges). An agreement version comes into force only after _both_ people accepted that exact content hash. Messages cannot cross a block. Audit records are append-only. Even a bug in the API cannot break these.
 - **Defensive authentication.** argon2id, hashed server-side session tokens, `__Host-` cookies, CSRF origin checks, no account enumeration, per-account lockout, instant session revocation, and every route private unless explicitly marked public.
 - **Bilingual and accessible by design.** English and Turkish from day one. The design system targets WCAG 2.2 AA (axe-checked), with large touch targets and an optional larger-text mode for older users, without a separate "senior mode".
-- **Tested where it matters.** 194 unit and integration tests run against a real PostgreSQL database, plus 11 browser end-to-end tests (register → verify → sign in → dashboard, password reset, language switching, axe accessibility scans). For the most important rules, the code was deliberately broken to confirm that the tests fail.
+- **Tested where it matters.** 197 unit and integration tests run against a real PostgreSQL database, plus 16 browser end-to-end tests (sign-up to dashboard, password reset, the student and host onboarding wizards, language and text-size switching, axe accessibility scans). For the most important rules, the code was deliberately broken to confirm that the tests fail.
 
 ## Screens
 
@@ -58,6 +58,7 @@ A modular monolith: one deployable API, clear module boundaries, shared validati
 | Design system v0.1 (EN/TR, light/dark)                                | HTML prototype | axe: 0 violations             |
 | Listings, search, applications, messaging, agreements                 | Planned        |                               |
 | Web app: landing, register, verify, sign in, reset, dashboard (EN/TR) | Implemented    | 11 e2e, axe: 0 violations     |
+| Onboarding wizards (student 6 steps, host 3 steps), larger-text mode  | Implemented    | 5 e2e, axe: 0 violations      |
 
 ### API endpoints (v1)
 

@@ -1,10 +1,10 @@
 # HomeBridge — Development Status
 
-_Last updated: 2026-12-04 (R5)_
+_Last updated: 2026-12-04 (R6)_
 
 ## Current phase
 
-**R1 (compatibility engine), R2 (database schema), R3 (API foundation), R4 (authentication + profiles) and R5 (web app with the first real screens) are done. Next: R6 onboarding wizard (student and host profiles in the web app).**
+**R1 (compatibility engine), R2 (database schema), R3 (API foundation), R4 (authentication + profiles) and R5 (web app with the first real screens) are done. R6 (onboarding wizards) is done too. Next: R7 trusted contacts.**
 
 Phase 3.2 (static HTML screens) is replaced by designing each screen while it is built in the real web app, using the design system from 3.1. This avoids building every screen twice.
 
@@ -22,7 +22,7 @@ Phase 3.2 (static HTML screens) is replaced by designing each screen while it is
 | **R4 Auth & profiles** | **Done** | `packages/shared` (Zod schemas), register / verify email / login / logout / password reset, server-side hashed sessions, CSRF origin guard, secure-by-default session guard, per-account lockout, student & host profiles with onboarding, universities endpoint; 31 new API tests + 18 schema tests; ADR-0006 |
 | **R5 Web app** | **Done** | `apps/web`: Next.js 16, next-intl EN/TR routing, landing, register, verify email, sign in, forgot/reset password, dashboard; runtime same-origin `/api` proxy; `TRUST_PROXY` in the API; 11 Playwright e2e tests with axe; ADR-0007 |
 | **Public demo** | **Live** | https://homebridge-ruby.vercel.app (Vercel) → API on Render → Supabase Postgres (schema `homebridge`, least-privilege role); `docs/DEPLOYMENT.md` |
-| R6 Onboarding | Next | Student and host profile wizards, larger-type host mode, room size (see `docs/RESEARCH_HOMESHARE.md`) |
+| **R6 Onboarding** | **Done** | Student wizard (6 steps: about, budget and dates, routine, help, living together, review) and host wizard (3 steps); saves per step and resumes where you left off; shared Zod schemas; Standard/Larger text switch, larger by default for hosts; 5 new e2e tests with axe. Room size moves to R8 with listings. |
 | R7 Trusted contacts | Planned | Family member or friend helps the host; only the host accepts |
 | R8 Listings and matching | Planned | Listing form with suggested help hours, compatibility results |
 | R9 Applications and messaging | Planned | Apply, intro meeting, conversation |
@@ -35,8 +35,8 @@ Previous Phase 1 design files (`homebridge-design-doc.md`, `homebridge-landing.h
 
 Verified (commands actually run, results observed):
 
-- `pnpm check` passes from a clean build: Prettier, ESLint, build (including `next build`), `tsc --noEmit`, 194 tests (52 matching + 18 shared + 67 database + 57 API), against PostgreSQL 16.15. (2026-12-04)
-- `pnpm test:e2e`: 11 Playwright tests pass in Chrome against production builds and a throwaway database: register → link from log → verify → sign in → dashboard → sign out → protected redirect; unverified sign-in refused; generic wrong-password error with focus; shared-schema validation; password reset end to end; bogus verification link; locale negotiation; language switch; axe 0 violations (landing EN/TR/mobile, registration errors, dashboard). (2026-12-04)
+- `pnpm check` passes from a clean build: Prettier, ESLint, build (including `next build`), `tsc --noEmit`, 197 tests (52 matching + 18 shared + 67 database + 60 API), against PostgreSQL 16.15. (2026-12-04)
+- `pnpm test:e2e`: 16 Playwright tests pass (R6 added the student and host wizards, text size and the onboarding guard). Earlier 11 in Chrome against production builds and a throwaway database: register → link from log → verify → sign in → dashboard → sign out → protected redirect; unverified sign-in refused; generic wrong-password error with focus; shared-schema validation; password reset end to end; bogus verification link; locale negotiation; language switch; axe 0 violations (landing EN/TR/mobile, registration errors, dashboard). (2026-12-04)
 - The e2e suite caught two real bugs, both fixed: Next.js rewrites froze `API_URL` at build time (replaced by a runtime proxy route), and the error alert sometimes did not receive focus.
 - Auth mutation check: disabling the session guard, origin guard, account lockout and session revocation on password reset made 19 tests fail; restoring made all pass.
 - Real-process auth smoke test: register → verification link from log → verify → login → profile with cookie → logout → 401; no password or session token in logs.

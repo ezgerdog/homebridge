@@ -1,5 +1,5 @@
 import { getTranslations, setRequestLocale } from 'next-intl/server';
-import { redirect } from '@/i18n/navigation';
+import { Link, redirect } from '@/i18n/navigation';
 import { serverGet, type Me } from '@/lib/api-server';
 
 interface Profile {
@@ -9,8 +9,15 @@ interface Profile {
   onboardingCompletedAt: string | null;
 }
 
-export default async function DashboardPage({ params }: { params: Promise<{ locale: string }> }) {
+export default async function DashboardPage({
+  params,
+  searchParams,
+}: {
+  params: Promise<{ locale: string }>;
+  searchParams: Promise<{ welcome?: string }>;
+}) {
   const { locale } = await params;
+  const { welcome } = await searchParams;
   setRequestLocale(locale);
 
   const me = await serverGet<{ user: Me }>('/auth/me');
@@ -23,6 +30,11 @@ export default async function DashboardPage({ params }: { params: Promise<{ loca
 
   return (
     <div className="shell dashboard">
+      {welcome === '1' && (
+        <p className="notice notice-info" role="status">
+          {t('welcome')}
+        </p>
+      )}
       <header className="stack">
         <h1 className="page-title">{t('greeting', { name: profile?.displayName ?? '' })}</h1>
         <p className="lead muted">{user.role === 'HOST' ? t('hostLead') : t('studentLead')}</p>
@@ -38,7 +50,7 @@ export default async function DashboardPage({ params }: { params: Promise<{ loca
         <section className="card panel" aria-labelledby="profile">
           <h2 id="profile">{t('profileTitle')}</h2>
           {missing.length === 0 ? (
-            <p>{t('profileComplete')}</p>
+            <p>{profile?.onboardingCompletedAt ? t('profileDone') : t('profileComplete')}</p>
           ) : (
             <>
               <p>{t('profileMissing')}</p>
@@ -49,6 +61,14 @@ export default async function DashboardPage({ params }: { params: Promise<{ loca
               </ul>
             </>
           )}
+          <div>
+            <Link
+              href="/onboarding"
+              className={profile?.onboardingCompletedAt ? 'btn btn-secondary' : 'btn btn-primary'}
+            >
+              {profile?.onboardingCompletedAt ? t('editCta') : t('completeCta')}
+            </Link>
+          </div>
           <p className="muted">{t('nextSteps')}</p>
         </section>
       </div>

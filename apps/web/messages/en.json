@@ -110,7 +110,7 @@
     "profileTitle": "Your profile",
     "profileComplete": "Your profile is complete.",
     "profileMissing": "Still needed before you can apply or receive applications:",
-    "nextSteps": "Profile editing and onboarding arrive in the next release.",
+    "nextSteps": "Listings, matches and applications arrive in the next releases.",
     "fields": {
       "universityId": "University",
       "budget": "Monthly budget",
@@ -119,7 +119,11 @@
       "assistance": "Help you're comfortable offering",
       "generalArea": "General area of your home",
       "householdDescription": "A short description of your household"
-    }
+    },
+    "completeCta": "Complete your profile",
+    "editCta": "Edit your profile",
+    "profileDone": "Your profile is complete.",
+    "welcome": "Your profile is saved. Thank you!"
   },
   "errors": {
     "generic": "Something went wrong on our side. Please try again.",
@@ -133,7 +137,8 @@
     "TOKEN_INVALID": "This link is invalid or has expired.",
     "ORIGIN_NOT_ALLOWED": "This request was blocked for your security.",
     "UNAUTHENTICATED": "Please sign in.",
-    "VALIDATION_FAILED": "Please fix the highlighted fields."
+    "VALIDATION_FAILED": "Please fix the highlighted fields.",
+    "PROFILE_INCOMPLETE": "Some required answers are still missing."
   },
   "fieldErrors": {
     "required": "This field is required.",
@@ -144,6 +149,209 @@
     "PASSWORD_TOO_SIMPLE": "Use more varied characters.",
     "PASSWORD_CONTAINS_EMAIL": "Don't include your email address in the password.",
     "AGE_CONFIRMATION_REQUIRED": "HomeBridge is for adults only.",
-    "invalid": "Check this field."
+    "invalid": "Check this field.",
+    "UNKNOWN_UNIVERSITY": "Choose a university from the list.",
+    "LIFESTYLE_MIN": "Answer at least two of the first four questions.",
+    "CATEGORY_REQUIRED": "Choose at least one kind of help, or choose companionship only.",
+    "DATE_IN_PAST": "Choose today or a later date."
+  },
+  "onboarding": {
+    "title": "Your profile",
+    "stepOf": "Step {current} of {total}",
+    "continue": "Save and continue",
+    "back": "Back",
+    "later": "Save and finish later",
+    "saving": "Saving…",
+    "finish": "Finish my profile",
+    "finishing": "Finishing…",
+    "optional": "optional",
+    "change": "Change",
+    "notAnswered": "Not answered",
+    "none": "None",
+    "steps": {
+      "about": "About you",
+      "budget": "Budget and dates",
+      "routine": "Your daily routine",
+      "help": "Help you can offer",
+      "living": "Living together",
+      "home": "Your home",
+      "review": "Check and finish"
+    },
+    "f": {
+      "displayName": "First name",
+      "displayNameHint": "Shown on your profile. Your first name is enough.",
+      "university": "University",
+      "universityPlaceholder": "Choose your university",
+      "fieldOfStudy": "What you study",
+      "languages": "Languages you speak",
+      "bio": "A few words about you",
+      "bioHint": "What you enjoy and what a good evening at home looks like. Up to 600 characters.",
+      "budgetMax": "The most you can pay per month, including bills (Turkish lira)",
+      "budgetMaxHint": "Homes up to 15% above this are also shown, clearly marked.",
+      "budgetFirm": "This is a firm limit. Don't show homes above it.",
+      "moveIn": "Move-in date",
+      "desiredMonths": "How many months would you like to stay?",
+      "desiredMonthsHint": "Between 1 and 36 months.",
+      "routineIntro": "There are no right answers. We only use these to find homes where you would both be comfortable. Answer at least two of the first four.",
+      "hoursLegend": "How many hours of help a week are you comfortable offering?",
+      "categoriesLegend": "Which kinds of help are you happy to give?",
+      "categoriesHint": "Choose at least one if you offer any hours.",
+      "notCare": "HomeBridge is not a care service. Personal care, medical tasks, overnight care and handling money are never part of an agreement.",
+      "smoking": "Smoking at home",
+      "pets": "Pets in the home",
+      "commute": "Longest commute you would accept, in minutes",
+      "commuteHint": "For example 45. Leave empty if it doesn't matter.",
+      "rulesLegend": "Which house rules could you live with?",
+      "rulesHint": "Tick the ones that are fine for you. Hosts choose their own rules.",
+      "generalArea": "Which area do you live in?",
+      "generalAreaHint": "Neighbourhood and district, for example Moda, Kadıköy. Your exact address is never shown.",
+      "householdDescription": "Tell students about your home",
+      "householdDescriptionHint": "Who lives there, what a normal day looks like and anything a student should know. Up to 600 characters.",
+      "hostBio": "A few words about you",
+      "hostBioHint": "Your interests, your routine, what you'd enjoy doing together. Up to 600 characters."
+    },
+    "lang": {
+      "tr": "Turkish",
+      "en": "English",
+      "de": "German",
+      "fr": "French",
+      "ar": "Arabic",
+      "ru": "Russian",
+      "es": "Spanish"
+    },
+    "likert": {
+      "sleepSchedule": {
+        "q": "When do you usually go to sleep?",
+        "low": "Early, before 22:00",
+        "high": "Late, after 01:00"
+      },
+      "noiseLevel": {
+        "q": "How much noise do you make at home?",
+        "low": "Very quiet",
+        "high": "Music, calls, friends"
+      },
+      "guestFrequency": {
+        "q": "How often do you have guests over?",
+        "low": "Rarely",
+        "high": "Several times a week"
+      },
+      "tidiness": {
+        "q": "How tidy are you in shared spaces?",
+        "low": "Relaxed",
+        "high": "Very tidy"
+      },
+      "interactionLevel": {
+        "q": "How much time would you like to spend together?",
+        "low": "Mostly on my own",
+        "high": "A lot"
+      },
+      "sharedMeals": {
+        "q": "Would you like to share meals?",
+        "low": "Rarely",
+        "high": "Often"
+      },
+      "point": "{value} of 5"
+    },
+    "hours": {
+      "0": {
+        "title": "Companionship only",
+        "desc": "Chatting and the occasional meal together. No tasks."
+      },
+      "2": {
+        "title": "Up to 2 hours a week",
+        "desc": "For example, the weekly shop."
+      },
+      "4": {
+        "title": "Up to 4 hours a week",
+        "desc": "A few errands and help with a phone or tablet."
+      },
+      "6": {
+        "title": "Up to 6 hours a week",
+        "desc": "The most HomeBridge allows."
+      }
+    },
+    "cat": {
+      "COMPANIONSHIP": {
+        "t": "Company and conversation",
+        "d": "Tea, a chat, watching something together"
+      },
+      "SHARED_MEALS": {
+        "t": "Shared meals",
+        "d": "Cooking or eating together some evenings"
+      },
+      "GROCERY_SHOPPING": {
+        "t": "Grocery shopping",
+        "d": "The weekly shop or a quick trip to the market"
+      },
+      "ERRANDS": {
+        "t": "Small errands",
+        "d": "Picking up a parcel or something from the pharmacy"
+      },
+      "TECH_HELP": {
+        "t": "Help with technology",
+        "d": "Phone settings, video calls, online forms"
+      },
+      "LIGHT_HOUSEHOLD": {
+        "t": "Light household jobs",
+        "d": "Taking out the rubbish, watering plants, setting the table"
+      },
+      "WALKS": {
+        "t": "Walks",
+        "d": "A walk in the park or around the neighbourhood"
+      }
+    },
+    "smoking": {
+      "NEVER": "I don't want smoking at home",
+      "OUTSIDE_OK": "Smoking outside is fine",
+      "ANY": "I don't mind"
+    },
+    "pets": {
+      "NONE": "I'd rather not live with pets",
+      "OK": "Pets are fine"
+    },
+    "rule": {
+      "QUIET_AFTER_22": "Quiet after 22:00",
+      "NO_OVERNIGHT_GUESTS": "No overnight guests",
+      "GUESTS_WEEKENDS_ONLY": "Guests only at weekends",
+      "SHARED_CLEANING_ROTA": "A shared cleaning rota",
+      "KITCHEN_HOURS": "Set kitchen hours",
+      "NO_SHOES_INDOORS": "No shoes indoors"
+    },
+    "review": {
+      "intro": "Check your answers. You can change them later from your dashboard.",
+      "missing": "Still needed before you can finish:",
+      "ready": "Everything required is filled in.",
+      "hoursValue": "Up to {hours} hours a week",
+      "companionship": "Companionship only",
+      "budgetValue": "{amount} per month",
+      "budgetFirm": "(firm limit)",
+      "datesValue": "From {date}, for {months} months",
+      "minutes": "{minutes} minutes"
+    },
+    "summary": {
+      "universityId": "University",
+      "fieldOfStudy": "Studies",
+      "languages": "Languages",
+      "bio": "About you",
+      "budget": "Budget",
+      "dates": "Dates",
+      "lifestyle": "Daily routine",
+      "social": "Time together",
+      "assistance": "Help",
+      "categories": "Kinds of help",
+      "smokingPreference": "Smoking",
+      "petsPreference": "Pets",
+      "preferredCommuteMinutes": "Commute",
+      "ruleAnswers": "House rules you accept",
+      "generalArea": "Area",
+      "householdDescription": "Your home",
+      "displayName": "Name"
+    },
+    "answered": "{count} of {total} answered"
+  },
+  "textSize": {
+    "label": "Text size",
+    "normal": "Standard",
+    "large": "Larger"
   }
 }

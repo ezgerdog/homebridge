@@ -5,8 +5,9 @@ import { getCurrentUser } from '@/lib/api-server';
 import { LanguageSwitcher } from './LanguageSwitcher';
 import { Logo } from './Logo';
 import { LogoutButton } from './LogoutButton';
+import { TextSizeSwitcher, type TextSize } from './TextSizeSwitcher';
 
-export async function SiteHeader() {
+export async function SiteHeader({ textSize }: { textSize: TextSize }) {
   const t = await getTranslations('nav');
   const user = await getCurrentUser();
   return (
@@ -34,6 +35,7 @@ export async function SiteHeader() {
               </Link>
             </>
           )}
+          <TextSizeSwitcher initial={textSize} />
           <Suspense>
             <LanguageSwitcher />
           </Suspense>

@@ -110,7 +110,7 @@
     "profileTitle": "Profilin",
     "profileComplete": "Profilin tamam.",
     "profileMissing": "Başvuru yapabilmen ya da başvuru alabilmen için gerekenler:",
-    "nextSteps": "Profil düzenleme ve onboarding bir sonraki sürümde geliyor.",
+    "nextSteps": "İlanlar, eşleşmeler ve başvurular sonraki sürümlerde geliyor.",
     "fields": {
       "universityId": "Üniversite",
       "budget": "Aylık bütçe",
@@ -119,7 +119,11 @@
       "assistance": "Vermeye hazır olduğun yardım",
       "generalArea": "Evinin bulunduğu genel bölge",
       "householdDescription": "Evinizi anlatan kısa bir açıklama"
-    }
+    },
+    "completeCta": "Profilini tamamla",
+    "editCta": "Profilini düzenle",
+    "profileDone": "Profilin tamam.",
+    "welcome": "Profilin kaydedildi. Teşekkürler!"
   },
   "errors": {
     "generic": "Bizim tarafımızda bir sorun oluştu. Lütfen tekrar dene.",
@@ -133,7 +137,8 @@
     "TOKEN_INVALID": "Bu bağlantı geçersiz ya da süresi dolmuş.",
     "ORIGIN_NOT_ALLOWED": "Bu istek güvenliğin için engellendi.",
     "UNAUTHENTICATED": "Lütfen giriş yap.",
-    "VALIDATION_FAILED": "Lütfen işaretli alanları düzelt."
+    "VALIDATION_FAILED": "Lütfen işaretli alanları düzelt.",
+    "PROFILE_INCOMPLETE": "Bazı gerekli cevaplar hâlâ eksik."
   },
   "fieldErrors": {
     "required": "Bu alan zorunlu.",
@@ -144,6 +149,209 @@
     "PASSWORD_TOO_SIMPLE": "Daha çeşitli karakterler kullan.",
     "PASSWORD_CONTAINS_EMAIL": "Şifrende e-posta adresini kullanma.",
     "AGE_CONFIRMATION_REQUIRED": "HomeBridge yalnızca yetişkinler içindir.",
-    "invalid": "Bu alanı kontrol et."
+    "invalid": "Bu alanı kontrol et.",
+    "UNKNOWN_UNIVERSITY": "Listeden bir üniversite seç.",
+    "LIFESTYLE_MIN": "İlk dört sorudan en az ikisini cevapla.",
+    "CATEGORY_REQUIRED": "En az bir yardım türü seç ya da yalnızca arkadaşlığı seç.",
+    "DATE_IN_PAST": "Bugünü ya da daha sonraki bir tarihi seç."
+  },
+  "onboarding": {
+    "title": "Profilin",
+    "stepOf": "Adım {current} / {total}",
+    "continue": "Kaydet ve devam et",
+    "back": "Geri",
+    "later": "Kaydet, sonra tamamla",
+    "saving": "Kaydediliyor…",
+    "finish": "Profilimi tamamla",
+    "finishing": "Tamamlanıyor…",
+    "optional": "isteğe bağlı",
+    "change": "Değiştir",
+    "notAnswered": "Cevaplanmadı",
+    "none": "Yok",
+    "steps": {
+      "about": "Seni tanıyalım",
+      "budget": "Bütçe ve tarihler",
+      "routine": "Günlük düzenin",
+      "help": "Verebileceğin yardım",
+      "living": "Birlikte yaşam",
+      "home": "Evin",
+      "review": "Kontrol et ve bitir"
+    },
+    "f": {
+      "displayName": "Adın",
+      "displayNameHint": "Profilinde görünür. Sadece adın yeterli.",
+      "university": "Üniversite",
+      "universityPlaceholder": "Üniversiteni seç",
+      "fieldOfStudy": "Okuduğun bölüm",
+      "languages": "Konuştuğun diller",
+      "bio": "Kendinden biraz bahset",
+      "bioHint": "Nelerden hoşlanırsın, evde güzel bir akşam senin için nasıl geçer? En fazla 600 karakter.",
+      "budgetMax": "Faturalar dahil ayda ödeyebileceğin en yüksek tutar (Türk lirası)",
+      "budgetMaxHint": "Bu tutarın %15'e kadar üstündeki evler de açıkça işaretlenerek gösterilir.",
+      "budgetFirm": "Bu bütçe kesin sınırım. Üstündeki evleri gösterme.",
+      "moveIn": "Taşınma tarihi",
+      "desiredMonths": "Kaç ay kalmak istersin?",
+      "desiredMonthsHint": "1 ile 36 ay arasında.",
+      "routineIntro": "Doğru ya da yanlış cevap yok. Bunları yalnızca ikinizin de rahat edeceği evleri bulmak için kullanıyoruz. İlk dört sorudan en az ikisini cevapla.",
+      "hoursLegend": "Haftada kaç saat yardım etmeye hazırsın?",
+      "categoriesLegend": "Hangi konularda yardım etmekten memnun olursun?",
+      "categoriesHint": "Saat veriyorsan en az birini seç.",
+      "notCare": "HomeBridge bir bakım hizmeti değildir. Kişisel bakım, tıbbi işler, gece bakımı ve para işleri hiçbir anlaşmanın parçası olamaz.",
+      "smoking": "Evde sigara",
+      "pets": "Evde evcil hayvan",
+      "commute": "Kabul edebileceğin en uzun yol süresi (dakika)",
+      "commuteHint": "Örneğin 45. Önemli değilse boş bırak.",
+      "rulesLegend": "Hangi ev kurallarıyla yaşayabilirsin?",
+      "rulesHint": "Sana uygun olanları işaretle. Kuralları ev sahipleri belirler.",
+      "generalArea": "Hangi semtte oturuyorsunuz?",
+      "generalAreaHint": "Mahalle ve ilçe yeterli, örneğin Moda, Kadıköy. Tam adresiniz hiçbir zaman gösterilmez.",
+      "householdDescription": "Öğrencilere evinizi anlatın",
+      "householdDescriptionHint": "Evde kimler yaşıyor, sıradan bir gün nasıl geçiyor, öğrencinin bilmesi gereken bir şey var mı? En fazla 600 karakter.",
+      "hostBio": "Kendinizden biraz bahsedin",
+      "hostBioHint": "İlgi alanlarınız, günlük düzeniniz, birlikte neler yapmaktan hoşlanırsınız? En fazla 600 karakter."
+    },
+    "lang": {
+      "tr": "Türkçe",
+      "en": "İngilizce",
+      "de": "Almanca",
+      "fr": "Fransızca",
+      "ar": "Arapça",
+      "ru": "Rusça",
+      "es": "İspanyolca"
+    },
+    "likert": {
+      "sleepSchedule": {
+        "q": "Genelde ne zaman uyursun?",
+        "low": "Erken, 22:00'den önce",
+        "high": "Geç, 01:00'den sonra"
+      },
+      "noiseLevel": {
+        "q": "Evde ne kadar ses yaparsın?",
+        "low": "Çok sessizim",
+        "high": "Müzik, telefon, arkadaşlar"
+      },
+      "guestFrequency": {
+        "q": "Ne sıklıkla misafir ağırlarsın?",
+        "low": "Nadiren",
+        "high": "Haftada birkaç kez"
+      },
+      "tidiness": {
+        "q": "Ortak alanlarda ne kadar düzenlisin?",
+        "low": "Rahatım",
+        "high": "Çok düzenliyim"
+      },
+      "interactionLevel": {
+        "q": "Birlikte ne kadar vakit geçirmek istersin?",
+        "low": "Çoğunlukla kendi başıma",
+        "high": "Çok"
+      },
+      "sharedMeals": {
+        "q": "Birlikte yemek yemek ister misin?",
+        "low": "Nadiren",
+        "high": "Sık sık"
+      },
+      "point": "5 üzerinden {value}"
+    },
+    "hours": {
+      "0": {
+        "title": "Yalnızca arkadaşlık",
+        "desc": "Sohbet ve ara sıra birlikte yemek. Görev yok."
+      },
+      "2": {
+        "title": "Haftada en fazla 2 saat",
+        "desc": "Örneğin haftalık market alışverişi."
+      },
+      "4": {
+        "title": "Haftada en fazla 4 saat",
+        "desc": "Birkaç ufak iş ve telefon ya da tabletle ilgili yardım."
+      },
+      "6": {
+        "title": "Haftada en fazla 6 saat",
+        "desc": "HomeBridge'in izin verdiği en fazla süre."
+      }
+    },
+    "cat": {
+      "COMPANIONSHIP": {
+        "t": "Sohbet ve arkadaşlık",
+        "d": "Çay içmek, sohbet etmek, birlikte bir şey izlemek"
+      },
+      "SHARED_MEALS": {
+        "t": "Ortak yemek",
+        "d": "Bazı akşamlar birlikte yemek yapmak ya da yemek"
+      },
+      "GROCERY_SHOPPING": {
+        "t": "Market alışverişi",
+        "d": "Haftalık alışveriş ya da pazara kısa bir gidiş"
+      },
+      "ERRANDS": {
+        "t": "Ufak işler",
+        "d": "Kargo teslim almak, eczaneden bir şey almak"
+      },
+      "TECH_HELP": {
+        "t": "Teknoloji yardımı",
+        "d": "Telefon ayarları, görüntülü arama, internetteki formlar"
+      },
+      "LIGHT_HOUSEHOLD": {
+        "t": "Hafif ev işleri",
+        "d": "Çöpü çıkarmak, çiçek sulamak, sofrayı kurmak"
+      },
+      "WALKS": {
+        "t": "Yürüyüş",
+        "d": "Parkta ya da mahallede birlikte yürüyüş"
+      }
+    },
+    "smoking": {
+      "NEVER": "Evde sigara içilmesini istemem",
+      "OUTSIDE_OK": "Dışarıda içilmesi sorun değil",
+      "ANY": "Fark etmez"
+    },
+    "pets": {
+      "NONE": "Evcil hayvanla yaşamamayı tercih ederim",
+      "OK": "Evcil hayvan sorun değil"
+    },
+    "rule": {
+      "QUIET_AFTER_22": "22:00'den sonra sessizlik",
+      "NO_OVERNIGHT_GUESTS": "Gece kalan misafir yok",
+      "GUESTS_WEEKENDS_ONLY": "Misafir sadece hafta sonu",
+      "SHARED_CLEANING_ROTA": "Ortak temizlik sırası",
+      "KITCHEN_HOURS": "Belirli mutfak saatleri",
+      "NO_SHOES_INDOORS": "Evde ayakkabı yok"
+    },
+    "review": {
+      "intro": "Cevaplarını kontrol et. Daha sonra panelinden değiştirebilirsin.",
+      "missing": "Bitirmeden önce gerekenler:",
+      "ready": "Gerekli her şey dolduruldu.",
+      "hoursValue": "Haftada en fazla {hours} saat",
+      "companionship": "Yalnızca arkadaşlık",
+      "budgetValue": "Ayda {amount}",
+      "budgetFirm": "(kesin sınır)",
+      "datesValue": "{date} tarihinden itibaren {months} ay",
+      "minutes": "{minutes} dakika"
+    },
+    "summary": {
+      "universityId": "Üniversite",
+      "fieldOfStudy": "Bölüm",
+      "languages": "Diller",
+      "bio": "Hakkında",
+      "budget": "Bütçe",
+      "dates": "Tarihler",
+      "lifestyle": "Günlük düzen",
+      "social": "Birlikte vakit",
+      "assistance": "Yardım",
+      "categories": "Yardım türleri",
+      "smokingPreference": "Sigara",
+      "petsPreference": "Evcil hayvan",
+      "preferredCommuteMinutes": "Yol süresi",
+      "ruleAnswers": "Kabul ettiğin ev kuralları",
+      "generalArea": "Semt",
+      "householdDescription": "Eviniz",
+      "displayName": "Ad"
+    },
+    "answered": "{total} sorudan {count} tanesi cevaplandı"
+  },
+  "textSize": {
+    "label": "Yazı boyutu",
+    "normal": "Normal",
+    "large": "Büyük"
   }
 }

@@ -1,5 +1,6 @@
 import 'server-only';
 import { cookies, headers } from 'next/headers';
+import { cache } from 'react';
 
 const API_URL = process.env['API_URL'] ?? 'http://localhost:3001';
 
@@ -34,7 +35,15 @@ export interface Me {
   emailVerified: boolean;
 }
 
-export async function getCurrentUser(): Promise<Me | undefined> {
+/** Cached per request, so the layout and the page share one /auth/me call. */
+export const getCurrentUser = cache(async (): Promise<Me | undefined> => {
   const res = await serverGet<{ user: Me }>('/auth/me');
   return res.data?.user;
+});
+
+/** Saved text-size choice; hosts get larger text until they choose otherwise (RESEARCH_HOMESHARE D8). */
+export async function getTextSize(): Promise<'normal' | 'large'> {
+  const saved = (await cookies()).get('hb_text')?.value;
+  if (saved === 'normal' || saved === 'large') return saved;
+  return (await getCurrentUser())?.role === 'HOST' ? 'large' : 'normal';
 }

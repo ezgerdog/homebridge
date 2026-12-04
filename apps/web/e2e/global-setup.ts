@@ -37,6 +37,10 @@ export default async function globalSetup(): Promise<() => Promise<void>> {
   const client = new pg.Client({ connectionString: dbUrl.toString() });
   await client.connect();
   await applyMigrations(client);
+  await client.query(
+    `INSERT INTO university (name_en, name_tr, city, lat, lng, is_demo)
+     VALUES ('Demo University of Istanbul', 'İstanbul Demo Üniversitesi', 'Istanbul', 41.0, 29.0, true)`,
+  );
   await client.end();
 
   // The API's LogMailer writes email links to its log; tests read them from this file.

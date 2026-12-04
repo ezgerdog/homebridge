@@ -56,3 +56,21 @@ export async function expectNoA11yViolations(page: Page) {
     results.violations.map((v) => `${v.id}: ${v.nodes.map((n) => n.target.join(' ')).join(', ')}`),
   ).toEqual([]);
 }
+
+/** Registers, follows the verification link and signs in; ends on the dashboard. */
+export async function signUpAndSignIn(
+  page: Page,
+  opts: { name: string; role: 'STUDENT' | 'HOST'; locale: 'en' | 'tr' },
+): Promise<string> {
+  const email = uniqueEmail(opts.name.toLowerCase());
+  await register(page, { email, name: opts.name, role: opts.role, locale: opts.locale });
+  await expect(page.getByRole('status')).toBeVisible();
+  await open(page, await mailLink(email, 'verify-email'));
+  await expect(page.locator('h1')).toBeVisible();
+  await open(page, `/${opts.locale}/login`);
+  await page.locator('#f-email').fill(email);
+  await page.locator('#f-password').fill(PASSWORD);
+  await page.locator('button[type=submit]').click();
+  await expect(page).toHaveURL(new RegExp(`/${opts.locale}/dashboard$`));
+  return email;
+}

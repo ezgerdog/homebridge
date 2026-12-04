@@ -5,6 +5,7 @@ import { notFound } from 'next/navigation';
 import type { ReactNode } from 'react';
 import { SiteFooter, SiteHeader } from '@/components/SiteChrome';
 import { routing } from '@/i18n/routing';
+import { getTextSize } from '@/lib/api-server';
 import '../globals.css';
 
 export function generateStaticParams() {
@@ -36,17 +37,18 @@ export default async function LocaleLayout({
   if (!hasLocale(routing.locales, locale)) notFound();
   setRequestLocale(locale);
   const t = await getTranslations('common');
+  const textSize = await getTextSize();
 
   return (
     // ADR-0002: <html lang> always matches the active locale.
-    <html lang={locale} data-theme="light">
+    <html lang={locale} data-theme="light" data-text-size={textSize}>
       <body>
         <NextIntlClientProvider>
           <a className="skip" href="#main">
             {t('skip')}
           </a>
           <p className="demo-banner">{t('demo')}</p>
-          <SiteHeader />
+          <SiteHeader textSize={textSize} />
           <main id="main" tabIndex={-1}>
             {children}
           </main>
