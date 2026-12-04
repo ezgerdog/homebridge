@@ -1,4 +1,4 @@
-# HomeBridge — Data Model (R2)
+# Porchlight — Data Model (R2)
 
 - **Version:** 0.1, migration `20261203000000_init`
 - **Date:** 2026-12-03

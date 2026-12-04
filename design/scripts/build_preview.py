@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Build standalone HomeBridge design prototypes.
+"""Build standalone Porchlight design prototypes.
 
 Reads design/prototypes/*.src.html, inlines the stylesheets referenced with
 data-inline, expands {{ring:...}}, {{match:...}}, {{icon:...}}, {{room:...}},
@@ -157,10 +157,15 @@ def room(variant: str) -> str:
 </svg>"""
 
 
-LOGO = """<svg class="logo-mark" viewBox="0 0 64 32" width="44" height="22" aria-hidden="true" focusable="false">
-<path d="M2 8h60" stroke="currentColor" stroke-width="4" stroke-linecap="round"/>
-<path d="M8 30V18a24 14 0 0148 0v12" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round"/>
-<circle cx="32" cy="8" r="4.5" fill="#F4A94E"/>
+LOGO = """<svg class="logo-mark" viewBox="6 10 52 48" width="34" height="32" aria-hidden="true" focusable="false">
+<circle cx="22" cy="37" r="9.5" fill="#F4A94E"/>
+<g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round">
+<path d="M14 53V29a18 18 0 0 1 36 0v24" stroke-width="5"/><path d="M8 55h48" stroke-width="5"/>
+<path d="M14 30.5c2.5-3 5.5-4 8-3.2V31" stroke-width="2.6"/><path d="M18 31.8h8" stroke-width="2.6"/>
+<path d="M18.9 33.6h6.2l-1.2 6.4h-3.8z" stroke-width="2.2"/></g>
+<circle cx="22" cy="41.6" r="1.3" fill="currentColor"/>
+<path d="M33 54V40.5a6 6 0 0 1 12 0V54z" fill="currentColor"/>
+<circle cx="41.6" cy="46.5" r="1.4" fill="var(--color-surface)"/>
 </svg>"""
 
 ARC_DIVIDER = """<svg class="arc-divider" viewBox="0 0 1200 28" preserveAspectRatio="none" aria-hidden="true" focusable="false">

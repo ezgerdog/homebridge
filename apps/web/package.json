@@ -2,7 +2,7 @@
   "name": "@homebridge/web",
   "version": "0.1.0",
   "private": true,
-  "description": "HomeBridge web app (Next.js, EN/TR)",
+  "description": "Porchlight web app (Next.js, EN/TR)",
   "type": "module",
   "scripts": {
     "dev": "next dev --port 3000",

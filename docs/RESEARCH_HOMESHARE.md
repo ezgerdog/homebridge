@@ -1,6 +1,6 @@
 # Homeshare research and product decisions
 
-_Researched 2026-12-04. Sources are listed at the end. This document records what comparable programmes do and what HomeBridge takes from them. It is not legal advice: the legal status of a HomeBridge agreement under Turkish law (tenancy vs. licence, tax, insurance) still needs review by a lawyer before any real use._
+_Researched 2026-12-04. Sources are listed at the end. This document records what comparable programmes do and what Porchlight takes from them. It is not legal advice: the legal status of a Porchlight agreement under Turkish law (tenancy vs. licence, tax, insurance) still needs review by a lawyer before any real use._
 
 ## 1. What comparable programmes do
 
@@ -21,12 +21,12 @@ _Researched 2026-12-04. Sources are listed at the end. This document records wha
 5. **Family involvement.** Applications by family members are normal; family can attend the first meeting and agree the tasks.
 6. **Agreement topics.** The UK model agreement covers: trial and review, tasks and hours, household costs, house rules (smoking, alcohol, noise), guests, absences, shared spaces, privacy and room access, insurance, **gifts (inexpensive only) and wills (neither party may be a beneficiary)**, disputes, reviews (at least yearly), notice (7 days in the trial month, 30 days after) and how changes are approved.
 
-## 2. Decisions for HomeBridge
+## 2. Decisions for Porchlight
 
 | # | Decision | Why |
 | --- | --- | --- |
 | D1 | Keep the **6 h/week cap** (ADR-0001) and show a **suggested amount** from the room size using the German rule (m² ⇒ h/month, capped at 6 h/week). | Matches the lighter end of European practice; gives hosts a fair, explainable starting point. Requires `listing.room_size_m2`. |
-| D2 | **No care work**, enforced in the product: the assistance categories stay limited to the seven non-care categories; the agreement and the listing form state what is excluded (personal care, nursing, medication, overnight caregiving, managing money). | Universal across programmes; keeps HomeBridge out of regulated care. |
+| D2 | **No care work**, enforced in the product: the assistance categories stay limited to the seven non-care categories; the agreement and the listing form state what is excluded (personal care, nursing, medication, overnight caregiving, managing money). | Universal across programmes; keeps Porchlight out of regulated care. |
 | D3 | **Trial period** in every agreement (default 28 days, range 7–42), with **7 days' notice during the trial and 30 days after**. | UK model agreement; French law uses one month. |
 | D4 | **Trusted contact ("yakın") accounts.** A family member or friend can be invited by the host (or invite the host), help fill in the profile, see applications and join messages, but **only the host can accept an application or an agreement**. Every action is audited and shows who did it. | Family involvement is standard; final say must stay with the older person. |
 | D5 | **Assisted onboarding by partner coordinators** (municipality, university housing office, NGO). A coordinator can create a host profile during a phone call or visit, with the host's recorded consent, and runs check-ins. | Boston and UK practice; realistic for older users in Türkiye. |
@@ -46,7 +46,7 @@ _Researched 2026-12-04. Sources are listed at the end. This document records wha
 7. Absences: telling each other about trips, late nights and exam periods
 8. Safeguards: gifts, wills, money and cards, no care work
 9. Insurance: each party insures their own belongings
-10. Problems: talk first, then the coordinator, then a HomeBridge report; immediate ending for serious incidents
+10. Problems: talk first, then the coordinator, then a Porchlight report; immediate ending for serious incidents
 11. Reviews: end of trial, then at least every 6 months
 12. Changes: a new version that both parties (and never the trusted contact alone) accept
 13. Emergency contacts (trusted contact, coordinator)

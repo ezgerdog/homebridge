@@ -2,7 +2,7 @@
   "name": "@homebridge/matching",
   "version": "0.1.0",
   "private": true,
-  "description": "Deterministic, explainable, versioned compatibility engine for HomeBridge",
+  "description": "Deterministic, explainable, versioned compatibility engine for Porchlight",
   "type": "module",
   "main": "./dist/index.js",
   "types": "./dist/index.d.ts",

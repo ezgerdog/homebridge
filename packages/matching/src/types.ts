@@ -1,5 +1,5 @@
 /**
- * Public types for the HomeBridge compatibility engine.
+ * Public types for the Porchlight compatibility engine.
  *
  * Fairness by construction: there is deliberately no input field for age, gender,
  * nationality, religion, ethnicity, health or disability. See

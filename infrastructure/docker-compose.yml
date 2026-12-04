@@ -1,4 +1,4 @@
-# Local development database for HomeBridge.
+# Local development database for Porchlight.
 #   docker compose -f infrastructure/docker-compose.yml up -d
 # Credentials are for local development only and match .env.example.
 name: homebridge

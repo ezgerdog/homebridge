@@ -2,7 +2,7 @@
   "name": "@homebridge/api",
   "version": "0.1.0",
   "private": true,
-  "description": "HomeBridge REST API (NestJS modular monolith)",
+  "description": "Porchlight REST API (NestJS modular monolith)",
   "type": "module",
   "scripts": {
     "build": "tsc -p tsconfig.build.json",

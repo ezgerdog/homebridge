@@ -28,32 +28,32 @@ const TEMPLATES: Record<
 > = {
   VERIFY_EMAIL: {
     en: (p) => ({
-      subject: 'Confirm your HomeBridge email address',
-      text: `Welcome to HomeBridge.\n\nConfirm your email address within 24 hours:\n${p['link']}\n\nIf you did not create an account, ignore this email.`,
+      subject: 'Confirm your Porchlight email address',
+      text: `Welcome to Porchlight.\n\nConfirm your email address within 24 hours:\n${p['link']}\n\nIf you did not create an account, ignore this email.`,
     }),
     tr: (p) => ({
-      subject: 'HomeBridge e-posta adresini doğrula',
-      text: `HomeBridge'e hoş geldin.\n\nE-posta adresini 24 saat içinde doğrula:\n${p['link']}\n\nBu hesabı sen oluşturmadıysan bu e-postayı dikkate alma.`,
+      subject: 'Porchlight e-posta adresini doğrula',
+      text: `Porchlight'a hoş geldin.\n\nE-posta adresini 24 saat içinde doğrula:\n${p['link']}\n\nBu hesabı sen oluşturmadıysan bu e-postayı dikkate alma.`,
     }),
   },
   PASSWORD_RESET: {
     en: (p) => ({
-      subject: 'Reset your HomeBridge password',
+      subject: 'Reset your Porchlight password',
       text: `Someone asked to reset the password for this account. The link works once and expires in 30 minutes:\n${p['link']}\n\nIf it was not you, ignore this email. Your password stays the same.`,
     }),
     tr: (p) => ({
-      subject: 'HomeBridge şifreni sıfırla',
+      subject: 'Porchlight şifreni sıfırla',
       text: `Bu hesap için şifre sıfırlama istendi. Bağlantı tek kullanımlıktır ve 30 dakika içinde geçerliliğini yitirir:\n${p['link']}\n\nİsteği sen yapmadıysan bu e-postayı dikkate alma. Şifren değişmeyecek.`,
     }),
   },
   ACCOUNT_ALREADY_EXISTS: {
     en: (p) => ({
       subject: 'Someone tried to register with your email',
-      text: `Someone tried to create a HomeBridge account with this email address, but you already have one. You can sign in here:\n${p['link']}\n\nIf you forgot your password, use "Forgot password" on that page.`,
+      text: `Someone tried to create a Porchlight account with this email address, but you already have one. You can sign in here:\n${p['link']}\n\nIf you forgot your password, use "Forgot password" on that page.`,
     }),
     tr: (p) => ({
       subject: 'E-posta adresinle kayıt olunmaya çalışıldı',
-      text: `Bu e-posta adresiyle yeni bir HomeBridge hesabı açılmaya çalışıldı, ancak zaten bir hesabın var. Buradan giriş yapabilirsin:\n${p['link']}\n\nŞifreni unuttuysan o sayfadaki "Şifremi unuttum" seçeneğini kullan.`,
+      text: `Bu e-posta adresiyle yeni bir Porchlight hesabı açılmaya çalışıldı, ancak zaten bir hesabın var. Buradan giriş yapabilirsin:\n${p['link']}\n\nŞifreni unuttuysan o sayfadaki "Şifremi unuttum" seçeneğini kullan.`,
     }),
   },
 };

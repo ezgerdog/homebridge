@@ -1,12 +1,16 @@
-# HomeBridge
+<p><img src="design/brand/mark.svg" alt="" width="64" height="64"></p>
 
-**Intergenerational shared living, engineered for trust.** HomeBridge matches university students who need an affordable room with older homeowners who have one to spare and would value company and a little everyday help.
+# Porchlight
+
+**Intergenerational shared living, engineered for trust.** Porchlight matches university students who need an affordable room with older homeowners who have one to spare and would value company and a little everyday help.
 
 The hard part of this product is not listing rooms. It is helping two strangers live together safely: explaining why they might fit, making expectations explicit, and making sure nothing changes without both people agreeing. This repository is built around that.
 
 **Live demo: [homebridge-ruby.vercel.app](https://homebridge-ruby.vercel.app)** · API docs: [Swagger](https://homebridge-api-2jrm.onrender.com/api/docs)
 
 > The demo runs on free tiers; the first request after a quiet period can take up to a minute while the API wakes up. No email is sent in the demo, so new accounts are treated as verified.
+
+> Formerly called HomeBridge; renamed in December 2026 to avoid confusion with the Homebridge smart-home project. Internal package names (`@homebridge/*`) and the repository name still use the old name.
 
 > **Portfolio prototype, in active development.** There are no real users, partners or measured outcomes. All people, homes and universities in this repository are fictional.
 
@@ -22,7 +26,7 @@ The hard part of this product is not listing rooms. It is helping two strangers 
 
 | Landing (English, desktop)                                                                        | Landing (Turkish, mobile)                                                                          |
 | ------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------- |
-| ![HomeBridge landing page in English](docs/screenshots/landing-en.png)                            | ![HomeBridge landing page in Turkish on a phone](docs/screenshots/landing-tr-mobile.png)           |
+| ![Porchlight landing page in English](docs/screenshots/landing-en.png)                            | ![Porchlight landing page in Turkish on a phone](docs/screenshots/landing-tr-mobile.png)           |
 | **Registration with validation errors**                                                           | **Signed-in dashboard**                                                                            |
 | ![Registration form showing field errors in Turkish](docs/screenshots/register-validation-tr.png) | ![Dashboard greeting a host and listing missing profile fields](docs/screenshots/dashboard-tr.png) |
 
@@ -129,7 +133,7 @@ infrastructure/      Docker Compose for local PostgreSQL
 
 ## Product boundaries
 
-HomeBridge is deliberately **not** a care marketplace. Medical or personal care, medication, lifting, managing money and round-the-clock supervision are excluded in the product, in the validation schemas and in the database. Help is capped at six hours a week and agreed by both people. Identity and student verification are simulated in this prototype, and no real documents are collected. Legal questions (tenancy, employment, data protection under KVKK/GDPR) are listed as open items that need professional review before any launch.
+Porchlight is deliberately **not** a care marketplace. Medical or personal care, medication, lifting, managing money and round-the-clock supervision are excluded in the product, in the validation schemas and in the database. Help is capped at six hours a week and agreed by both people. Identity and student verification are simulated in this prototype, and no real documents are collected. Legal questions (tenancy, employment, data protection under KVKK/GDPR) are listed as open items that need professional review before any launch.
 
 ## License
 

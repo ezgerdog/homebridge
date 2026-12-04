@@ -56,7 +56,7 @@ export const RegisterSchema = z
     role: z.enum(PUBLIC_ROLES),
     displayName: DisplayNameSchema,
     locale: z.enum(LOCALES).default('en'),
-    /** HomeBridge is for adults only (ADR-0001 D8). No date of birth is collected. */
+    /** Porchlight is for adults only (ADR-0001 D8). No date of birth is collected. */
     ageConfirmed: z.literal(true, { error: 'AGE_CONFIRMATION_REQUIRED' }),
   })
   .strict()

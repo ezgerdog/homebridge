@@ -2,7 +2,7 @@
   "name": "@homebridge/shared",
   "version": "0.1.0",
   "private": true,
-  "description": "Zod schemas and types shared by the HomeBridge API and web app",
+  "description": "Zod schemas and types shared by the Porchlight API and web app",
   "type": "module",
   "main": "./dist/index.js",
   "types": "./dist/index.d.ts",

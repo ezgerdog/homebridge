@@ -1,17 +1,17 @@
-# HomeBridge — Product Requirements Document
+# Porchlight — Product Requirements Document
 
 - **Version:** 0.1 (Phase 2 draft)
 - **Date:** 2026-12-01
 - **Status:** Draft for owner review
 - **Related:** `MVP_SPEC.md`, `STATE_MACHINES.md`, `MATCHING_ENGINE_SPEC_v0.md`, `adr/0001-phase-2-baseline-decisions.md`
 
-> HomeBridge is currently a portfolio prototype. Nothing in this document describes real users, customers, partners, funding or measured outcomes.
+> Porchlight is currently a portfolio prototype. Nothing in this document describes real users, customers, partners, funding or measured outcomes.
 
 ---
 
 ## 1. Summary
 
-HomeBridge connects university students seeking affordable accommodation with older homeowners who have a spare room and would value companionship and light, non-medical, mutually agreed everyday help.
+Porchlight connects university students seeking affordable accommodation with older homeowners who have a spare room and would value companionship and light, non-medical, mutually agreed everyday help.
 
 The product is not a listing board. Its core is a **structured trust process**:
 
@@ -143,4 +143,4 @@ Future research metrics (post-launch, with consent and ethical review): satisfac
 2. Whether the agreement should sit alongside a standard lease and how deposits are held.
 3. Host rental-income tax obligations.
 4. Safeguarding referral paths for suspected elder abuse.
-5. Trademark and domain availability for "HomeBridge".
+5. Trademark and domain availability for "Porchlight".

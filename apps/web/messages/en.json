@@ -1,7 +1,7 @@
 {
   "meta": {
-    "title": "HomeBridge — a room near campus, a neighbour at home",
-    "description": "HomeBridge matches university students who need an affordable room with older homeowners who have one to spare."
+    "title": "Porchlight — a room near campus, a neighbour at home",
+    "description": "Porchlight matches university students who need an affordable room with older homeowners who have one to spare."
   },
   "common": {
     "skip": "Skip to content",
@@ -11,15 +11,15 @@
     "backHome": "Back to the home page"
   },
   "nav": {
-    "home": "HomeBridge home",
+    "home": "Porchlight home",
     "login": "Sign in",
     "register": "Create account",
-    "dashboard": "My HomeBridge",
+    "dashboard": "My Porchlight",
     "logout": "Sign out"
   },
   "landing": {
     "heroTitle": "A room near campus. A neighbour at home.",
-    "heroLead": "HomeBridge matches students who need an affordable room with older homeowners who have one to spare and would like some company.",
+    "heroLead": "Porchlight matches students who need an affordable room with older homeowners who have one to spare and would like some company.",
     "ctaStudent": "I'm looking for a room",
     "ctaHost": "I have a spare room",
     "howTitle": "How it works",
@@ -36,7 +36,7 @@
     "safetyTitle": "Built around trust",
     "safety1": "Badges say exactly what was checked. A badge is never a safety guarantee.",
     "safety2": "Your exact address stays private until you both accept an agreement.",
-    "safety3": "HomeBridge is not a care service: no medical or personal care, no handling money.",
+    "safety3": "Porchlight is not a care service: no medical or personal care, no handling money.",
     "safety4": "Report a concern or block someone at any time.",
     "finalTitle": "Start with a profile. It takes about five minutes.",
     "finalCta": "Create an account"
@@ -82,7 +82,7 @@
     "submit": "Sign in",
     "submitting": "Signing in…",
     "forgot": "Forgot your password?",
-    "noAccount": "New to HomeBridge?"
+    "noAccount": "New to Porchlight?"
   },
   "forgot": {
     "title": "Reset your password",
@@ -127,7 +127,7 @@
   },
   "errors": {
     "generic": "Something went wrong on our side. Please try again.",
-    "network": "We couldn't reach HomeBridge. Check your connection and try again.",
+    "network": "We couldn't reach Porchlight. Check your connection and try again.",
     "summary": "Please fix the highlighted fields.",
     "INVALID_CREDENTIALS": "Email or password is incorrect.",
     "EMAIL_NOT_VERIFIED": "Confirm your email address first. Check your inbox for the link.",
@@ -148,7 +148,7 @@
     "PASSWORD_TOO_COMMON": "This password is too common. Try a short sentence instead.",
     "PASSWORD_TOO_SIMPLE": "Use more varied characters.",
     "PASSWORD_CONTAINS_EMAIL": "Don't include your email address in the password.",
-    "AGE_CONFIRMATION_REQUIRED": "HomeBridge is for adults only.",
+    "AGE_CONFIRMATION_REQUIRED": "Porchlight is for adults only.",
     "invalid": "Check this field.",
     "UNKNOWN_UNIVERSITY": "Choose a university from the list.",
     "LIFESTYLE_MIN": "Answer at least two of the first four questions.",
@@ -196,7 +196,7 @@
       "hoursLegend": "How many hours of help a week are you comfortable offering?",
       "categoriesLegend": "Which kinds of help are you happy to give?",
       "categoriesHint": "Choose at least one if you offer any hours.",
-      "notCare": "HomeBridge is not a care service. Personal care, medical tasks, overnight care and handling money are never part of an agreement.",
+      "notCare": "Porchlight is not a care service. Personal care, medical tasks, overnight care and handling money are never part of an agreement.",
       "smoking": "Smoking at home",
       "pets": "Pets in the home",
       "commute": "Longest commute you would accept, in minutes",
@@ -267,7 +267,7 @@
       },
       "6": {
         "title": "Up to 6 hours a week",
-        "desc": "The most HomeBridge allows."
+        "desc": "The most Porchlight allows."
       }
     },
     "cat": {

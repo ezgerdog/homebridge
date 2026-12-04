@@ -1,4 +1,4 @@
-# HomeBridge — Design System v0.1
+# Porchlight — Design System v0.1
 
 - **Phase:** 3.1 (tokens and core components)
 - **Date:** 2026-12-02
@@ -9,7 +9,7 @@
 
 ## 1. Direction
 
-HomeBridge should feel **warm, calm and trustworthy**. It should not look like a luxury rental site or a care-service portal. The interface is quiet and disciplined so that two signature elements carry the brand:
+Porchlight should feel **warm, calm and trustworthy**. It should not look like a luxury rental site or a care-service portal. The interface is quiet and disciplined so that two signature elements carry the brand:
 
 1. **The bridge arc.** A shallow arch appears in the logo, under section dividers, and as the cut along the lower edge of every listing photo.
 2. **The four-arch Compatibility ring.** The ring is split into four arches. The number of filled arches is the match band (Strong 4 → Limited 1); "Not enough information" shows four dashed arches. The ring never shows a percentage. A text label always sits beside it.

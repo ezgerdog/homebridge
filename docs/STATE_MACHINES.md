@@ -1,4 +1,4 @@
-# HomeBridge — State Machines
+# Porchlight — State Machines
 
 - **Version:** 0.1 (Phase 2 draft)
 - **Date:** 2026-12-01

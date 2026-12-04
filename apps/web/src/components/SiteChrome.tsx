@@ -15,7 +15,7 @@ export async function SiteHeader({ textSize }: { textSize: TextSize }) {
       <div className="shell">
         <Link href="/" className="brand" aria-label={t('home')}>
           <Logo />
-          <span>HomeBridge</span>
+          <span>Porchlight</span>
         </Link>
         <nav className="site-nav" aria-label="Main">
           {user ? (

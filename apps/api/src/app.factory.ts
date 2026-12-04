@@ -50,9 +50,9 @@ export async function createApp(
     const document = SwaggerModule.createDocument(
       app,
       new DocumentBuilder()
-        .setTitle('HomeBridge API')
+        .setTitle('Porchlight API')
         .setDescription(
-          'REST API for HomeBridge (portfolio prototype). Errors use RFC 9457 application/problem+json with a stable `code`.',
+          'REST API for Porchlight (portfolio prototype). Errors use RFC 9457 application/problem+json with a stable `code`.',
         )
         .setVersion('0.1.0')
         .build(),

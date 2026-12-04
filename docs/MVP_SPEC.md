@@ -1,4 +1,4 @@
-# HomeBridge — MVP Specification
+# Porchlight — MVP Specification
 
 - **Version:** 0.1 (Phase 2 draft)
 - **Date:** 2026-12-01
@@ -75,7 +75,7 @@ Dashboard · Onboarding · Verification · Profile · My Listings · Create/Edit
 
 ### E1 — Authentication & accounts
 
-**US-1.1 Register.** As a visitor, I want to register as a student or host so I can use HomeBridge.
+**US-1.1 Register.** As a visitor, I want to register as a student or host so I can use Porchlight.
 - Given a valid email, a password meeting policy (≥12 chars, not in a common-password list) and a confirmed age of 18+, when I submit, then an account is created with status `PENDING_EMAIL` and a verification email is sent (captured by the local mail catcher in development).
 - Given an email that already exists, when I submit, then I see a generic message that does not confirm whether the account exists, and the existing owner receives a notification email.
 - Registration without the 18+ confirmation is rejected.
@@ -208,7 +208,7 @@ Dashboard · Onboarding · Verification · Profile · My Listings · Create/Edit
 
 ### E12 — Trust & Safety
 
-**US-12.1 Report.** Users can report a user, listing, message, agreement issue or unsafe condition, choosing a category and urgency. A banner states: "HomeBridge is not an emergency service. In an emergency in Turkey, call 112."
+**US-12.1 Report.** Users can report a user, listing, message, agreement issue or unsafe condition, choosing a category and urgency. A banner states: "Porchlight is not an emergency service. In an emergency in Turkey, call 112."
 **US-12.2 Confidentiality.** The reported party is never notified automatically. The reporter can see their own case status.
 **US-12.3 Triage.** Trust & Safety admins see a queue ordered by severity then age; they can assign, request information, take an action (warn, pause listing, suspend account, end conversation access) and resolve, each with a reason and an audit entry.
 **US-12.4 Least privilege.** Moderators cannot read safety reports; T&S cannot moderate listings unless they also hold that permission. Tested via permission matrix.

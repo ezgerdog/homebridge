@@ -1,7 +1,7 @@
 {
   "meta": {
-    "title": "HomeBridge — kampüse yakın bir oda, evde bir komşu",
-    "description": "HomeBridge, uygun fiyatlı oda arayan üniversite öğrencilerini boş odası olan yaşlı ev sahipleriyle buluşturur."
+    "title": "Porchlight — kampüse yakın bir oda, evde bir komşu",
+    "description": "Porchlight, uygun fiyatlı oda arayan üniversite öğrencilerini boş odası olan yaşlı ev sahipleriyle buluşturur."
   },
   "common": {
     "skip": "İçeriğe geç",
@@ -11,15 +11,15 @@
     "backHome": "Ana sayfaya dön"
   },
   "nav": {
-    "home": "HomeBridge ana sayfa",
+    "home": "Porchlight ana sayfa",
     "login": "Giriş yap",
     "register": "Hesap oluştur",
-    "dashboard": "HomeBridge'im",
+    "dashboard": "Porchlight'ım",
     "logout": "Çıkış yap"
   },
   "landing": {
     "heroTitle": "Kampüse yakın bir oda. Evde bir komşu.",
-    "heroLead": "HomeBridge, uygun fiyatlı oda arayan öğrencileri boş odası olan ve biraz arkadaşlık isteyen yaşlı ev sahipleriyle buluşturur.",
+    "heroLead": "Porchlight, uygun fiyatlı oda arayan öğrencileri boş odası olan ve biraz arkadaşlık isteyen yaşlı ev sahipleriyle buluşturur.",
     "ctaStudent": "Oda arıyorum",
     "ctaHost": "Boş odam var",
     "howTitle": "Nasıl çalışır?",
@@ -36,7 +36,7 @@
     "safetyTitle": "Güven üzerine kurulu",
     "safety1": "Rozetler tam olarak neyin kontrol edildiğini söyler. Hiçbir rozet bir güvenlik garantisi değildir.",
     "safety2": "Tam adresiniz, ikiniz de anlaşmayı kabul edene kadar gizli kalır.",
-    "safety3": "HomeBridge bir bakım hizmeti değildir: tıbbi ya da kişisel bakım yok, para işlerine karışmak yok.",
+    "safety3": "Porchlight bir bakım hizmeti değildir: tıbbi ya da kişisel bakım yok, para işlerine karışmak yok.",
     "safety4": "İstediğin zaman endişe bildirebilir ya da birini engelleyebilirsin.",
     "finalTitle": "Bir profille başla. Yaklaşık beş dakika sürer.",
     "finalCta": "Hesap oluştur"
@@ -82,7 +82,7 @@
     "submit": "Giriş yap",
     "submitting": "Giriş yapılıyor…",
     "forgot": "Şifreni mi unuttun?",
-    "noAccount": "HomeBridge'de yeni misin?"
+    "noAccount": "Porchlight'ta yeni misin?"
   },
   "forgot": {
     "title": "Şifreni sıfırla",
@@ -127,7 +127,7 @@
   },
   "errors": {
     "generic": "Bizim tarafımızda bir sorun oluştu. Lütfen tekrar dene.",
-    "network": "HomeBridge'e ulaşılamadı. Bağlantını kontrol edip tekrar dene.",
+    "network": "Porchlight'a ulaşılamadı. Bağlantını kontrol edip tekrar dene.",
     "summary": "Lütfen işaretli alanları düzelt.",
     "INVALID_CREDENTIALS": "E-posta ya da şifre hatalı.",
     "EMAIL_NOT_VERIFIED": "Önce e-posta adresini doğrula. Bağlantı için gelen kutunu kontrol et.",
@@ -148,7 +148,7 @@
     "PASSWORD_TOO_COMMON": "Bu şifre çok yaygın. Bunun yerine kısa bir cümle dene.",
     "PASSWORD_TOO_SIMPLE": "Daha çeşitli karakterler kullan.",
     "PASSWORD_CONTAINS_EMAIL": "Şifrende e-posta adresini kullanma.",
-    "AGE_CONFIRMATION_REQUIRED": "HomeBridge yalnızca yetişkinler içindir.",
+    "AGE_CONFIRMATION_REQUIRED": "Porchlight yalnızca yetişkinler içindir.",
     "invalid": "Bu alanı kontrol et.",
     "UNKNOWN_UNIVERSITY": "Listeden bir üniversite seç.",
     "LIFESTYLE_MIN": "İlk dört sorudan en az ikisini cevapla.",
@@ -196,7 +196,7 @@
       "hoursLegend": "Haftada kaç saat yardım etmeye hazırsın?",
       "categoriesLegend": "Hangi konularda yardım etmekten memnun olursun?",
       "categoriesHint": "Saat veriyorsan en az birini seç.",
-      "notCare": "HomeBridge bir bakım hizmeti değildir. Kişisel bakım, tıbbi işler, gece bakımı ve para işleri hiçbir anlaşmanın parçası olamaz.",
+      "notCare": "Porchlight bir bakım hizmeti değildir. Kişisel bakım, tıbbi işler, gece bakımı ve para işleri hiçbir anlaşmanın parçası olamaz.",
       "smoking": "Evde sigara",
       "pets": "Evde evcil hayvan",
       "commute": "Kabul edebileceğin en uzun yol süresi (dakika)",
@@ -267,7 +267,7 @@
       },
       "6": {
         "title": "Haftada en fazla 6 saat",
-        "desc": "HomeBridge'in izin verdiği en fazla süre."
+        "desc": "Porchlight'ın izin verdiği en fazla süre."
       }
     },
     "cat": {

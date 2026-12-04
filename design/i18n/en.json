@@ -1,5 +1,5 @@
 {
-  "doc.title": "HomeBridge — Component gallery (prototype v0.1)",
+  "doc.title": "Porchlight — Component gallery (prototype v0.1)",
   "skip": "Skip to content",
   "prefs.theme": "Theme",
   "prefs.light": "Light",
@@ -9,7 +9,7 @@
   "prefs.large": "Larger",
   "prefs.lang": "Language",
 
-  "intro.title": "The parts HomeBridge is built from",
+  "intro.title": "The parts Porchlight is built from",
   "intro.lead": "Prototype v0.1 of the design system. Every screen in Phase 3.2 is assembled from these components, in both themes, both languages and both text sizes.",
 
   "color.title": "Color",
@@ -167,16 +167,16 @@
   "help.c2.title": "3–4 hours a week",
   "help.c2.desc": "A few errands and help with your phone or tablet.",
   "help.c3.title": "5–6 hours a week",
-  "help.c3.desc": "The most HomeBridge allows.",
-  "excluded.title": "Not included on HomeBridge",
+  "help.c3.desc": "The most Porchlight allows.",
+  "excluded.title": "Not included on Porchlight",
   "excluded.body": "Medical or personal care, medication, lifting, managing money or bank details, and round-the-clock supervision.",
 
   "feedback.title": "Notices, empty and error states",
   "feedback.lead": "Safety notices appear where the risk happens, such as inside a conversation, rather than in a separate help page.",
   "safety.title": "This message mentions a bank transfer",
-  "safety.body": "Don't send money or a deposit before you both accept an agreement on HomeBridge.",
+  "safety.body": "Don't send money or a deposit before you both accept an agreement on Porchlight.",
   "emergency.title": "In an emergency, call 112",
-  "emergency.body": "HomeBridge is not an emergency service. Use Report a concern for anything that isn't urgent.",
+  "emergency.body": "Porchlight is not an emergency service. Use Report a concern for anything that isn't urgent.",
   "empty.title": "No applications yet",
   "empty.body": "When a student applies to your room, they'll appear here with how well your preferences fit.",
   "empty.cta": "Preview your listing",
@@ -206,7 +206,7 @@
   "panel.verification": "Two demo verification requests.",
   "panel.reports": "One report, visible only to Trust & Safety.",
 
-  "footer": "HomeBridge prototype. All people, homes and universities shown are fictional demo data.",
+  "footer": "Porchlight prototype. All people, homes and universities shown are fictional demo data.",
 
   "dialog.title": "Withdraw your application?",
   "dialog.body": "Ayşe will see that you withdrew. You can apply to this home again later if it's still available.",

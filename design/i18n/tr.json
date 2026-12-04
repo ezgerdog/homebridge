@@ -1,5 +1,5 @@
 {
-  "doc.title": "HomeBridge — Bileşen galerisi (prototip v0.1)",
+  "doc.title": "Porchlight — Bileşen galerisi (prototip v0.1)",
   "skip": "İçeriğe geç",
   "prefs.theme": "Tema",
   "prefs.light": "Açık",
@@ -9,7 +9,7 @@
   "prefs.large": "Büyük",
   "prefs.lang": "Dil",
 
-  "intro.title": "HomeBridge'i oluşturan parçalar",
+  "intro.title": "Porchlight'ı oluşturan parçalar",
   "intro.lead": "Tasarım sisteminin v0.1 prototipi. Aşama 3.2'deki her ekran bu bileşenlerle kurulacak; iki temada, iki dilde ve iki yazı boyutunda.",
 
   "color.title": "Renk",
@@ -167,16 +167,16 @@
   "help.c2.title": "Haftada 3–4 saat",
   "help.c2.desc": "Birkaç ayak işi ve telefon ya da tabletle ilgili yardım.",
   "help.c3.title": "Haftada 5–6 saat",
-  "help.c3.desc": "HomeBridge'in izin verdiği en fazla süre.",
-  "excluded.title": "HomeBridge'in kapsamında olmayanlar",
+  "help.c3.desc": "Porchlight'ın izin verdiği en fazla süre.",
+  "excluded.title": "Porchlight'ın kapsamında olmayanlar",
   "excluded.body": "Tıbbi ya da kişisel bakım, ilaç verme, kaldırma ve taşıma, para ya da banka bilgilerini yönetme ve sürekli gözetim.",
 
   "feedback.title": "Uyarılar, boş ve hata durumları",
   "feedback.lead": "Güvenlik uyarıları ayrı bir yardım sayfasında değil, riskin oluştuğu yerde, örneğin bir konuşmanın içinde görünür.",
   "safety.title": "Bu mesajda banka havalesinden söz ediliyor",
-  "safety.body": "İkiniz de HomeBridge'de bir anlaşmayı kabul etmeden para ya da depozito gönderme.",
+  "safety.body": "İkiniz de Porchlight'ta bir anlaşmayı kabul etmeden para ya da depozito gönderme.",
   "emergency.title": "Acil durumda 112'yi ara",
-  "emergency.body": "HomeBridge bir acil durum hizmeti değildir. Acil olmayan durumlar için \"Endişe bildir\" seçeneğini kullan.",
+  "emergency.body": "Porchlight bir acil durum hizmeti değildir. Acil olmayan durumlar için \"Endişe bildir\" seçeneğini kullan.",
   "empty.title": "Henüz başvuru yok",
   "empty.body": "Bir öğrenci odana başvurduğunda, tercihlerinizin ne kadar uyuştuğuyla birlikte burada görünür.",
   "empty.cta": "İlanını önizle",
@@ -206,7 +206,7 @@
   "panel.verification": "İki demo doğrulama talebi.",
   "panel.reports": "Yalnızca Güven ve Güvenlik ekibinin görebildiği bir bildirim.",
 
-  "footer": "HomeBridge prototipi. Gösterilen tüm kişiler, evler ve üniversiteler kurgusal demo verilerdir.",
+  "footer": "Porchlight prototipi. Gösterilen tüm kişiler, evler ve üniversiteler kurgusal demo verilerdir.",
 
   "dialog.title": "Başvurunu geri çekmek istiyor musun?",
   "dialog.body": "Ayşe başvurunu geri çektiğini görecek. Ev hâlâ müsaitse daha sonra yeniden başvurabilirsin.",

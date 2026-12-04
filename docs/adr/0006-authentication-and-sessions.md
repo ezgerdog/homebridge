@@ -5,7 +5,7 @@
 
 ## Context
 
-R4 adds the first features that handle real personal data: registration, email verification, login, password reset and the user's own profile. One of HomeBridge's two user groups is older adults, who are frequent targets of account takeover and fraud, so authentication is designed defensively from the start.
+R4 adds the first features that handle real personal data: registration, email verification, login, password reset and the user's own profile. One of Porchlight's two user groups is older adults, who are frequent targets of account takeover and fraud, so authentication is designed defensively from the start.
 
 ## Decisions
 

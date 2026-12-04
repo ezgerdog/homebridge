@@ -1,4 +1,4 @@
-# HomeBridge — Compatibility Engine Specification v0
+# Porchlight — Compatibility Engine Specification v0
 
 - **Model version:** `2026.12-v0`
 - **Status:** Implemented in `packages/matching` (v0.1.0) — weights and thresholds are still **unvalidated product assumptions**

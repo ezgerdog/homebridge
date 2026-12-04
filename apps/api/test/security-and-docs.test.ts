@@ -55,7 +55,7 @@ describe('OpenAPI', () => {
     const app = await bootApp();
     const res = await request(app.getHttpServer()).get('/api/docs-json').expect(200);
     expect(res.body.openapi).toMatch(/^3\./);
-    expect(res.body.info).toMatchObject({ title: 'HomeBridge API', version: '0.1.0' });
+    expect(res.body.info).toMatchObject({ title: 'Porchlight API', version: '0.1.0' });
     expect(Object.keys(res.body.paths)).toEqual(
       expect.arrayContaining(['/api/v1/health', '/api/v1/health/ready']),
     );

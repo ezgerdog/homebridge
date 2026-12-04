@@ -1,4 +1,4 @@
-# Render Blueprint for the HomeBridge API (public demo deployment).
+# Render Blueprint for the Porchlight API (public demo deployment).
 # The web app is deployed separately on Vercel (apps/web/vercel.json). See docs/DEPLOYMENT.md.
 services:
   - type: web

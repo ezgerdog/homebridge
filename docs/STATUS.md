@@ -1,4 +1,4 @@
-# HomeBridge — Development Status
+# Porchlight — Development Status
 
 _Last updated: 2026-12-04 (R6)_
 
