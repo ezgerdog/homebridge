@@ -1,0 +1,508 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title data-i18n="doc.title"></title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible+Next:wght@400;500;700&family=DM+Mono:wght@400;500&family=DM+Serif+Display&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../tokens/tokens.css" data-inline>
+<link rel="stylesheet" href="components.css" data-inline>
+<style>
+  /* Gallery-only layout */
+  .shell { max-width: 72rem; margin: 0 auto; padding: 0 var(--space-5); }
+  .topbar { position: sticky; top: 0; z-index: 20; background: var(--color-page); border-bottom: 1px solid var(--color-border); }
+  .topbar .shell { display: flex; align-items: center; justify-content: space-between; gap: var(--space-3) var(--space-4); min-height: 72px; flex-wrap: wrap; padding-block: var(--space-2); }
+  .brand { display: flex; align-items: center; gap: var(--space-3); color: var(--color-text); text-decoration: none; }
+  .brand span { font-family: var(--font-display); font-size: var(--text-xl); }
+  .prefs { display: flex; gap: var(--space-2) var(--space-4); align-items: center; flex-wrap: wrap; }
+  .prefs .pref { display: flex; gap: var(--space-2); align-items: center; }
+  .prefs .pref > span:first-child { font-size: var(--text-sm); color: var(--color-text-muted); }
+  .seg { display: inline-flex; border: 2px solid var(--color-border-control); border-radius: var(--radius-pill); padding: 2px; }
+  .seg button { min-height: 36px; padding: 0 var(--space-3); border: 0; border-radius: var(--radius-pill); background: none; color: var(--color-text); font: inherit; font-size: var(--text-sm); cursor: pointer; }
+  .seg button[aria-pressed="true"] { background: var(--color-action); color: var(--color-action-text); font-weight: var(--weight-bold); }
+
+  .intro { padding: var(--space-8) 0 var(--space-6); display: grid; gap: var(--space-4); }
+  .intro h1 { font-size: var(--text-4xl); max-width: 16ch; }
+  .intro p { font-size: var(--text-lg); color: var(--color-text-muted); }
+
+  section.block { padding: var(--space-7) 0; display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--space-5); }
+  section.block > header { display: grid; gap: var(--space-2); }
+  section.block h2 { font-size: var(--text-2xl); }
+  section.block > header p { color: var(--color-text-muted); }
+  .grid-2 { display: grid; gap: var(--space-5); grid-template-columns: repeat(auto-fit, minmax(min(100%, 22rem), 1fr)); }
+  .grid-3 { display: grid; gap: var(--space-5); grid-template-columns: repeat(auto-fill, minmax(min(100%, 17rem), 1fr)); }
+  .row-wrap { display: flex; flex-wrap: wrap; gap: var(--space-3); align-items: center; }
+  .panel { padding: var(--space-5); display: grid; gap: var(--space-4); align-content: start; }
+  .panel h3 { font-size: var(--text-lg); font-family: var(--font-body); font-weight: var(--weight-bold); }
+
+  .swatches { display: grid; gap: var(--space-3); grid-template-columns: repeat(auto-fill, minmax(12rem, 1fr)); }
+  .swatch { display: grid; grid-template-rows: 72px auto; overflow: hidden; }
+  .swatch .chip { border-bottom: 1px solid var(--color-border); }
+  .swatch .info { padding: var(--space-3); display: grid; gap: 2px; font-size: var(--text-sm); }
+  .swatch .info .num { font-size: var(--text-xs); color: var(--color-text-muted); }
+
+  .type-specimen { display: grid; gap: var(--space-4); }
+  .type-specimen .spec { display: grid; grid-template-columns: 9rem 1fr; gap: var(--space-4); align-items: baseline; padding-bottom: var(--space-4); border-bottom: 1px solid var(--color-border); }
+  .type-specimen .spec > span { font-size: var(--text-sm); color: var(--color-text-muted); }
+
+  .rings { display: grid; gap: var(--space-4); grid-template-columns: repeat(auto-fill, minmax(15rem, 1fr)); }
+  .rings .card { padding: var(--space-4); }
+
+  footer.page { padding: var(--space-7) 0; color: var(--color-text-muted); font-size: var(--text-sm); }
+  @media (max-width: 640px) {
+    /* Three preference rows would cover a third of a phone screen if sticky */
+    .topbar { position: static; }
+    .type-specimen .spec { grid-template-columns: 1fr; gap: var(--space-1); }
+    .dim { grid-template-columns: 7.5rem 1fr; }
+  }
+</style>
+</head>
+<body>
+<a class="skip" href="#main" data-i18n="skip"></a>
+
+<header class="topbar">
+  <div class="shell">
+    <a class="brand" href="#main">{{logo}}<span>HomeBridge</span></a>
+    <div class="prefs">
+      <div class="pref" role="group" aria-labelledby="lbl-lang">
+        <span id="lbl-lang" data-i18n="prefs.lang"></span>
+        <span class="seg" data-pref="lang">
+          <button type="button" data-value="en" lang="en" aria-pressed="true">English</button>
+          <button type="button" data-value="tr" lang="tr" aria-pressed="false">Türkçe</button>
+        </span>
+      </div>
+      <div class="pref" role="group" aria-labelledby="lbl-theme">
+        <span id="lbl-theme" data-i18n="prefs.theme"></span>
+        <span class="seg" data-pref="theme">
+          <button type="button" data-value="light" aria-pressed="true" data-i18n="prefs.light"></button>
+          <button type="button" data-value="dark" aria-pressed="false" data-i18n="prefs.dark"></button>
+        </span>
+      </div>
+      <div class="pref" role="group" aria-labelledby="lbl-text">
+        <span id="lbl-text" data-i18n="prefs.text"></span>
+        <span class="seg" data-pref="text">
+          <button type="button" data-value="default" aria-pressed="true" data-i18n="prefs.default"></button>
+          <button type="button" data-value="large" aria-pressed="false" data-i18n="prefs.large"></button>
+        </span>
+      </div>
+    </div>
+  </div>
+</header>
+
+<main id="main" class="shell">
+
+  <div class="intro">
+    <h1 data-i18n="intro.title"></h1>
+    <p data-i18n="intro.lead"></p>
+  </div>
+
+  {{arc}}
+
+  <!-- ================= Color ================= -->
+  <section class="block" aria-labelledby="h-color">
+    <header>
+      <h2 id="h-color" data-i18n="color.title"></h2>
+      <p data-i18n="color.lead"></p>
+    </header>
+    <div class="swatches">
+      <div class="card swatch"><div class="chip" style="background:#1E2844"></div><div class="info"><strong data-i18n="sw.navy900.name"></strong><span class="num" data-i18n="sw.navy900.note"></span></div></div>
+      <div class="card swatch"><div class="chip" style="background:#4E5A82"></div><div class="info"><strong data-i18n="sw.navy600.name"></strong><span class="num" data-i18n="sw.navy600.note"></span></div></div>
+      <div class="card swatch"><div class="chip" style="background:#F4F5F8"></div><div class="info"><strong data-i18n="sw.navy50.name"></strong><span class="num" data-i18n="sw.navy50.note"></span></div></div>
+      <div class="card swatch"><div class="chip" style="background:#2D7A5E"></div><div class="info"><strong data-i18n="sw.sage600.name"></strong><span class="num" data-i18n="sw.sage600.note"></span></div></div>
+      <div class="card swatch"><div class="chip" style="background:#F4A94E"></div><div class="info"><strong data-i18n="sw.honey500.name"></strong><span class="num" data-i18n="sw.honey500.note"></span></div></div>
+      <div class="card swatch"><div class="chip" style="background:#8F5A12"></div><div class="info"><strong data-i18n="sw.honey700.name"></strong><span class="num" data-i18n="sw.honey700.note"></span></div></div>
+    </div>
+  </section>
+
+  <!-- ================= Type ================= -->
+  <section class="block" aria-labelledby="h-type">
+    <header>
+      <h2 id="h-type" data-i18n="type.title"></h2>
+      <p data-i18n="type.lead"></p>
+    </header>
+    <div class="type-specimen">
+      <div class="spec"><span data-i18n="type.hero.label"></span><p style="font-family:var(--font-display);font-size:var(--text-4xl);line-height:var(--leading-tight)" data-i18n="type.hero.sample"></p></div>
+      <div class="spec"><span data-i18n="type.title.label"></span><p style="font-family:var(--font-display);font-size:var(--text-2xl);line-height:var(--leading-tight)" data-i18n="type.title.sample"></p></div>
+      <div class="spec"><span data-i18n="type.section.label"></span><p style="font-family:var(--font-display);font-size:var(--text-xl);line-height:var(--leading-tight)" data-i18n="type.section.sample"></p></div>
+      <div class="spec"><span data-i18n="type.lead.label"></span><p style="font-size:var(--text-lg)" data-i18n="type.lead.sample"></p></div>
+      <div class="spec"><span data-i18n="type.body.label"></span><p data-i18n="type.body.sample"></p></div>
+      <div class="spec"><span data-i18n="type.num.label"></span><p class="num row-wrap" style="font-size:var(--text-lg);gap:var(--space-5)"><span data-i18n="type.num.month"></span><span data-i18n="type.num.hours"></span><span>01.02.2027</span></p></div>
+    </div>
+  </section>
+
+  <!-- ================= Compatibility ================= -->
+  <section class="block" aria-labelledby="h-match">
+    <header>
+      <h2 id="h-match" data-i18n="match.title"></h2>
+      <p data-i18n="match.lead"></p>
+    </header>
+    <div class="rings">
+      <div class="card">{{match:4:56}}</div>
+      <div class="card">{{match:3:56}}</div>
+      <div class="card">{{match:2:56}}</div>
+      <div class="card">{{match:1:56}}</div>
+      <div class="card">{{match:0:56}}</div>
+    </div>
+
+    <div class="grid-2">
+      <article class="card explain" aria-labelledby="h-why">
+        <div class="row-wrap" style="justify-content:space-between">
+          <h3 id="h-why" style="font-size:var(--text-xl)" data-i18n="why.title"></h3>
+          {{ring:4:48}}
+        </div>
+        <ul aria-label="{{ta:why.list.good}}" data-i18n-attr="aria-label:why.list.good">
+          <li class="good">{{icon:check}}<span data-i18n="why.r1"></span></li>
+          <li class="good">{{icon:check}}<span data-i18n="why.r2"></span></li>
+          <li class="good">{{icon:check}}<span data-i18n="why.r3"></span></li>
+        </ul>
+        <ul aria-label="{{ta:why.list.diff}}" data-i18n-attr="aria-label:why.list.diff">
+          <li class="diff">{{icon:diff}}<span data-i18n="why.d1"></span></li>
+        </ul>
+        <ul aria-label="{{ta:why.list.miss}}" data-i18n-attr="aria-label:why.list.miss">
+          <li class="miss">{{icon:question}}<span data-i18n="why.m1"></span></li>
+        </ul>
+        <div class="dims" role="group" aria-label="{{ta:dims.label}}" data-i18n-attr="aria-label:dims.label">
+          <div class="dim"><span data-i18n="dim.routine"></span><span class="dim-bar" role="img" aria-label="{{ta:dim.routine.aria}}" data-i18n-attr="aria-label:dim.routine.aria"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i></span></div>
+          <div class="dim"><span data-i18n="dim.social"></span><span class="dim-bar" role="img" aria-label="{{ta:dim.social.aria}}" data-i18n-attr="aria-label:dim.social.aria"><i class="on"></i><i class="on"></i><i></i><i></i></span></div>
+          <div class="dim"><span data-i18n="dim.help"></span><span class="dim-bar" role="img" aria-label="{{ta:dim.help.aria}}" data-i18n-attr="aria-label:dim.help.aria"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i></span></div>
+          <div class="dim"><span data-i18n="dim.commute"></span><span class="dim-bar unknown" role="img" aria-label="{{ta:dim.commute.aria}}" data-i18n-attr="aria-label:dim.commute.aria"><i></i><i></i><i></i><i></i></span></div>
+        </div>
+        <p class="disclaimer" data-i18n="why.disclaimer"></p>
+      </article>
+
+      <article class="card explain" aria-labelledby="h-inel">
+        <h3 id="h-inel" style="font-size:var(--text-xl)" data-i18n="inel.title"></h3>
+        <ul>
+          <li class="miss">{{icon:x}}<span data-i18n="inel.r1"></span></li>
+          <li class="miss">{{icon:x}}<span data-i18n="inel.r2"></span></li>
+        </ul>
+        <p class="muted" data-i18n="inel.note"></p>
+        <div><a class="btn btn-secondary btn-sm" href="#" data-i18n="inel.cta"></a></div>
+      </article>
+    </div>
+  </section>
+
+  <!-- ================= Listing card ================= -->
+  <section class="block" aria-labelledby="h-cards">
+    <header>
+      <h2 id="h-cards" data-i18n="cards.title"></h2>
+      <p data-i18n="cards.lead"></p>
+    </header>
+    <ul class="grid-3" style="list-style:none;padding:0;margin:0" aria-label="{{ta:cards.list}}" data-i18n-attr="aria-label:cards.list">
+      <li class="listing">
+        <div class="photo">{{room:sun}}</div>
+        <button class="fav" type="button" aria-pressed="false" data-name-key="card1.short">{{icon:heart}}</button>
+        <div class="body">
+          <p class="price num">₺7.500 <small data-i18n="price.month.incl"></small></p>
+          <h3><a class="listing-link" href="#" data-i18n="card1.title"></a></h3>
+          <div class="meta"><span data-i18n="card1.area"></span><span data-i18n="card1.distance"></span><span data-i18n="card1.from"></span></div>
+          {{match:4:40:card1.match}}
+          <div class="tags"><span class="tag" data-i18n="tag.dinners"></span><span class="tag" data-i18n="tag.market"></span><span class="tag" data-i18n="tag.tech"></span></div>
+          <div class="host"><span class="badge badge-verified">{{icon:shield}}{{t:badge.identity}}</span></div>
+        </div>
+      </li>
+      <li class="listing">
+        <div class="photo">{{room:sage}}</div>
+        <button class="fav" type="button" aria-pressed="true" data-name-key="card2.short">{{icon:heart}}</button>
+        <div class="body">
+          <p class="price num">₺6.200 <small data-i18n="price.month.plus900"></small></p>
+          <h3><a class="listing-link" href="#" data-i18n="card2.title"></a></h3>
+          <div class="meta"><span data-i18n="card2.area"></span><span data-i18n="card2.distance"></span><span data-i18n="card2.from"></span></div>
+          {{match:2:40:card2.match}}
+          <div class="tags"><span class="tag" data-i18n="tag.company"></span><span class="tag" data-i18n="tag.bathroom"></span></div>
+          <div class="host"><span class="badge badge-pending">{{icon:clock}}{{t:badge.pending}}</span></div>
+        </div>
+      </li>
+      <li class="listing">
+        <div class="photo">{{room:dusk}}</div>
+        <button class="fav" type="button" aria-pressed="false" data-name-key="card3.short">{{icon:heart}}</button>
+        <div class="body">
+          <p class="price num">₺8.100 <small data-i18n="price.month.incl"></small></p>
+          <h3><a class="listing-link" href="#" data-i18n="card3.title"></a></h3>
+          <div class="meta"><span data-i18n="card3.area"></span><span data-i18n="card3.distance"></span><span data-i18n="card3.from"></span></div>
+          {{match:0:40:card3.match}}
+          <div class="tags"><span class="tag" data-i18n="tag.walks"></span><span class="tag" data-i18n="tag.errands"></span></div>
+          <div class="host"><span class="badge badge-verified">{{icon:mail}}{{t:badge.email}}</span></div>
+        </div>
+      </li>
+    </ul>
+
+    <div class="grid-3">
+      <div class="listing" aria-hidden="true">
+        <div class="skeleton" style="aspect-ratio:4/3;border-radius:0"></div>
+        <div class="body">
+          <div class="skeleton" style="height:22px;width:45%"></div>
+          <div class="skeleton" style="height:18px;width:85%"></div>
+          <div class="skeleton" style="height:40px;width:60%"></div>
+        </div>
+      </div>
+      <p class="visually-hidden" role="status" data-i18n="cards.loading"></p>
+    </div>
+  </section>
+
+  <!-- ================= Badges ================= -->
+  <section class="block" aria-labelledby="h-badges">
+    <header>
+      <h2 id="h-badges" data-i18n="badges.title"></h2>
+      <p data-i18n="badges.lead"></p>
+    </header>
+    <div class="row-wrap">
+      <span class="badge badge-verified">{{icon:mail}}{{t:badge.email}}</span>
+      <span class="badge badge-verified">{{icon:shield}}{{t:badge.identity}}</span>
+      <span class="badge badge-verified">{{icon:shield}}{{t:badge.student}}</span>
+      <span class="badge badge-pending">{{icon:clock}}{{t:badge.pending}}</span>
+      <span class="badge badge-demo">{{icon:info}}{{t:badge.demo}}</span>
+      <span class="badge badge-danger">{{icon:alert}}{{t:badge.paused}}</span>
+    </div>
+    <details class="card panel" style="max-width:40rem">
+      <summary style="cursor:pointer;font-weight:var(--weight-bold);min-height:var(--touch-target);display:flex;align-items:center" data-i18n="badges.q"></summary>
+      <p data-i18n="badges.a"></p>
+    </details>
+  </section>
+
+  <!-- ================= Buttons ================= -->
+  <section class="block" aria-labelledby="h-buttons">
+    <header>
+      <h2 id="h-buttons" data-i18n="buttons.title"></h2>
+      <p data-i18n="buttons.lead"></p>
+    </header>
+    <div class="row-wrap">
+      <button class="btn btn-primary" type="button" data-i18n="btn.send"></button>
+      <button class="btn btn-secondary" type="button" data-i18n="btn.draft"></button>
+      <button class="btn btn-accent" type="button" data-i18n="btn.find"></button>
+      <button class="btn btn-ghost" type="button" data-i18n="btn.skip"></button>
+      <button class="btn btn-danger" type="button" data-i18n="btn.withdraw"></button>
+    </div>
+    <div class="row-wrap">
+      <button class="btn btn-primary" type="button" aria-disabled="true"><span class="spinner" aria-hidden="true"></span>{{t:btn.sending}}</button>
+      <button class="btn btn-primary" type="button" disabled data-i18n="btn.accept"></button>
+      <button class="btn btn-secondary btn-sm" type="button" data-i18n="btn.small"></button>
+    </div>
+  </section>
+
+  <!-- ================= Forms ================= -->
+  <section class="block" aria-labelledby="h-forms">
+    <header>
+      <h2 id="h-forms" data-i18n="forms.title"></h2>
+      <p data-i18n="forms.lead"></p>
+    </header>
+    <div class="grid-2">
+      <form class="card panel" novalidate aria-labelledby="h-form-a">
+        <div class="stepper">
+          <span id="h-form-a" data-i18n="step"></span>
+          <div class="stepper-track" aria-hidden="true"><span data-state="done"></span><span data-state="done"></span><span data-state="current"></span><span></span><span></span><span></span></div>
+        </div>
+        <div class="field">
+          <label for="budget" data-i18n="budget.label"></label>
+          <span class="hint" id="budget-hint" data-i18n="budget.hint"></span>
+          <div class="input-affix"><input class="input num" id="budget" inputmode="numeric" value="8000" aria-describedby="budget-hint"><span class="affix" aria-hidden="true">₺</span></div>
+        </div>
+        <div class="field">
+          <label for="movein" data-i18n="movein.label"></label>
+          <input class="input" id="movein" type="date" aria-invalid="true" aria-describedby="movein-err">
+          <p class="error" id="movein-err">{{icon:alert}}{{t:movein.error}}</p>
+        </div>
+        <div class="field">
+          <label for="uni" data-i18n="uni.label"></label>
+          <select class="select" id="uni"><option data-i18n="uni.marmara"></option><option data-i18n="uni.bogazici"></option></select>
+        </div>
+        <label class="check"><input type="checkbox" checked>{{t:budget.firm}}</label>
+        <div class="row-wrap"><button class="btn btn-primary" type="submit" data-i18n="btn.continue"></button><button class="btn btn-ghost" type="button" data-i18n="btn.later"></button></div>
+      </form>
+
+      <form class="card panel" aria-labelledby="h-form-b">
+        <fieldset class="choices">
+          <legend id="h-form-b" style="font-weight:var(--weight-bold);margin-bottom:var(--space-2)" data-i18n="help.legend"></legend>
+          <label class="choice"><input type="radio" name="help" checked><span class="choice-body"><span class="choice-title" data-i18n="help.c0.title"></span><span class="choice-desc" data-i18n="help.c0.desc"></span></span></label>
+          <label class="choice"><input type="radio" name="help"><span class="choice-body"><span class="choice-title" data-i18n="help.c1.title"></span><span class="choice-desc" data-i18n="help.c1.desc"></span></span></label>
+          <label class="choice"><input type="radio" name="help"><span class="choice-body"><span class="choice-title" data-i18n="help.c2.title"></span><span class="choice-desc" data-i18n="help.c2.desc"></span></span></label>
+          <label class="choice"><input type="radio" name="help"><span class="choice-body"><span class="choice-title" data-i18n="help.c3.title"></span><span class="choice-desc" data-i18n="help.c3.desc"></span></span></label>
+        </fieldset>
+        <div class="notice notice-info">{{icon:info}}<p><strong data-i18n="excluded.title"></strong>{{t:excluded.body}}</p></div>
+      </form>
+    </div>
+  </section>
+
+  <!-- ================= Feedback ================= -->
+  <section class="block" aria-labelledby="h-feedback">
+    <header>
+      <h2 id="h-feedback" data-i18n="feedback.title"></h2>
+      <p data-i18n="feedback.lead"></p>
+    </header>
+    <div class="grid-2">
+      <div class="notice notice-safety" role="note">{{icon:shield}}<p><strong data-i18n="safety.title"></strong>{{t:safety.body}}</p></div>
+      <div class="notice notice-danger" role="note">{{icon:alert}}<p><strong data-i18n="emergency.title"></strong>{{t:emergency.body}}</p></div>
+    </div>
+    <div class="grid-2">
+      <div class="card empty">
+        {{arc}}
+        <h3 style="font-size:var(--text-xl)" data-i18n="empty.title"></h3>
+        <p data-i18n="empty.body"></p>
+        <a class="btn btn-secondary btn-sm" href="#" data-i18n="empty.cta"></a>
+      </div>
+      <div class="card empty" role="alert">
+        <h3 style="font-size:var(--text-xl)" data-i18n="error.title"></h3>
+        <p data-i18n="error.body"></p>
+        <button class="btn btn-primary btn-sm" type="button" data-i18n="error.cta"></button>
+      </div>
+    </div>
+    <div class="row-wrap">
+      <button class="btn btn-secondary" type="button" id="toast-demo" data-i18n="demo.toast"></button>
+      <button class="btn btn-secondary" type="button" id="dialog-demo" data-i18n="demo.dialog"></button>
+    </div>
+  </section>
+
+  <!-- ================= Tabs + table ================= -->
+  <section class="block" aria-labelledby="h-admin">
+    <header>
+      <h2 id="h-admin" data-i18n="admin.title"></h2>
+      <p data-i18n="admin.lead"></p>
+    </header>
+    <div class="tabs">
+      <div role="tablist" aria-label="{{ta:tabs.label}}" data-i18n-attr="aria-label:tabs.label">
+        <button role="tab" id="t1" aria-selected="true" aria-controls="p1" tabindex="0">{{t:tab.listings}} <span class="num">(2)</span></button>
+        <button role="tab" id="t2" aria-selected="false" aria-controls="p2" tabindex="-1">{{t:tab.verification}} <span class="num">(2)</span></button>
+        <button role="tab" id="t3" aria-selected="false" aria-controls="p3" tabindex="-1">{{t:tab.reports}} <span class="num">(1)</span></button>
+      </div>
+      <div role="tabpanel" id="p1" aria-labelledby="t1">
+        <div class="table-wrap">
+          <table class="data">
+            <caption data-i18n="table.caption"></caption>
+            <thead><tr><th scope="col" data-i18n="th.listing"></th><th scope="col" data-i18n="th.host"></th><th scope="col" data-i18n="th.submitted"></th><th scope="col" data-i18n="th.status"></th><th scope="col"><span class="visually-hidden" data-i18n="th.action"></span></th></tr></thead>
+            <tbody>
+              <tr><td data-i18n="row1.listing"></td><td>Ayşe K.</td><td class="num">01.12.2026</td><td><span class="badge badge-pending">{{icon:clock}}{{t:status.pending}}</span></td><td><a class="btn btn-secondary btn-sm" href="#" data-i18n="btn.review"></a></td></tr>
+              <tr><td data-i18n="row2.listing"></td><td>Hüseyin T.</td><td class="num">30.11.2026</td><td><span class="badge badge-pending">{{icon:clock}}{{t:status.pending}}</span></td><td><a class="btn btn-secondary btn-sm" href="#" data-i18n="btn.review"></a></td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+      <div role="tabpanel" id="p2" aria-labelledby="t2" hidden><p data-i18n="panel.verification"></p></div>
+      <div role="tabpanel" id="p3" aria-labelledby="t3" hidden><p data-i18n="panel.reports"></p></div>
+    </div>
+  </section>
+
+</main>
+
+<footer class="page shell">
+  <p data-i18n="footer"></p>
+</footer>
+
+<div class="toast-region" aria-live="polite" aria-atomic="true"></div>
+
+<dialog class="sheet" id="confirm" aria-labelledby="dlg-title" aria-describedby="dlg-desc">
+  <div class="sheet-body">
+    <h2 id="dlg-title" style="font-size:var(--text-xl)" data-i18n="dialog.title"></h2>
+    <p id="dlg-desc" data-i18n="dialog.body"></p>
+  </div>
+  <div class="sheet-actions">
+    <button class="btn btn-secondary" type="button" data-close data-i18n="dialog.keep"></button>
+    <button class="btn btn-danger" type="button" data-close data-i18n="btn.withdraw"></button>
+  </div>
+</dialog>
+
+<script type="application/json" id="i18n-messages">{{i18n_data}}</script>
+<script>
+(() => {
+  const root = document.documentElement;
+  const MESSAGES = JSON.parse(document.getElementById('i18n-messages').textContent);
+  const LOCALES = Object.keys(MESSAGES);
+  let locale = 'en';
+
+  const t = (key, vars = {}) => {
+    const s = (MESSAGES[locale] && MESSAGES[locale][key]) ?? MESSAGES.en[key] ?? key;
+    return s.replace(/\{(\w+)\}/g, (_, v) => vars[v] ?? '');
+  };
+
+  // Messages come only from the bundled, project-owned locale files,
+  // so innerHTML is acceptable here. User content must never go through this path.
+  function applyLocale(next) {
+    locale = LOCALES.includes(next) ? next : 'en';
+    root.lang = locale;
+    document.querySelectorAll('[data-i18n]').forEach(el => { el.innerHTML = t(el.dataset.i18n); });
+    document.querySelectorAll('[data-i18n-attr]').forEach(el => {
+      el.dataset.i18nAttr.split(';').forEach(pair => {
+        const [attr, key] = pair.split(':');
+        el.setAttribute(attr, t(key));
+      });
+    });
+    document.querySelectorAll('.fav').forEach(updateFavLabel);
+    document.querySelectorAll('.seg[data-pref="lang"] button')
+      .forEach(b => b.setAttribute('aria-pressed', String(b.dataset.value === locale)));
+  }
+
+  function updateFavLabel(btn) {
+    const on = btn.getAttribute('aria-pressed') === 'true';
+    btn.setAttribute('aria-label', t(on ? 'fav.remove' : 'fav.save', { name: t(btn.dataset.nameKey) }));
+  }
+
+  // Segmented preference controls (in-memory only in the prototype)
+  document.querySelectorAll('.seg').forEach(seg => {
+    seg.addEventListener('click', e => {
+      const btn = e.target.closest('button'); if (!btn) return;
+      const pref = seg.dataset.pref;
+      if (pref === 'lang') { applyLocale(btn.dataset.value); return; }
+      seg.querySelectorAll('button').forEach(b => b.setAttribute('aria-pressed', String(b === btn)));
+      if (pref === 'theme') root.dataset.theme = btn.dataset.value;
+      if (pref === 'text') {
+        if (btn.dataset.value === 'large') root.dataset.textSize = 'large';
+        else delete root.dataset.textSize;
+      }
+    });
+  });
+
+  // Favourite toggle
+  document.querySelectorAll('.fav').forEach(btn => {
+    btn.addEventListener('click', () => {
+      const on = btn.getAttribute('aria-pressed') !== 'true';
+      btn.setAttribute('aria-pressed', String(on));
+      updateFavLabel(btn);
+      toast(t(on ? 'fav.saved' : 'fav.removed'));
+    });
+  });
+
+  // Toast
+  const region = document.querySelector('.toast-region');
+  function toast(text) {
+    const el = document.createElement('div');
+    el.className = 'toast';
+    el.innerHTML = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><path d="M5 12.5l4.2 4.2L19 7"/></svg><span></span>';
+    el.querySelector('span').textContent = text;
+    region.replaceChildren(el);
+    setTimeout(() => el.remove(), 4000);
+  }
+  document.getElementById('toast-demo').addEventListener('click', () => toast(t('toast.sent')));
+
+  // Dialog
+  const dlg = document.getElementById('confirm');
+  document.getElementById('dialog-demo').addEventListener('click', () => dlg.showModal());
+  dlg.querySelectorAll('[data-close]').forEach(b => b.addEventListener('click', () => dlg.close()));
+
+  // Tabs (ARIA pattern with roving tabindex)
+  const tabs = [...document.querySelectorAll('[role="tab"]')];
+  function select(tab) {
+    tabs.forEach(tb => {
+      const on = tb === tab;
+      tb.setAttribute('aria-selected', String(on));
+      tb.tabIndex = on ? 0 : -1;
+      document.getElementById(tb.getAttribute('aria-controls')).hidden = !on;
+    });
+    tab.focus();
+  }
+  tabs.forEach((tb, i) => {
+    tb.addEventListener('click', () => select(tb));
+    tb.addEventListener('keydown', e => {
+      if (e.key === 'ArrowRight') select(tabs[(i + 1) % tabs.length]);
+      if (e.key === 'ArrowLeft') select(tabs[(i - 1 + tabs.length) % tabs.length]);
+      if (e.key === 'Home') select(tabs[0]);
+      if (e.key === 'End') select(tabs[tabs.length - 1]);
+    });
+  });
+
+  // Initial locale: ?lang=tr in the URL, otherwise English (the default product language)
+  applyLocale(new URLSearchParams(location.search).get('lang') || 'en');
+})();
+</script>
+</body>
+</html>

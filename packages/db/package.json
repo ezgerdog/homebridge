@@ -1,0 +1,39 @@
+{
+  "name": "@homebridge/db",
+  "version": "0.1.0",
+  "private": true,
+  "description": "HomeBridge PostgreSQL schema, migrations and database constraint tests",
+  "type": "module",
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js"
+    }
+  },
+  "files": [
+    "dist",
+    "prisma"
+  ],
+  "scripts": {
+    "build": "tsc -p tsconfig.build.json",
+    "pretest": "pnpm --filter @homebridge/matching build",
+    "typecheck": "tsc -p tsconfig.json --noEmit",
+    "test": "vitest run",
+    "prisma:pull": "prisma db pull",
+    "prisma:generate": "prisma generate",
+    "prisma:migrate:deploy": "prisma migrate deploy",
+    "prisma:migrate:status": "prisma migrate status"
+  },
+  "dependencies": {
+    "pg": "^8.23.1"
+  },
+  "devDependencies": {
+    "@homebridge/matching": "workspace:*",
+    "@types/pg": "^8.23.1",
+    "dotenv": "^18.0.10",
+    "prisma": "7.10.1",
+    "vitest": "5.1.2"
+  }
+}

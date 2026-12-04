@@ -1,0 +1,78 @@
+# HomeBridge — Development Status
+
+_Last updated: 2026-12-04 (R4)_
+
+## Current phase
+
+**R1 (compatibility engine), R2 (database schema), R3 (API foundation) and R4 (authentication + profiles) are done. Next: R5 web app shell with the first real screens.**
+
+Phase 3.2 (static HTML screens) is replaced by designing each screen while it is built in the real web app, using the design system from 3.1. This avoids building every screen twice.
+
+## Phase log
+
+| Phase / step | Status | Output |
+|---|---|---|
+| 1 Discovery | Done | Discovery report (delivered in chat, 2026-12-01) |
+| 2 Requirements | Accepted | `PRD.md`, `MVP_SPEC.md`, `STATE_MACHINES.md`, `MATCHING_ENGINE_SPEC_v0.md`, ADR-0001 |
+| 3.1 Design system | Done | `design/tokens/*`, `design/prototypes/components.*`, `design/i18n/{en,tr}.json`, `docs/DESIGN_SYSTEM.md`, ADR-0002 (EN/TR in MVP) |
+| 3.2 Screen prototypes | Replaced | Screens will be designed in the real app (see above) |
+| **R1 Foundation + matching engine** | **Done** | pnpm monorepo, strict TS, ESLint, Prettier; `@homebridge/matching` v0.1.0; ADR-0003 |
+| **R2 Data model** | **Done** | `packages/db`: SQL migration (35 tables, 12 triggers, 148 constraints), 67 database tests, `docs/DATA_MODEL.md` (ERD), ADR-0004, docker-compose. Prisma models not yet generated (see blockers) |
+| **R3 API foundation** | **Done** | `apps/api`: NestJS 12, Zod config, RFC 9457 errors, Zod validation pipe, health/readiness, Helmet, CORS, rate limit, pino logs with request ids, OpenAPI; 25 e2e tests; ADR-0005 |
+| **R4 Auth & profiles** | **Done** | `packages/shared` (Zod schemas), register / verify email / login / logout / password reset, server-side hashed sessions, CSRF origin guard, secure-by-default session guard, per-account lockout, student & host profiles with onboarding, universities endpoint; 31 new API tests + 18 schema tests; ADR-0006 |
+| R5 Web app shell | Next | Next.js, design tokens in Tailwind, EN/TR routing, first real screens |
+
+Previous Phase 1 design files (`homebridge-design-doc.md`, `homebridge-landing.html`, `homebridge-cards.html`, `homebridge-dashboard.html`) were **not available** and have not been reviewed.
+
+## Verified facts vs. assumptions
+
+Verified (commands actually run, results observed):
+
+- `pnpm check` passes from a clean build: Prettier, ESLint, build, `tsc --noEmit`, 193 tests (52 matching + 18 shared + 67 database + 56 API e2e), against PostgreSQL 16.15. (2026-12-04)
+- Auth mutation check: disabling the session guard, origin guard, account lockout and session revocation on password reset made 19 tests fail; restoring made all pass.
+- Real-process auth smoke test: register → verification link from log → verify → login → profile with cookie → logout → 401; no password or session token in logs.
+- The built API was started as a real process: liveness, readiness (against a migrated database), 404 problem response and Swagger UI answered as expected; an invalid environment made it exit with code 1 and a list of invalid variables.
+- Database mutation check: removing four rules (stay overlap, single conditional acceptance, message permissions, mutual acceptance) made 8 tests fail; restoring the migration made all pass.
+- `prisma.config.ts` typechecks against Prisma 7.10.1 types; `infrastructure/docker-compose.yml` passes `docker compose config`.
+- `@homebridge/matching`: 52 tests pass (4 files): scenarios T1–T14 and extra cases, worked examples recomputed independently, unit tests, 7 property-based tests × 2 000 random cases. Coverage: lines 96.4 %, statements 95.0 %, branches 89.3 %, functions 100 %.
+- `pnpm --filter @homebridge/matching build` emits ESM and type declarations.
+- Brand color contrast ratios (navy/white 14.56, sage/white 5.18, honey/white 1.98, navy/honey 7.37, sage/navy 2.81).
+- axe-core scan of the component gallery: 0 violations in EN and TR, light/dark, 1280/390 px.
+- Language switch updates text, `<html lang>`, title, ARIA labels and runtime strings; 195/195 i18n keys present in both locales, enforced by the build.
+
+Assumptions (not validated):
+
+- All matching weights, thresholds and limits (5 applications, 14-day expiry, 6 h cap) are product assumptions.
+
+## Toolchain versions (pinned)
+
+Node 22 · pnpm 10.28 · TypeScript 6.0.3 (not 7, see ADR-0003) · ESLint 10 · typescript-eslint 8.74 · Prettier 3.10 · Vitest 5.1 · fast-check 4.11 · PostgreSQL 16 · pg 8.23 · Prisma 7.10.1 (not the 8.0 RC, see ADR-0004) · NestJS 12.6 (ESM, Express 5) · Zod 4.6 · Helmet 8 · nestjs-pino 5 · @nestjs/throttler 6 · SWC 1.16 · @node-rs/argon2 2.2
+
+## Decision impact map
+
+| Decision | Affected documents/sections |
+|---|---|
+| ADR-0001 D1 rent decoupled | PRD §6, MVP E4, Agreement fields |
+| ADR-0001 D2 MVP scope (amended by ADR-0002) | MVP_SPEC §1, §3, §4; PRD §7 |
+| ADR-0001 D3 household constraint | Matching spec §3 E8 → implemented as `MANDATORY_RULE` |
+| ADR-0001 D4 model v0 | Matching spec §4–§7 → `MODEL_V0` in `packages/matching/src/config.ts` |
+| ADR-0001 D5 agreement nature | MVP E10, STATE_MACHINES §4 |
+| ADR-0001 D6 tech refinements | R2–R5 |
+| ADR-0001 D7 typography/color | Design system |
+| ADR-0001 D8 18+ | MVP US-1.1 |
+| ADR-0001 D9–D15 | MVP E7–E9, STATE_MACHINES §2–§3, PRD §9 |
+| ADR-0003 tooling | Root config files, all packages |
+| ADR-0004 data layer | `packages/db`, `docs/DATA_MODEL.md` |
+| ADR-0005 API foundation | `apps/api` (supersedes the Jest assumption in ADR-0003) |
+| ADR-0006 auth & sessions | `apps/api/src/auth`, `apps/api/src/profiles`, `packages/shared` |
+
+## Blockers
+
+- **Prisma CLI cannot run in the cloud workspace**: its schema-engine binary is downloaded from `binaries.prisma.sh`, which is not on the network allowlist. Not verified here: `prisma validate`, `prisma migrate deploy`, `prisma db pull`, `prisma generate`. Either the owner runs those locally, or allows that domain (claude.ai → Settings → Capabilities) so they can run here.
+- Not verified here: `docker compose up` (pulling `postgres:16-alpine`). Tests were run against the sandbox's PostgreSQL 16 instead.
+
+## Open items for the owner
+
+1. Initialize Git and make the first commit on your machine (commands in the R1 hand-off).
+2. Choose a license, or keep "all rights reserved".
+3. Provide the previous design files if available.

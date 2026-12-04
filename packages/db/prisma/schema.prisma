@@ -1,0 +1,15 @@
+// HomeBridge Prisma schema.
+//
+// The SQL migrations in ./migrations are the source of truth (ADR-0004). Models are
+// generated from the migrated database with `pnpm --filter @homebridge/db prisma:pull`
+// and then renamed to PascalCase with @@map/@map. Do not hand-edit models in a way that
+// diverges from the migrations; add a new SQL migration instead.
+
+generator client {
+  provider = "prisma-client"
+  output   = "../src/generated/prisma"
+}
+
+datasource db {
+  provider = "postgresql"
+}
