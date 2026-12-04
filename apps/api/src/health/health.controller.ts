@@ -49,7 +49,7 @@ export class HealthController {
     try {
       const migrated = await withTimeout(
         this.pool.query<{ migrated: boolean }>(
-          `SELECT to_regclass('public.app_user') IS NOT NULL AS migrated`,
+          `SELECT to_regclass('app_user') IS NOT NULL AS migrated`,
         ),
         READY_TIMEOUT_MS,
       );

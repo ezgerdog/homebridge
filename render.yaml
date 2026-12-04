@@ -1,0 +1,34 @@
+# Render Blueprint for the HomeBridge API (public demo deployment).
+# The web app is deployed separately on Vercel (apps/web/vercel.json). See docs/DEPLOYMENT.md.
+services:
+  - type: web
+    name: homebridge-api
+    runtime: node
+    plan: free
+    region: frankfurt
+    branch: main
+    buildCommand: corepack enable && pnpm install --frozen-lockfile --prod=false && pnpm --filter "@homebridge/api..." build
+    startCommand: node apps/api/dist/main.js
+    healthCheckPath: /api/v1/health
+    autoDeploy: true
+    envVars:
+      - key: NODE_VERSION
+        value: '22'
+      - key: NODE_ENV
+        value: production
+      - key: DATABASE_URL
+        sync: false
+      - key: CORS_ORIGINS
+        sync: false
+      - key: WEB_BASE_URL
+        sync: false
+      # Requests arrive through the Vercel proxy and Render's load balancer.
+      - key: TRUST_PROXY
+        value: '2'
+      # Demo only: no email is sent, so new accounts count as verified.
+      - key: DEMO_AUTO_VERIFY_EMAIL
+        value: 'true'
+      - key: API_DOCS_ENABLED
+        value: 'true'
+      - key: LOG_LEVEL
+        value: info

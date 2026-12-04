@@ -10,7 +10,7 @@ import { api } from '@/lib/api-client';
 import { fromProblem, fromZod, type FieldErrors } from '@/lib/form-errors';
 import { messageFor } from './RegisterForm';
 
-export function ForgotPasswordForm() {
+export function ForgotPasswordForm({ demo = false }: { demo?: boolean }) {
   const t = useTranslations('forgot');
   const tl = useTranslations('login');
   const te = useTranslations('errors');
@@ -55,6 +55,7 @@ export function ForgotPasswordForm() {
         {t('title')}
       </h1>
       <p className="muted">{t('lead')}</p>
+      {demo && <p className="notice notice-info">{t('demoNote')}</p>}
       <FormAlert key={attempt} message={Object.keys(errors).length ? te('summary') : undefined} />
       <Field
         name="email"

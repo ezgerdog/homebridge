@@ -62,7 +62,9 @@
     "doneBody": "Bu e-posta kullanılabiliyorsa, doğrulamak için bir bağlantı gönderdik. Bağlantı 24 saat geçerlidir.",
     "doneDevNote": "Geliştirme modu: e-postalar gönderilmek yerine API loguna yazılır.",
     "resend": "Bağlantıyı tekrar gönder",
-    "resent": "Hesap varsa ve henüz doğrulanmadıysa yeni bir bağlantı yolda."
+    "resent": "Hesap varsa ve henüz doğrulanmadıysa yeni bir bağlantı yolda.",
+    "demoDoneTitle": "Hesabın hazır",
+    "demoDoneBody": "Bu bir demo; e-posta gönderilmez ve adresin doğrulanmış sayılır. Şimdi giriş yapabilirsin."
   },
   "verify": {
     "title": "E-postan doğrulanıyor",
@@ -86,7 +88,8 @@
     "title": "Şifreni sıfırla",
     "lead": "Kayıt olduğun e-postayı yaz. Bir hesaba aitse 30 dakika geçerli bir bağlantı göndereceğiz.",
     "submit": "Sıfırlama bağlantısı gönder",
-    "done": "Bu e-postayı kullanan bir hesap varsa sıfırlama bağlantısı yolda."
+    "done": "Bu e-postayı kullanan bir hesap varsa sıfırlama bağlantısı yolda.",
+    "demoNote": "Bu bir demo: e-posta gönderilmediği için sıfırlama bağlantısı gelmez."
   },
   "reset": {
     "title": "Yeni bir şifre belirle",

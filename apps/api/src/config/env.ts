@@ -32,9 +32,21 @@ export const EnvSchema = z.object({
    * Express "trust proxy" setting: which upstream addresses may set X-Forwarded-For.
    * Default `loopback`: only a proxy on the same machine (the Next.js web app) is trusted,
    * so clients cannot spoof their IP to bypass rate limits. Behind a load balancer, set
-   * this to its address range or hop count.
+   * this to its address range or hop count (a number, e.g. `2`).
    */
-  TRUST_PROXY: z.string().min(1).default('loopback'),
+  TRUST_PROXY: z
+    .string()
+    .min(1)
+    .default('loopback')
+    .transform((v) => (/^\d+$/.test(v) ? Number(v) : v)),
+  /**
+   * Public demo deployments only: new accounts are marked email-verified at registration,
+   * because no email is actually sent. Never enable this for real users.
+   */
+  DEMO_AUTO_VERIFY_EMAIL: z
+    .enum(['true', 'false'])
+    .default('false')
+    .transform((v) => v === 'true'),
   /** Serve OpenAPI docs at /api/docs. Defaults to off in production. */
   API_DOCS_ENABLED: z
     .enum(['true', 'false'])
@@ -54,7 +66,9 @@ export interface AppConfig {
   authRateLimitPerMinute: number;
   webBaseUrl: string;
   sessionTtlDays: number;
-  trustProxy: string;
+  trustProxy: string | number;
+  /** See DEMO_AUTO_VERIFY_EMAIL. */
+  demoAutoVerifyEmail: boolean;
   /** Secure cookies (HTTPS only, `__Host-` prefix) in production. */
   secureCookies: boolean;
   apiDocsEnabled: boolean;
@@ -90,6 +104,7 @@ export function loadConfig(source: Record<string, string | undefined> = process.
     webBaseUrl: env.WEB_BASE_URL.replace(/\/$/, ''),
     sessionTtlDays: env.SESSION_TTL_DAYS,
     trustProxy: env.TRUST_PROXY,
+    demoAutoVerifyEmail: env.DEMO_AUTO_VERIFY_EMAIL,
     secureCookies: env.NODE_ENV === 'production',
     apiDocsEnabled: env.API_DOCS_ENABLED ?? env.NODE_ENV !== 'production',
   };

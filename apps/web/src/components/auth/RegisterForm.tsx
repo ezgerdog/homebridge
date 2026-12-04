@@ -9,7 +9,7 @@ import { Link } from '@/i18n/navigation';
 import { api } from '@/lib/api-client';
 import { fromProblem, fromZod, type FieldErrors } from '@/lib/form-errors';
 
-export function RegisterForm() {
+export function RegisterForm({ demo = false }: { demo?: boolean }) {
   const t = useTranslations('register');
   const te = useTranslations('errors');
   const tf = useTranslations('fieldErrors');
@@ -54,6 +54,20 @@ export function RegisterForm() {
     }
     setErrors(fromProblem(res.problem));
     setAlert(messageFor(res.problem.code, te));
+  }
+
+  if (doneEmail && demo) {
+    return (
+      <div className="card form-card" role="status">
+        <h1 className="page-title">{t('demoDoneTitle')}</h1>
+        <p>{t('demoDoneBody')}</p>
+        <div>
+          <Link href="/login" className="btn btn-primary">
+            {tn('login')}
+          </Link>
+        </div>
+      </div>
+    );
   }
 
   if (doneEmail) {

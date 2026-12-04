@@ -16,9 +16,23 @@ describe('loadConfig', () => {
       webBaseUrl: 'http://localhost:3000',
       sessionTtlDays: 14,
       trustProxy: 'loopback',
+      demoAutoVerifyEmail: false,
       secureCookies: false,
       apiDocsEnabled: true,
     });
+  });
+
+  it('reads a numeric TRUST_PROXY as a hop count and parses the demo flag', () => {
+    const config = loadConfig({
+      DATABASE_URL: DB,
+      TRUST_PROXY: '2',
+      DEMO_AUTO_VERIFY_EMAIL: 'true',
+    });
+    expect(config.trustProxy).toBe(2);
+    expect(config.demoAutoVerifyEmail).toBe(true);
+    expect(loadConfig({ DATABASE_URL: DB, TRUST_PROXY: '10.0.0.0/8' }).trustProxy).toBe(
+      '10.0.0.0/8',
+    );
   });
 
   it('parses CORS origins and turns docs off by default in production', () => {

@@ -62,7 +62,9 @@
     "doneBody": "If this email can be used, we've sent a link to confirm it. The link works for 24 hours.",
     "doneDevNote": "Development mode: emails are written to the API log instead of being sent.",
     "resend": "Send the link again",
-    "resent": "If the account exists and is unconfirmed, a new link is on its way."
+    "resent": "If the account exists and is unconfirmed, a new link is on its way.",
+    "demoDoneTitle": "Your account is ready",
+    "demoDoneBody": "This is a demo, so no email is sent and your address counts as confirmed. You can sign in now."
   },
   "verify": {
     "title": "Confirming your email",
@@ -86,7 +88,8 @@
     "title": "Reset your password",
     "lead": "Enter the email you signed up with. If it belongs to an account, we'll send a link that works for 30 minutes.",
     "submit": "Send reset link",
-    "done": "If an account uses this email, a reset link is on its way."
+    "done": "If an account uses this email, a reset link is on its way.",
+    "demoNote": "This is a demo: no emails are sent, so reset links cannot arrive."
   },
   "reset": {
     "title": "Choose a new password",

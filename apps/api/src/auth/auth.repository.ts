@@ -129,7 +129,12 @@ export class AuthRepository {
     return rows[0]?.user_id;
   }
 
-  async markEmailVerified(db: Queryable, userId: string, referenceCode: string): Promise<void> {
+  async markEmailVerified(
+    db: Queryable,
+    userId: string,
+    referenceCode: string,
+    isDemo = false,
+  ): Promise<void> {
     await db.query(
       `UPDATE app_user
        SET email_verified_at = COALESCE(email_verified_at, now()),
@@ -140,8 +145,8 @@ export class AuthRepository {
     );
     await db.query(
       `INSERT INTO verification_request (user_id, type, status, reference_code, decided_at, is_demo)
-       VALUES ($1, 'EMAIL', 'VERIFIED', $2, now(), false)`,
-      [userId, referenceCode],
+       VALUES ($1, 'EMAIL', 'VERIFIED', $2, now(), $3)`,
+      [userId, referenceCode, isDemo],
     );
   }
 

@@ -69,13 +69,24 @@ export class AuthService {
           locale: input.locale,
         });
         await this.repo.insertProfile(db, created.id, input.role, input.displayName);
-        await this.repo.insertEmailToken(
-          db,
-          created.id,
-          'VERIFY_EMAIL',
-          hash,
-          VERIFY_TOKEN_TTL_MINUTES,
-        );
+        if (this.config.demoAutoVerifyEmail) {
+          // Demo deployment: no email is sent, so the address is treated as verified.
+          // The verification record is flagged is_demo so it is never mistaken for a real check.
+          await this.repo.markEmailVerified(
+            db,
+            created.id,
+            `DEMO-${randomBytes(9).toString('base64url')}`,
+            true,
+          );
+        } else {
+          await this.repo.insertEmailToken(
+            db,
+            created.id,
+            'VERIFY_EMAIL',
+            hash,
+            VERIFY_TOKEN_TTL_MINUTES,
+          );
+        }
         await this.audit.record(
           {
             action: 'USER_REGISTERED',
@@ -88,6 +99,7 @@ export class AuthService {
         );
         return created;
       });
+      if (this.config.demoAutoVerifyEmail) return;
       await this.mailer.send({
         to: user.email,
         template: 'VERIFY_EMAIL',
