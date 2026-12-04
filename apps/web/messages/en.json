@@ -18,7 +18,8 @@
     "logout": "Sign out"
   },
   "landing": {
-    "heroTitle": "A room near campus. A neighbour at home.",
+    "heroLine1": "A room near campus.",
+    "heroLine2": "A neighbour at home.",
     "heroLead": "Porchlight matches students who need an affordable room with older homeowners who have one to spare and would like some company.",
     "ctaStudent": "I'm looking for a room",
     "ctaHost": "I have a spare room",

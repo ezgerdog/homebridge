@@ -18,7 +18,8 @@
     "logout": "Çıkış yap"
   },
   "landing": {
-    "heroTitle": "Kampüse yakın bir oda. Evde bir komşu.",
+    "heroLine1": "Kampüse yakın bir oda.",
+    "heroLine2": "Evde bir komşu.",
     "heroLead": "Porchlight, uygun fiyatlı oda arayan öğrencileri boş odası olan ve biraz arkadaşlık isteyen yaşlı ev sahipleriyle buluşturur.",
     "ctaStudent": "Oda arıyorum",
     "ctaHost": "Boş odam var",

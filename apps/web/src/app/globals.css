@@ -100,8 +100,10 @@
 }
 .landing-hero h1 {
   font-size: clamp(var(--text-3xl), 6vw, var(--text-4xl));
-  max-width: 22ch;
-  text-wrap: balance;
+}
+/* Each sentence starts on its own line; a sentence only wraps on narrow screens. */
+.hero-line {
+  display: block;
 }
 .landing-hero .lead {
   font-size: var(--text-lg);

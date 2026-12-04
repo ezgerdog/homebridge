@@ -13,7 +13,10 @@ export default async function LandingPage({ params }: { params: Promise<{ locale
     <>
       <section className="landing-hero">
         <div className="shell">
-          <h1>{t('heroTitle')}</h1>
+          <h1>
+            <span className="hero-line">{t('heroLine1')}</span>{' '}
+            <span className="hero-line">{t('heroLine2')}</span>
+          </h1>
           <p className="lead">{t('heroLead')}</p>
           <div className="row-wrap">
             <Link href="/register?role=STUDENT" className="btn btn-primary">
