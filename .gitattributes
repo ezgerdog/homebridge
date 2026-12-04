@@ -1,2 +1,11 @@
-# Auto detect text files and perform LF normalization
-* text=auto
+# Check out text files with LF line endings on every operating system.
+# Prettier enforces LF, so CRLF checkouts on Windows would make `pnpm format:check` fail.
+* text=auto eol=lf
+
+# Binary files: never touch line endings.
+*.png binary
+*.jpg binary
+*.jpeg binary
+*.pdf binary
+*.ico binary
+*.woff2 binary
