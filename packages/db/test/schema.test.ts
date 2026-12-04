@@ -27,6 +27,7 @@ const EXPECTED_TABLES = [
   'meeting',
   'message',
   'notification',
+  'profile_photo',
   'report',
   'report_note',
   'session',
@@ -43,7 +44,11 @@ const EXPECTED_TABLES = [
 
 describe('schema', () => {
   it('applies every migration on a fresh database', () => {
-    expect(inject('migrations')).toEqual(['20261203000000_init', '20261204000000_gender']);
+    expect(inject('migrations')).toEqual([
+      '20261203000000_init',
+      '20261204000000_gender',
+      '20261204010000_profile_photo',
+    ]);
   });
 
   it('creates exactly the expected tables', async () => {

@@ -13,6 +13,8 @@ import { APP_CONFIG, type AppConfig } from './config/env.js';
 import { DatabaseModule } from './database/database.module.js';
 import { HealthController } from './health/health.controller.js';
 import { LogMailer, MAILER, type Mailer } from './mail/mailer.js';
+import { PhotoController } from './profiles/photo.controller.js';
+import { PhotoService } from './profiles/photo.service.js';
 import { ProfilesController } from './profiles/profiles.controller.js';
 import { ProfilesRepository } from './profiles/profiles.repository.js';
 import { ProfilesService } from './profiles/profiles.service.js';
@@ -62,7 +64,13 @@ export class AppModule {
         DatabaseModule,
         ...(options.extraImports ?? []),
       ],
-      controllers: [HealthController, AuthController, ProfilesController, UniversitiesController],
+      controllers: [
+        HealthController,
+        AuthController,
+        ProfilesController,
+        PhotoController,
+        UniversitiesController,
+      ],
       providers: [
         { provide: APP_CONFIG, useValue: config },
         options.mailer
@@ -73,6 +81,7 @@ export class AppModule {
         AuthService,
         ProfilesRepository,
         ProfilesService,
+        PhotoService,
         // Guards run in this order: reject foreign origins, then rate-limit, then authenticate.
         { provide: APP_GUARD, useClass: OriginGuard },
         { provide: APP_GUARD, useClass: ThrottlerGuard },

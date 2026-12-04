@@ -17,7 +17,9 @@
     "dashboard": "Panelim",
     "logout": "Çıkış yap",
     "profile": "Profilim",
-    "account": "Hesap menüsü"
+    "account": "Hesap menüsü",
+    "matches": "Eşleşmeler",
+    "settings": "Ayarlar"
   },
   "landing": {
     "heroLine1": "Kampüse yakın bir oda.",
@@ -375,5 +377,42 @@
     "label": "Yazı boyutu",
     "normal": "Normal",
     "large": "Büyük"
+  },
+  "photo": {
+    "label": "Profil fotoğrafı",
+    "hint": "Yüzünün net göründüğü yakın tarihli bir fotoğraf. JPEG, PNG ya da WebP. Konum ve kamera bilgileri otomatik olarak silinir.",
+    "upload": "Fotoğraf yükle",
+    "change": "Fotoğrafı değiştir",
+    "remove": "Fotoğrafı kaldır",
+    "uploading": "Yükleniyor…",
+    "saved": "Fotoğraf kaydedildi.",
+    "removed": "Fotoğraf kaldırıldı.",
+    "alt": "Profil fotoğrafın",
+    "tooLarge": "Bu fotoğraf çok büyük. 6 MB'tan küçük bir fotoğraf seç.",
+    "unsupported": "Bu dosya desteklenen bir fotoğraf değil. JPEG, PNG ya da WebP kullan.",
+    "failed": "Fotoğraf yüklenemedi. Tekrar dene."
+  },
+  "matches": {
+    "title": "Eşleşmeler",
+    "studentBody": "Profilin tamamlandığında ve ev sahipleri odalarını yayınladığında, sana uygun evler neden uyumlu olduğunuzla birlikte burada listelenecek.",
+    "hostBody": "Odanızı yayınladığınızda, size uygun öğrenciler neden uyumlu olduğunuzla birlikte burada listelenecek.",
+    "soon": "Eşleştirme yakında açılacak.",
+    "completeFirst": "Önce profilini tamamla",
+    "profileDone": "Profilin eşleştirmeye hazır."
+  },
+  "settings": {
+    "title": "Ayarlar",
+    "account": "Hesap",
+    "email": "E-posta adresi",
+    "accountType": "Hesap türü",
+    "language": "Dil",
+    "languageHint": "Sitede ve e-postalarda kullanılan dil.",
+    "languageSaved": "Dil kaydedildi.",
+    "textSize": "Yazı boyutu",
+    "textSizeHint": "Büyük yazı tüm sayfaları daha kolay okunur hale getirir.",
+    "password": "Şifre",
+    "passwordBody": "Şifreni değiştirmek için bir sıfırlama bağlantısı iste.",
+    "passwordCta": "Sıfırlama bağlantısı iste",
+    "demoNote": "Bu demoda e-posta gönderilmez."
   }
 }

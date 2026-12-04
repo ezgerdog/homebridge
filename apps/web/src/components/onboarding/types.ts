@@ -21,6 +21,7 @@ export interface StudentProfile {
   preferredCommuteMinutes: number | null;
   gender: Gender | null;
   housemateGenderPreference: HousematePref;
+  photoUrl: string | null;
   ruleAnswers: Record<string, boolean>;
   onboardingStep: number;
   onboardingCompletedAt: string | null;
@@ -36,6 +37,7 @@ export interface HostProfile {
   householdDescription: string | null;
   gender: Gender | null;
   housemateGenderPreference: HousematePref;
+  photoUrl: string | null;
   onboardingStep: number;
   onboardingCompletedAt: string | null;
   missingForOnboarding: string[];

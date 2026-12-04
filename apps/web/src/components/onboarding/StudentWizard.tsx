@@ -11,6 +11,7 @@ import {
 import { useLocale, useTranslations } from 'next-intl';
 import { useState } from 'react';
 import { Field } from '@/components/Field';
+import { PhotoPicker } from '@/components/PhotoPicker';
 import type { FieldErrors } from '@/lib/form-errors';
 import { Check, Choice, Group, LabelText, Likert, SelectField, TextArea } from './controls';
 import { GenderFields } from './GenderFields';
@@ -286,6 +287,7 @@ export function StudentWizard({
     >
       {step === 'about' && (
         <>
+          <PhotoPicker initialUrl={profile.photoUrl} name={displayName} />
           <Field
             name="displayName"
             label={t('f.displayName')}

@@ -4,6 +4,7 @@ import { HostProfilePatchSchema } from '@homebridge/shared';
 import { useTranslations } from 'next-intl';
 import { useState } from 'react';
 import { Field } from '@/components/Field';
+import { PhotoPicker } from '@/components/PhotoPicker';
 import type { FieldErrors } from '@/lib/form-errors';
 import { Check, Group, LabelText, TextArea } from './controls';
 import { GenderFields } from './GenderFields';
@@ -123,6 +124,7 @@ export function HostWizard({
     >
       {step === 'about' && (
         <>
+          <PhotoPicker initialUrl={profile.photoUrl} name={displayName} />
           <Field
             name="displayName"
             label={t('f.displayName')}

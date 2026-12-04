@@ -32,6 +32,7 @@ export interface StudentProfileView {
   preferredCommuteMinutes: number | null;
   gender: Gender | null;
   housemateGenderPreference: HousemateGenderPreference;
+  photoUrl: string | null;
   ruleAnswers: Record<string, boolean>;
   version: number;
   onboardingStep: number;
@@ -47,12 +48,17 @@ export interface HostProfileView {
   householdDescription: string | null;
   gender: Gender | null;
   housemateGenderPreference: HousemateGenderPreference;
+  photoUrl: string | null;
   version: number;
   onboardingStep: number;
   onboardingCompletedAt: string | null;
 }
 
 type Row = Record<string, unknown>;
+
+/** Same-origin URL; the version query busts caches when the photo changes. */
+const photoUrl = (key: unknown): string | null =>
+  typeof key === 'string' && key ? `/api/v1/profiles/me/photo?v=${key.slice(0, 12)}` : null;
 type Gender = 'FEMALE' | 'MALE' | 'OTHER' | 'UNDISCLOSED';
 type HousemateGenderPreference = 'ANY' | 'FEMALE' | 'MALE';
 
@@ -132,6 +138,7 @@ export class ProfilesRepository {
       preferredCommuteMinutes: r['preferred_commute_minutes'] as number | null,
       gender: r['gender'] as Gender | null,
       housemateGenderPreference: r['housemate_gender_preference'] as HousemateGenderPreference,
+      photoUrl: photoUrl(r['photo_key']),
       ruleAnswers: r['rules'] as Record<string, boolean>,
       version: r['version'] as number,
       onboardingStep: r['onboarding_step'] as number,
@@ -152,6 +159,7 @@ export class ProfilesRepository {
       householdDescription: r['household_description'] as string | null,
       gender: r['gender'] as Gender | null,
       housemateGenderPreference: r['housemate_gender_preference'] as HousemateGenderPreference,
+      photoUrl: photoUrl(r['photo_key']),
       version: r['version'] as number,
       onboardingStep: r['onboarding_step'] as number,
       onboardingCompletedAt: (r['onboarding_completed_at'] as Date | null)?.toISOString() ?? null,

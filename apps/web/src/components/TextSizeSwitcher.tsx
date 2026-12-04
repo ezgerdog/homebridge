@@ -9,7 +9,13 @@ export type TextSize = 'normal' | 'large';
  * Standard / Larger text. Stored in a first-party cookie (no account needed) and applied to
  * <html data-text-size>, which scales the whole type ramp (design/tokens/tokens.css).
  */
-export function TextSizeSwitcher({ initial }: { initial: TextSize }) {
+export function TextSizeSwitcher({
+  initial,
+  labelled = false,
+}: {
+  initial: TextSize;
+  labelled?: boolean;
+}) {
   const t = useTranslations('textSize');
   const [size, setSize] = useState<TextSize>(initial);
 
@@ -29,8 +35,14 @@ export function TextSizeSwitcher({ initial }: { initial: TextSize }) {
           onClick={() => choose(s)}
           className={`text-size-${s}`}
         >
-          <span aria-hidden="true">{s === 'normal' ? 'A' : 'A+'}</span>
-          <span className="visually-hidden">{t(s)}</span>
+          {labelled ? (
+            t(s)
+          ) : (
+            <>
+              <span aria-hidden="true">{s === 'normal' ? 'A' : 'A+'}</span>
+              <span className="visually-hidden">{t(s)}</span>
+            </>
+          )}
         </button>
       ))}
     </div>

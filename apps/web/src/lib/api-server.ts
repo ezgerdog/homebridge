@@ -48,8 +48,14 @@ export async function getTextSize(): Promise<'normal' | 'large'> {
   return (await getCurrentUser())?.role === 'HOST' ? 'large' : 'normal';
 }
 
-/** Display name for the header; cached per request like getCurrentUser. */
-export const getDisplayName = cache(async (): Promise<string | undefined> => {
-  const res = await serverGet<{ displayName?: string }>('/profiles/me');
-  return res.data?.displayName;
+export interface ProfileSummary {
+  displayName: string;
+  photoUrl: string | null;
+  onboardingCompletedAt: string | null;
+}
+
+/** Name and photo for the header; cached per request like getCurrentUser. */
+export const getProfileSummary = cache(async (): Promise<ProfileSummary | undefined> => {
+  const res = await serverGet<ProfileSummary>('/profiles/me');
+  return res.data;
 });

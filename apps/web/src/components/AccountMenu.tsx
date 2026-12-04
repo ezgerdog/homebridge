@@ -11,10 +11,19 @@ import { api } from '@/lib/api-client';
  */
 export function AccountMenu({
   name,
+  photoUrl,
   labels,
 }: {
   name: string;
-  labels: { account: string; dashboard: string; profile: string; logout: string };
+  photoUrl: string | null;
+  labels: {
+    account: string;
+    dashboard: string;
+    profile: string;
+    matches: string;
+    settings: string;
+    logout: string;
+  };
 }) {
   const [open, setOpen] = useState(false);
   const [busy, setBusy] = useState(false);
@@ -58,7 +67,7 @@ export function AccountMenu({
         onClick={() => setOpen((v) => !v)}
       >
         <span className="account-avatar" aria-hidden="true">
-          {initial}
+          {photoUrl ? <img src={photoUrl} alt="" width={32} height={32} /> : initial}
         </span>
         <span className="account-name">
           <span className="visually-hidden">{labels.account}: </span>
@@ -86,6 +95,12 @@ export function AccountMenu({
         </Link>
         <Link href="/onboarding" className="account-item">
           {labels.profile}
+        </Link>
+        <Link href="/matches" className="account-item">
+          {labels.matches}
+        </Link>
+        <Link href="/settings" className="account-item">
+          {labels.settings}
         </Link>
         <hr />
         <button

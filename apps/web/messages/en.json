@@ -17,7 +17,9 @@
     "dashboard": "Dashboard",
     "logout": "Sign out",
     "profile": "My profile",
-    "account": "Account menu"
+    "account": "Account menu",
+    "matches": "Matches",
+    "settings": "Settings"
   },
   "landing": {
     "heroLine1": "A room near campus.",
@@ -375,5 +377,42 @@
     "label": "Text size",
     "normal": "Standard",
     "large": "Larger"
+  },
+  "photo": {
+    "label": "Profile photo",
+    "hint": "A recent photo where your face is clearly visible. JPEG, PNG or WebP. Location and camera details are removed automatically.",
+    "upload": "Upload a photo",
+    "change": "Change photo",
+    "remove": "Remove photo",
+    "uploading": "Uploading…",
+    "saved": "Photo saved.",
+    "removed": "Photo removed.",
+    "alt": "Your profile photo",
+    "tooLarge": "This photo is too large. Choose one under 6 MB.",
+    "unsupported": "This file isn't a supported photo. Use JPEG, PNG or WebP.",
+    "failed": "The photo couldn't be uploaded. Try again."
+  },
+  "matches": {
+    "title": "Matches",
+    "studentBody": "Once your profile is complete and hosts publish their rooms, compatible homes will appear here with the reasons you'd fit.",
+    "hostBody": "Once you publish your room, compatible students will appear here with the reasons you'd fit.",
+    "soon": "Matching opens in an upcoming release.",
+    "completeFirst": "Complete your profile first",
+    "profileDone": "Your profile is ready for matching."
+  },
+  "settings": {
+    "title": "Settings",
+    "account": "Account",
+    "email": "Email address",
+    "accountType": "Account type",
+    "language": "Language",
+    "languageHint": "The language used on the site and in emails.",
+    "languageSaved": "Language saved.",
+    "textSize": "Text size",
+    "textSizeHint": "Larger text makes every page easier to read.",
+    "password": "Password",
+    "passwordBody": "To change your password, request a reset link.",
+    "passwordCta": "Request a reset link",
+    "demoNote": "In this demo no emails are sent."
   }
 }

@@ -7,6 +7,7 @@ import helmet from 'helmet';
 import { Logger } from 'nestjs-pino';
 import { AppModule, type AppModuleOptions } from './app.module.js';
 import { ProblemDetailsFilter } from './common/problem-details.filter.js';
+import { PHOTO_MAX_UPLOAD_BYTES, PHOTO_UPLOAD_TYPES } from './profiles/photo.service.js';
 import type { AppConfig } from './config/env.js';
 
 export const API_PREFIX = 'api';
@@ -34,6 +35,8 @@ export async function createApp(
   app.disable('x-powered-by');
   app.use(helmet());
   app.useBodyParser('json', { limit: '100kb' });
+  // Profile photo uploads arrive as raw image bytes (re-encoded by PhotoService).
+  app.useBodyParser('raw', { type: PHOTO_UPLOAD_TYPES, limit: PHOTO_MAX_UPLOAD_BYTES });
   app.enableCors({
     origin: config.corsOrigins,
     credentials: true,

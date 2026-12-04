@@ -1,7 +1,7 @@
 import { getTranslations } from 'next-intl/server';
 import { Suspense } from 'react';
 import { Link } from '@/i18n/navigation';
-import { getCurrentUser, getDisplayName } from '@/lib/api-server';
+import { getCurrentUser, getProfileSummary } from '@/lib/api-server';
 import { AccountMenu } from './AccountMenu';
 import { LanguageSwitcher } from './LanguageSwitcher';
 import { Logo } from './Logo';
@@ -10,7 +10,8 @@ import { TextSizeSwitcher, type TextSize } from './TextSizeSwitcher';
 export async function SiteHeader({ textSize }: { textSize: TextSize }) {
   const t = await getTranslations('nav');
   const user = await getCurrentUser();
-  const name = user ? ((await getDisplayName()) ?? user.email) : undefined;
+  const profile = user ? await getProfileSummary() : undefined;
+  const name = user ? (profile?.displayName ?? user.email) : undefined;
   return (
     <header className="site-header">
       <div className="shell">
@@ -36,10 +37,13 @@ export async function SiteHeader({ textSize }: { textSize: TextSize }) {
           {user && name && (
             <AccountMenu
               name={name}
+              photoUrl={profile?.photoUrl ?? null}
               labels={{
                 account: t('account'),
                 dashboard: t('dashboard'),
                 profile: t('profile'),
+                matches: t('matches'),
+                settings: t('settings'),
                 logout: t('logout'),
               }}
             />

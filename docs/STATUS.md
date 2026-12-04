@@ -36,7 +36,7 @@ Previous Phase 1 design files (`homebridge-design-doc.md`, `homebridge-landing.h
 
 Verified (commands actually run, results observed):
 
-- `pnpm check` passes from a clean build: Prettier, ESLint, build (including `next build`), `tsc --noEmit`, 198 tests (52 matching + 18 shared + 67 database + 61 API), against PostgreSQL 16.15. (2026-12-04)
+- `pnpm check` passes from a clean build: Prettier, ESLint, build (including `next build`), `tsc --noEmit`, 201 tests (52 matching + 18 shared + 67 database + 64 API), against PostgreSQL 16.15. (2026-12-04)
 - `pnpm test:e2e`: 16 Playwright tests pass (R6 added the student and host wizards, text size and the onboarding guard). Earlier 11 in Chrome against production builds and a throwaway database: register → link from log → verify → sign in → dashboard → sign out → protected redirect; unverified sign-in refused; generic wrong-password error with focus; shared-schema validation; password reset end to end; bogus verification link; locale negotiation; language switch; axe 0 violations (landing EN/TR/mobile, registration errors, dashboard). (2026-12-04)
 - The e2e suite caught two real bugs, both fixed: Next.js rewrites froze `API_URL` at build time (replaced by a runtime proxy route), and the error alert sometimes did not receive focus.
 - Auth mutation check: disabling the session guard, origin guard, account lockout and session revocation on password reset made 19 tests fail; restoring made all pass.
@@ -88,3 +88,9 @@ Node 22 · pnpm 10.28 · TypeScript 6.0.3 (not 7, see ADR-0003) · ESLint 10 · 
 1. Initialize Git and make the first commit on your machine (commands in the R1 hand-off).
 2. Choose a license, or keep "all rights reserved".
 3. Provide the previous design files if available.
+
+## R6.2 — Profile photo and account pages (done)
+
+- Optional profile photo: re-encoded to a 320×320 JPEG without metadata (ADR-0009), shown in onboarding and the header avatar.
+- Account menu: Dashboard, My profile, Matches, Settings, Sign out.
+- Settings page (email, account type, language, text size, password reset link); Matches page explains that matching opens with R8.
