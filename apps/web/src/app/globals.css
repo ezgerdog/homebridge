@@ -172,9 +172,6 @@
   margin-top: 2px;
   color: var(--color-text-positive);
 }
-.final-cta {
-  justify-items: start;
-}
 
 .auth-page {
   padding-block: var(--space-7);

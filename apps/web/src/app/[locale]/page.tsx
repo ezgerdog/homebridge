@@ -88,13 +88,6 @@ export default async function LandingPage({ params }: { params: Promise<{ locale
           ))}
         </ul>
       </section>
-
-      <section className="shell landing-section final-cta">
-        <h2>{t('finalTitle')}</h2>
-        <Link href="/register" className="btn btn-primary">
-          {t('finalCta')}
-        </Link>
-      </section>
     </>
   );
 }
