@@ -1443,6 +1443,7 @@
 /* Trusted contacts (R7) */
 .acting-banner {
   margin: 0;
+  max-width: none;
   padding: var(--space-2) var(--space-5);
   text-align: center;
   background: var(--color-accent-soft);
