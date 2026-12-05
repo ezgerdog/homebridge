@@ -93,12 +93,9 @@ export class ApplicationsController {
 
   @Roles('HOST')
   @Post('applications/:id/offer')
-  @HttpCode(HttpStatus.NO_CONTENT)
-  async offer(
-    @CurrentAuth() auth: AuthContext,
-    @Param('id', uuid('APPLICATION_NOT_FOUND')) id: string,
-  ) {
-    await this.applications.offer(auth.userId, id);
+  @HttpCode(HttpStatus.OK)
+  offer(@CurrentAuth() auth: AuthContext, @Param('id', uuid('APPLICATION_NOT_FOUND')) id: string) {
+    return this.applications.offer(auth.userId, id);
   }
 
   @Roles('STUDENT', 'HOST')

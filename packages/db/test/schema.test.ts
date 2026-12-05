@@ -49,6 +49,7 @@ describe('schema', () => {
       '20261204000000_gender',
       '20261204010000_profile_photo',
       '20261205000000_listing_drafts',
+      '20261205010000_agreement_drafts',
     ]);
   });
 

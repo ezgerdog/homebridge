@@ -223,6 +223,10 @@ export function messageFor(code: string, te: (key: string) => string): string {
     'MEETING_NOT_FOUND',
     'CONVERSATION_CLOSED',
     'CONVERSATION_NOT_FOUND',
+    'AGREEMENT_NOT_FOUND',
+    'VERSION_CHANGED',
+    'NO_CHANGES',
+    'STAY_OVERLAP',
   ];
   if (known.includes(code)) return te(code);
   if (code === 'NETWORK') return te('network');

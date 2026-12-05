@@ -121,7 +121,7 @@ describe('applications: the happy path', () => {
     ]);
     expect(stored.rows[0]).toEqual({ subject_type: 'MESSAGE', severity: 'HIGH' });
 
-    await host.agent.post(`/api/v1/applications/${applicationId}/offer`).expect(204);
+    await host.agent.post(`/api/v1/applications/${applicationId}/offer`).expect(200);
     const offered = await student.agent.get(`/api/v1/applications/${applicationId}`).expect(200);
     expect(offered.body.status).toBe('CONDITIONALLY_ACCEPTED');
 
@@ -300,7 +300,7 @@ describe('applications: guards', () => {
       .expect(201);
     await meetAndComplete(host.agent, student.agent, applicationId);
     await meetAndComplete(host.agent, other.agent, second.body.id);
-    await host.agent.post(`/api/v1/applications/${applicationId}/offer`).expect(204);
+    await host.agent.post(`/api/v1/applications/${applicationId}/offer`).expect(200);
     const again = await host.agent.post(`/api/v1/applications/${second.body.id}/offer`).expect(409);
     expect(again.body.code).toBe('ANOTHER_OFFER_PENDING');
   });

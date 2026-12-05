@@ -136,7 +136,8 @@ Invariants:
 - Proposing a version records the proposer's acceptance of that version.
 - Agreed assistance hours ≤ listing requested hours ≤ 6; deposit ≤ jurisdiction cap.
 - On ACCEPTED (first time): application → ACCEPTED, listing → RESERVED, stay → CONFIRMED, other active applications → CANCELLED — **one transaction**.
-- DECLINED/WITHDRAWN: application → REJECTED / WITHDRAWN respectively, listing stays PUBLISHED.
+- DECLINED (student) → application WITHDRAWN; WITHDRAWN (host) → application REJECTED: the person who walks away decides the outcome (ADR-0012). The listing stays PUBLISHED and the conversation closes.
+- Change proposals: CHANGE_PROPOSED → ACCEPTED on acceptance (new version in force, stay dates follow), on rejection by the counterparty or withdrawal by the proposer (previous version stays in force).
 
 ---
 

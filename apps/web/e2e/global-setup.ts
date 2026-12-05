@@ -41,6 +41,8 @@ export default async function globalSetup(): Promise<() => Promise<void>> {
     `INSERT INTO university (name_en, name_tr, city, lat, lng, is_demo)
      VALUES ('Demo University of Istanbul', 'İstanbul Demo Üniversitesi', 'Istanbul', 41.0, 29.0, true)`,
   );
+  // Tests that need to move time forward (a meeting that already took place) use this.
+  process.env['E2E_DATABASE_URL'] = dbUrl.toString();
   // The same fictional, labelled listings as the public demo.
   await client.query(readFileSync(join(ROOT, 'packages/db/seed/demo-listings.sql'), 'utf8'));
   await client.end();

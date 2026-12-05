@@ -29,6 +29,7 @@ export default async function ApplicationPage({
   const a = res.data;
   const isHost = a.role === 'HOST';
   const t = await getTranslations('applications');
+  const ta = await getTranslations('agreement');
   const tm = await getTranslations(isHost ? 'hostMatch' : 'search');
   const to = await getTranslations('onboarding');
   const lang = await getLocale();
@@ -152,6 +153,11 @@ export default async function ApplicationPage({
                 </div>
               )}
             </dl>
+            {a.agreementId && (
+              <Link href={`/agreements/${a.agreementId}`} className="btn btn-primary">
+                {ta('goToAgreement')}
+              </Link>
+            )}
             {a.conversationId ? (
               <Link href={`/messages/${a.conversationId}`} className="btn btn-secondary">
                 {t('messages')}

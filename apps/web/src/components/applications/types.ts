@@ -70,6 +70,7 @@ export interface ApplicationDetail extends Omit<
     differences: Explanation[];
     ineligibleReasons: { code: string }[];
   } | null;
+  agreementId: string | null;
   meeting: Meeting | null;
   pastMeetings: Meeting[];
   actions: {

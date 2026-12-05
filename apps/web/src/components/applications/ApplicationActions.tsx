@@ -30,7 +30,10 @@ export function ApplicationActions({
   async function run(path: string, body: object, message: string) {
     setBusy(true);
     setError(undefined);
-    const res = await api(`/applications/${id}/${path}`, { method: 'POST', body });
+    const res = await api<{ agreementId?: string }>(`/applications/${id}/${path}`, {
+      method: 'POST',
+      body,
+    });
     setBusy(false);
     if (!res.ok) {
       setError(messageFor(res.problem.code, te));
@@ -39,6 +42,10 @@ export function ApplicationActions({
     }
     setRejecting(false);
     setDone(message);
+    if (res.data?.agreementId) {
+      router.push(`/agreements/${res.data.agreementId}`);
+      return;
+    }
     router.refresh();
   }
 

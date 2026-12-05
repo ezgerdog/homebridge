@@ -16,6 +16,8 @@ import {
   ApplicationsController,
   ConversationsController,
 } from './applications/applications.controller.js';
+import { AgreementsController } from './agreements/agreements.controller.js';
+import { AgreementsService } from './agreements/agreements.service.js';
 import { ApplicationsService } from './applications/applications.service.js';
 import { ConversationsService } from './applications/conversations.service.js';
 import { ListingsController } from './listings/listings.controller.js';
@@ -81,6 +83,7 @@ export class AppModule {
         ListingsController,
         ApplicationsController,
         ConversationsController,
+        AgreementsController,
         UniversitiesController,
       ],
       providers: [
@@ -98,6 +101,7 @@ export class AppModule {
         ListingsService,
         ApplicationsService,
         ConversationsService,
+        AgreementsService,
         // Guards run in this order: reject foreign origins, then rate-limit, then authenticate.
         { provide: APP_GUARD, useClass: OriginGuard },
         { provide: APP_GUARD, useClass: ThrottlerGuard },

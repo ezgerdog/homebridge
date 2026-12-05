@@ -27,6 +27,8 @@ const KNOWN = new Set([
   'DUPLICATE_RULE',
   'LOCATION_REQUIRED',
   'MEETING_TIME_RANGE',
+  'HOURS_ABOVE_LISTING',
+  'TRIAL_DAYS',
 ]);
 
 function keyFor(message: string, code: string): string {

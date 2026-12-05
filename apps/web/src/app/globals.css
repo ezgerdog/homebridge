@@ -1270,3 +1270,172 @@
   font-weight: var(--weight-bold);
   text-align: right;
 }
+
+/* Agreements (R10) */
+.agreement-page {
+  padding-block: var(--space-7);
+  display: grid;
+  gap: var(--space-5);
+}
+.agreement-doc {
+  display: grid;
+  gap: var(--space-5);
+}
+.agreement-doc h2,
+.agreement-doc h3,
+.acceptances h2 {
+  font-family: var(--font-body);
+  font-weight: var(--weight-bold);
+  font-size: var(--text-lg);
+  margin-bottom: var(--space-2);
+}
+.agreement-doc [data-changed] {
+  margin-inline: calc(var(--space-2) * -1);
+  padding: var(--space-1) var(--space-2);
+  border-left: 3px solid var(--color-text-accent);
+  background: var(--color-accent-soft);
+}
+.agreement-notes {
+  white-space: pre-line;
+}
+.clause-list {
+  margin: 0;
+  padding-left: var(--space-5);
+  list-style: decimal;
+  display: grid;
+  gap: var(--space-3);
+}
+.acceptances {
+  margin-top: var(--space-5);
+  padding-top: var(--space-4);
+  border-top: 1px solid var(--color-border);
+  display: grid;
+  gap: var(--space-2);
+}
+.acceptances ul {
+  margin: 0;
+  padding-left: var(--space-5);
+}
+.acceptances li[data-accepted] {
+  font-weight: var(--weight-bold);
+}
+.acceptances p {
+  margin: 0;
+}
+.hash-label {
+  font-size: var(--text-sm);
+  font-weight: var(--weight-bold);
+}
+.hash {
+  font-family: var(--font-numeric);
+  font-size: var(--text-sm);
+  overflow-wrap: anywhere;
+}
+.editor-section {
+  border: 0;
+  padding: 0;
+  margin: 0;
+  display: grid;
+  gap: var(--space-4);
+}
+.editor-section > legend {
+  font-weight: var(--weight-bold);
+  font-size: var(--text-lg);
+  margin-bottom: var(--space-3);
+}
+.agreement-actions {
+  display: grid;
+  gap: var(--space-3);
+  justify-items: start;
+}
+.accept-check {
+  font-weight: var(--weight-bold);
+}
+.badge[data-agreement-status='ACCEPTED'] {
+  color: var(--color-text-positive);
+  background: var(--color-positive-soft);
+}
+.badge[data-agreement-status='PROPOSED'],
+.badge[data-agreement-status='CHANGE_PROPOSED'] {
+  color: var(--color-text-accent);
+  background: var(--color-accent-soft);
+}
+
+/* Print view: large type, no app chrome */
+.print-page {
+  max-width: 46rem;
+  margin: 0 auto;
+  padding: var(--space-6) var(--space-5);
+  font-size: 1.25rem;
+  line-height: 1.6;
+  display: grid;
+  gap: var(--space-5);
+}
+.print-page header h1 {
+  font-size: 2rem;
+}
+.print-page header p {
+  margin: 0;
+}
+.print-page .agreement-doc h2,
+.print-page .acceptances h2 {
+  font-size: 1.4rem;
+}
+.print-demo {
+  font-size: 1rem;
+  font-style: italic;
+}
+@media print {
+  .site-header,
+  .site-footer,
+  .demo-banner,
+  .no-print,
+  .skip {
+    display: none !important;
+  }
+  body {
+    background: #fff;
+    color: #000;
+  }
+  .print-page {
+    padding: 0;
+    max-width: none;
+  }
+  .print-page section {
+    break-inside: avoid;
+  }
+}
+
+.agreement-page .panel {
+  padding: var(--space-5);
+}
+.signature-lines {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: var(--space-6);
+  margin-top: var(--space-6);
+}
+.signature-lines p {
+  margin: 0;
+  padding-top: var(--space-7);
+  border-bottom: 1px solid currentColor;
+}
+.signature-lines span {
+  display: block;
+  font-size: 1rem;
+  margin-top: var(--space-1);
+}
+
+.agreement-page .panel > h2 {
+  font-family: var(--font-body);
+  font-weight: var(--weight-bold);
+  font-size: var(--text-xl);
+}
+.fixed-clauses summary {
+  cursor: pointer;
+  font-weight: var(--weight-bold);
+}
+.fixed-clauses[open] {
+  display: grid;
+  gap: var(--space-3);
+}

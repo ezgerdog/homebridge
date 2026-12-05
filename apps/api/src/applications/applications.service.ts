@@ -11,6 +11,7 @@ import {
   type MeetingStatus,
 } from '@homebridge/shared';
 import type pg from 'pg';
+import { AgreementsService } from '../agreements/agreements.service.js';
 import { AuditService } from '../audit/audit.service.js';
 import type { AuthContext } from '../auth/auth.decorators.js';
 import { ProblemException } from '../common/problem.js';
@@ -81,6 +82,7 @@ export class ApplicationsService {
     private readonly listings: ListingsRepository,
     private readonly profiles: ProfilesRepository,
     private readonly audit: AuditService,
+    private readonly agreements: AgreementsService,
   ) {}
 
   // --- Student ---------------------------------------------------------------
@@ -210,9 +212,9 @@ export class ApplicationsService {
   }
 
   /** After an intro meeting that both confirmed, the host offers the room (agreement: R10). */
-  async offer(hostId: string, id: string) {
+  async offer(hostId: string, id: string): Promise<{ agreementId: string }> {
     try {
-      await withTransaction(this.pool, async (db) => {
+      return await withTransaction(this.pool, async (db) => {
         const app = await this.lock(db, id);
         if (!app || app.host_id !== hostId) throw notFound();
         await db.query(`SELECT 1 FROM listing WHERE id = $1 FOR UPDATE`, [app.listing_id]);
@@ -229,6 +231,8 @@ export class ApplicationsService {
         if (held.rows.length === 0)
           throw conflict('MEETING_REQUIRED', 'Meet first: a completed intro meeting is required');
         await this.setStatus(db, app, 'CONDITIONALLY_ACCEPTED', hostId);
+        // STATE_MACHINES §4: the agreement starts as a draft prefilled from the offer.
+        const agreementId = await this.agreements.createForOffer(db, app);
         await this.notify(
           db,
           app.student_id,
@@ -236,6 +240,7 @@ export class ApplicationsService {
           { listingTitle: app.listing_title },
           `/applications/${id}`,
         );
+        return { agreementId };
       });
     } catch (error) {
       if ((error as { code?: string }).code === PG_UNIQUE_VIOLATION) {
@@ -484,6 +489,7 @@ export class ApplicationsService {
             ineligibleReasons: match.ineligibleReasons,
           }
         : null,
+      agreementId: await this.agreements.idForApplication(app.id),
       meeting: active,
       pastMeetings: meetings.filter((m) => m !== active),
       actions: {
