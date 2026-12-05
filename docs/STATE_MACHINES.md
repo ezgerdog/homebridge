@@ -196,3 +196,17 @@ stateDiagram-v2
 ```
 
 Severity: `URGENT` (immediate risk — UI also shows 112 guidance), `HIGH`, `NORMAL`. Queue order: severity, then age. Only T&S permission holders and the reporter (status only) can read a report.
+
+## 8. Trusted contact
+
+```mermaid
+stateDiagram-v2
+  [*] --> INVITED: host creates link (7 days)
+  INVITED --> INVITED: host renews link
+  INVITED --> ACTIVE: contact signs up or accepts with a CONTACT account
+  INVITED --> REVOKED: host removes
+  ACTIVE --> REVOKED: host removes (conversation access ends at once)
+  REVOKED --> [*]
+```
+
+Only the host changes permissions or removes a contact. An expired link stays `INVITED` until renewed or removed; using it returns `INVITATION_INVALID`. Every transition writes a `status_transition` row (ADR-0013).

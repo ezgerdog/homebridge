@@ -1,10 +1,10 @@
 # Porchlight — Development Status
 
-_Last updated: 2026-12-04 (R6)_
+_Last updated: 2026-12-05 (R7)_
 
 ## Current phase
 
-**R1 (compatibility engine), R2 (database schema), R3 (API foundation), R4 (authentication + profiles) and R5 (web app with the first real screens) are done. R6 (onboarding wizards) is done too. Next: R7 trusted contacts.**
+**R1 (compatibility engine), R2 (database schema), R3 (API foundation), R4 (authentication + profiles) and R5 (web app with the first real screens) are done. R6 (onboarding wizards), R7 (trusted contacts), R8 (listings and search), R9 (applications, meetings, messages) and R10 (shared living agreement) are done. Next: R11 coordinator console.**
 
 Phase 3.2 (static HTML screens) is replaced by designing each screen while it is built in the real web app, using the design system from 3.1. This avoids building every screen twice.
 
@@ -24,10 +24,10 @@ Phase 3.2 (static HTML screens) is replaced by designing each screen while it is
 | **Public demo** | **Live** | https://homebridge-ruby.vercel.app (Vercel) → API on Render → Supabase Postgres (schema `homebridge`, least-privilege role); `docs/DEPLOYMENT.md` |
 | **R6 Onboarding** | **Done** | Student wizard (6 steps: about, budget and dates, routine, help, living together, review) and host wizard (3 steps); saves per step and resumes where you left off; shared Zod schemas; Standard/Larger text switch, larger by default for hosts; 5 new e2e tests with axe. Room size moves to R8 with listings. |
 | **R6.1 Gender and account menu** | **Done** | Gender (required, "prefer not to say" allowed) and an opt-in housemate gender preference on both profiles, never shown or scored (ADR-0008, migration `20261204000000_gender`, applied to Supabase); header account menu (Dashboard, My profile, Sign out) and compact header controls |
-| R7 Trusted contacts | Planned | Family member or friend helps the host; only the host accepts |
-| R8 Listings and matching | Planned | Listing form with suggested help hours, compatibility results |
-| R9 Applications and messaging | Planned | Apply, intro meeting, conversation |
-| R10 Agreement v2 | Planned | Trial period, notice, safeguards, printable view |
+| **R7 Trusted contacts** | **Done** | Invitation link, separate CONTACT account, EDIT/MESSAGE permissions, host-only decisions, audited actions; ADR-0013 |
+| **R8 Listings and search** | **Done** | Listing wizard with drafts, search with filters and match reasons; ADR-0010 |
+| **R9 Applications and messaging** | **Done** | Apply, intro meeting, conversation, safety notices; ADR-0011 |
+| **R10 Agreement v2** | **Done** | Draft, versions, acceptances bound to a hash, printable view; ADR-0012 |
 | R11 Coordinator console | Planned | Assisted onboarding, check-ins, report queue |
 
 Previous Phase 1 design files (`homebridge-design-doc.md`, `homebridge-landing.html`, `homebridge-cards.html`, `homebridge-dashboard.html`) were **not available** and have not been reviewed.
@@ -36,8 +36,8 @@ Previous Phase 1 design files (`homebridge-design-doc.md`, `homebridge-landing.h
 
 Verified (commands actually run, results observed):
 
-- `pnpm check` passes from a clean build: Prettier, ESLint, build (including `next build`), `tsc --noEmit`, 236 tests (52 matching + 29 shared + 68 database + 87 API), against PostgreSQL 16.15. (2026-12-04)
-- `pnpm test:e2e`: 16 Playwright tests pass (R6 added the student and host wizards, text size and the onboarding guard). Earlier 11 in Chrome against production builds and a throwaway database: register → link from log → verify → sign in → dashboard → sign out → protected redirect; unverified sign-in refused; generic wrong-password error with focus; shared-schema validation; password reset end to end; bogus verification link; locale negotiation; language switch; axe 0 violations (landing EN/TR/mobile, registration errors, dashboard). (2026-12-04)
+- `pnpm check` passes from a clean build: Prettier, ESLint, build (including `next build`), `tsc --noEmit`, 246 tests (52 matching + 33 shared + 68 database + 93 API), against PostgreSQL 16.15. (2026-12-05)
+- `pnpm test:e2e`: 25 Playwright tests pass (2026-12-05; R7 added invite → contact sign-up → acting banner → audited action → revoke). Before that 16 (R6 added the student and host wizards, text size and the onboarding guard). Earlier 11 in Chrome against production builds and a throwaway database: register → link from log → verify → sign in → dashboard → sign out → protected redirect; unverified sign-in refused; generic wrong-password error with focus; shared-schema validation; password reset end to end; bogus verification link; locale negotiation; language switch; axe 0 violations (landing EN/TR/mobile, registration errors, dashboard). (2026-12-04)
 - The e2e suite caught two real bugs, both fixed: Next.js rewrites froze `API_URL` at build time (replaced by a runtime proxy route), and the error alert sometimes did not receive focus.
 - Auth mutation check: disabling the session guard, origin guard, account lockout and session revocation on password reset made 19 tests fail; restoring made all pass.
 - Real-process auth smoke test: register → verification link from log → verify → login → profile with cookie → logout → 401; no password or session token in logs.
@@ -109,7 +109,7 @@ Node 22 · pnpm 10.28 · TypeScript 6.0.3 (not 7, see ADR-0003) · ESLint 10 · 
 - Hosts see applicants with match reasons phrased for them, suggest an intro meeting (in person, video or phone), decline with an optional note, and offer the room after the meeting took place.
 - Messaging opens only when the host suggests a meeting; safety notices on payment requests, phone numbers, links and off-platform moves; report button.
 - Menu shows counts of unread messages and things waiting for an answer. See ADR-0011.
-- Not yet: written agreement (R10), trusted contacts (R7), expiry job, blocking from the UI.
+- Not yet: expiry job, blocking from the UI.
 
 ## R10 — Shared Living Agreement (done)
 
@@ -117,3 +117,10 @@ Node 22 · pnpm 10.28 · TypeScript 6.0.3 (not 7, see ADR-0003) · ESLint 10 · 
 - First acceptance confirms the stay, reserves the room and cancels other applications in one transaction.
 - Later changes are new versions the other person accepts or rejects; changed terms are highlighted.
 - Large-type printable version with acceptances, SHA-256 fingerprint and signature lines. See ADR-0012.
+
+## R7 — Trusted contacts (done)
+
+- Hosts invite up to three helpers from "My contacts": a name, the relationship and what they may do (make changes, messages). The page gives a link valid for seven days.
+- The helper creates a separate account from the link and then sees the host's pages with a banner "Acting for {host}".
+- Accepting or declining applicants, offering the room, confirming the agreement, removing listings and managing contacts stay with the host.
+- Every change a helper makes is recorded under their name and listed on the host's page; removing a helper ends access straight away. See ADR-0013.

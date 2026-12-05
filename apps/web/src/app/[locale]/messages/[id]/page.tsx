@@ -36,7 +36,16 @@ export default async function ConversationPage({
         <p className="muted">{c.listingTitle}</p>
       </header>
       <p className="notice notice-info safety-banner">{t('safetyBanner')}</p>
-      <Thread conversationId={c.id} initial={messages} closed={c.closed} otherName={c.otherName} />
+      <Thread
+        conversationId={c.id}
+        initial={messages}
+        closed={c.closed}
+        names={{
+          viewer: c.viewerRole ?? 'STUDENT',
+          host: c.hostName ?? c.otherName,
+          student: c.studentName ?? c.otherName,
+        }}
+      />
     </div>
   );
 }

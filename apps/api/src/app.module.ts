@@ -1,5 +1,5 @@
 import { type DynamicModule, Module, type Type } from '@nestjs/common';
-import { APP_GUARD } from '@nestjs/core';
+import { APP_GUARD, APP_INTERCEPTOR } from '@nestjs/core';
 import { ThrottlerGuard, ThrottlerModule } from '@nestjs/throttler';
 import { randomUUID } from 'node:crypto';
 import { LoggerModule } from 'nestjs-pino';
@@ -16,6 +16,9 @@ import {
   ApplicationsController,
   ConversationsController,
 } from './applications/applications.controller.js';
+import { ContactAuditInterceptor } from './contacts/contact-audit.interceptor.js';
+import { ContactsController } from './contacts/contacts.controller.js';
+import { ContactsService } from './contacts/contacts.service.js';
 import { AgreementsController } from './agreements/agreements.controller.js';
 import { AgreementsService } from './agreements/agreements.service.js';
 import { ApplicationsService } from './applications/applications.service.js';
@@ -84,6 +87,7 @@ export class AppModule {
         ApplicationsController,
         ConversationsController,
         AgreementsController,
+        ContactsController,
         UniversitiesController,
       ],
       providers: [
@@ -102,10 +106,12 @@ export class AppModule {
         ApplicationsService,
         ConversationsService,
         AgreementsService,
+        ContactsService,
         // Guards run in this order: reject foreign origins, then rate-limit, then authenticate.
         { provide: APP_GUARD, useClass: OriginGuard },
         { provide: APP_GUARD, useClass: ThrottlerGuard },
         { provide: APP_GUARD, useClass: SessionGuard },
+        { provide: APP_INTERCEPTOR, useClass: ContactAuditInterceptor },
       ],
       exports: [APP_CONFIG],
     };

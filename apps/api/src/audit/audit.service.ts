@@ -1,5 +1,6 @@
 import { Inject, Injectable } from '@nestjs/common';
 import type pg from 'pg';
+import { actorContext } from '../common/actor-context.js';
 import { DB_POOL } from '../database/database.module.js';
 import type { Queryable } from '../database/transaction.js';
 
@@ -19,6 +20,15 @@ export class AuditService {
   constructor(@Inject(DB_POOL) private readonly pool: pg.Pool) {}
 
   async record(entry: AuditEntry, db: Queryable = this.pool): Promise<void> {
+    // A trusted contact acting for a host is recorded as the actor, "on behalf of" the host.
+    const acting = actorContext.getStore();
+    if (acting && (entry.actorId === acting.onBehalfOf || entry.actorId === undefined)) {
+      entry = {
+        ...entry,
+        actorId: acting.actorId,
+        metadata: { ...entry.metadata, onBehalfOf: acting.onBehalfOf },
+      };
+    }
     await db.query(
       `INSERT INTO audit_log (actor_id, action, target_type, target_id, reason, metadata, request_id)
        VALUES ($1, $2, $3, $4, $5, $6, $7)`,

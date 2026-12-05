@@ -8,7 +8,16 @@ import { api } from '@/lib/api-client';
 import type { ListingStatus } from './types';
 
 /** Pause / publish again / remove buttons for one of the host's listings. */
-export function ListingActions({ id, status }: { id: string; status: ListingStatus }) {
+export function ListingActions({
+  id,
+  status,
+  canRemove = true,
+}: {
+  id: string;
+  status: ListingStatus;
+  /** Removing cancels applications: a host-only decision (ADR-0013). */
+  canRemove?: boolean;
+}) {
   const t = useTranslations('listing.mine');
   const te = useTranslations('errors');
   const router = useRouter();
@@ -47,7 +56,7 @@ export function ListingActions({ id, status }: { id: string; status: ListingStat
           {t('resume')}
         </button>
       )}
-      {['DRAFT', 'PUBLISHED', 'PAUSED', 'REJECTED'].includes(status) && (
+      {canRemove && ['DRAFT', 'PUBLISHED', 'PAUSED', 'REJECTED'].includes(status) && (
         <button
           type="button"
           className="btn btn-ghost btn-sm"

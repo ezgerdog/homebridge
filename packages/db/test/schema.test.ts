@@ -36,6 +36,7 @@ const EXPECTED_TABLES = [
   'stay_checklist_item',
   'student_profile',
   'student_rule_answer',
+  'trusted_contact',
   'university',
   'user_admin_role',
   'user_block',
@@ -50,6 +51,7 @@ describe('schema', () => {
       '20261204010000_profile_photo',
       '20261205000000_listing_drafts',
       '20261205010000_agreement_drafts',
+      '20261206000000_trusted_contacts',
     ]);
   });
 

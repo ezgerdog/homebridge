@@ -25,7 +25,8 @@
     "applicationsStudent": "My applications",
     "applicationsHost": "Applications",
     "messages": "Messages",
-    "unread": "{count} unread"
+    "unread": "{count} unread",
+    "contacts": "Trusted contacts"
   },
   "landing": {
     "heroLine1": "A room near campus.",
@@ -139,7 +140,14 @@
     "listingsCta": "My listings",
     "searchTitle": "Homes that suit you",
     "searchBody": "Hosts' listings are sorted by your profile answers, each with the reasons you might get on.",
-    "searchCta": "Browse homes"
+    "searchCta": "Browse homes",
+    "roleCONTACT": "Trusted contact",
+    "contactsTitle": "Your trusted contacts",
+    "contactsBody": "A family member or friend can help you prepare your listing and follow messages. You still make the decisions.",
+    "contactsCta": "Trusted contacts",
+    "contactLead": "You're helping {host}. Decisions (accepting an application, offering the room, the agreement) can only be made by {host}.",
+    "noHostTitle": "You're not connected to a host yet",
+    "noHostBody": "Open the invitation link you received. If the host removed you earlier, ask for a new link."
   },
   "errors": {
     "generic": "Something went wrong on our side. Please try again.",
@@ -172,7 +180,14 @@
     "AGREEMENT_NOT_FOUND": "Agreement not found.",
     "VERSION_CHANGED": "The agreement changed in the meantime. Reload and read the latest version.",
     "NO_CHANGES": "Your proposal is the same as the agreement in force.",
-    "STAY_OVERLAP": "These dates overlap another confirmed stay."
+    "STAY_OVERLAP": "These dates overlap another confirmed stay.",
+    "HOST_ONLY": "Only the host can make this decision.",
+    "CONTACT_PERMISSION": "The host hasn't given you permission for this.",
+    "TOO_MANY_CONTACTS": "You can add at most 3 trusted contacts.",
+    "INVITATION_INVALID": "This invitation link is no longer valid. Ask the host for a new one.",
+    "CONTACT_ACCOUNT_REQUIRED": "This invitation needs a separate trusted-contact account.",
+    "EMAIL_TAKEN": "An account with this email already exists. Sign in with it and open the invitation.",
+    "CONTACT_NOT_FOUND": "Contact not found."
   },
   "fieldErrors": {
     "required": "This field is required.",
@@ -934,7 +949,9 @@
       "PRIVACY_VIOLATION": "A problem with my personal information",
       "SUSPICIOUS_BEHAVIOR": "Suspicious behaviour",
       "OTHER": "Something else"
-    }
+    },
+    "contactOf": "{name} (for {host})",
+    "yourContact": "{name} (your contact)"
   },
   "hostMatch": {
     "reason": {
@@ -1094,5 +1111,100 @@
     "goToAgreement": "Go to the agreement",
     "offerCreated": "A draft agreement was created.",
     "signature": "signature and date"
+  },
+  "contact": {
+    "banner": "You're acting for {host}",
+    "bannerPermissions": "Permissions: {list}",
+    "bannerViewOnly": "view only",
+    "hostOnlyNote": "Only {host} can make this decision.",
+    "relationship": {
+      "CHILD": "My child",
+      "GRANDCHILD": "My grandchild",
+      "SIBLING": "My sibling",
+      "OTHER_RELATIVE": "A relative",
+      "FRIEND": "A friend",
+      "NEIGHBOUR": "A neighbour",
+      "OTHER": "Other"
+    },
+    "permission": {
+      "VIEW": "Can see my listings, applications and agreement",
+      "EDIT": "Can edit my profile, listing, meetings and agreement draft",
+      "MESSAGE": "Can read and write my messages with students"
+    },
+    "permissionShort": {
+      "EDIT": "editing",
+      "MESSAGE": "messages"
+    },
+    "never": "No contact can accept or decline an application, offer the room or accept the agreement for you. Everything they do is recorded.",
+    "status": {
+      "INVITED": "Invitation sent",
+      "ACTIVE": "Connected",
+      "REVOKED": "Removed"
+    }
+  },
+  "contacts": {
+    "title": "Trusted contacts",
+    "lead": "Add a family member or friend to help you prepare your listing and follow messages. The decisions stay yours.",
+    "invite": "Add a contact",
+    "name": "Name",
+    "relationship": "Who are they to you?",
+    "permissions": "What can they do?",
+    "viewAlways": "Viewing is always included.",
+    "send": "Create invitation link",
+    "sending": "Creating…",
+    "linkTitle": "Invitation link",
+    "linkBody": "Share this link with {name} (WhatsApp, SMS or email). It works once and is valid until {date}. It won't be shown again.",
+    "copy": "Copy link",
+    "copied": "Copied",
+    "empty": "You haven't added anyone yet.",
+    "limit": "You can add at most {max} contacts.",
+    "save": "Save permissions",
+    "saved": "Permissions saved.",
+    "revoke": "Remove",
+    "revokeConfirm": "{name} will no longer be able to act for you. Are you sure?",
+    "renew": "Create a new link",
+    "expires": "Link valid until {date}",
+    "since": "Connected since {date}",
+    "activity": "What your contacts did recently",
+    "noActivity": "Nothing yet.",
+    "activityRow": "{name}: {action}",
+    "action": {
+      "POST /api/v1/listings": "Created a listing",
+      "PATCH /api/v1/listings/:id": "Edited the listing",
+      "POST /api/v1/listings/:id/submit": "Submitted the listing",
+      "POST /api/v1/listings/:id/pause": "Paused the listing",
+      "POST /api/v1/listings/:id/resume": "Published the listing again",
+      "PATCH /api/v1/profiles/me/host": "Edited your profile",
+      "POST /api/v1/profiles/me/complete-onboarding": "Completed your profile",
+      "POST /api/v1/applications/:id/meetings": "Suggested a meeting",
+      "POST /api/v1/meetings/:id/confirm": "Confirmed a meeting",
+      "POST /api/v1/meetings/:id/decline": "Declined a meeting",
+      "POST /api/v1/meetings/:id/cancel": "Cancelled a meeting",
+      "POST /api/v1/meetings/:id/held": "Marked a meeting as held",
+      "POST /api/v1/conversations/:id/messages": "Sent a message",
+      "POST /api/v1/conversations/:id/reports": "Made a report",
+      "PUT /api/v1/agreements/:id/draft": "Edited the agreement draft",
+      "other": "Made a change"
+    }
+  },
+  "invite": {
+    "title": "Trusted contact invitation",
+    "lead": "{host} would like to add you as a trusted contact on Porchlight.",
+    "youCan": "What you can do",
+    "youCannot": "What you can't do",
+    "cannot": "Accept or decline applications, offer the room, accept the agreement. These decisions belong to {host} alone.",
+    "expires": "This invitation is valid until {date}.",
+    "create": "Create a trusted-contact account",
+    "createLead": "This account is only for helping {host}; it's separate from a student or host account.",
+    "name": "Your name",
+    "submit": "Create account and accept",
+    "submitting": "Creating…",
+    "verify": "Your account was created. Confirm your email with the link we sent, then sign in.",
+    "accept": "Accept invitation",
+    "haveAccount": "Already have a trusted-contact account?",
+    "login": "Sign in",
+    "wrongAccount": "You're signed in with a {role} account. This invitation needs a separate trusted-contact account: sign out and create one.",
+    "alreadyHelping": "This account is already connected to another host.",
+    "invalid": "This invitation link isn't valid or has expired. Ask the host for a new one."
   }
 }

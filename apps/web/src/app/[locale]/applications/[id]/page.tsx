@@ -198,7 +198,17 @@ export default async function ApplicationPage({
             </section>
           )}
 
-          <ApplicationActions id={a.id} actions={a.actions} />
+          {user.actingFor ? (
+            (a.actions.reject || a.actions.offer) && (
+              <p className="host-only-note">
+                {(await getTranslations('contact'))('hostOnlyNote', {
+                  host: user.actingFor.hostName,
+                })}
+              </p>
+            )
+          ) : (
+            <ApplicationActions id={a.id} actions={a.actions} />
+          )}
         </aside>
       </div>
     </div>

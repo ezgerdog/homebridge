@@ -85,7 +85,15 @@ export default async function AgreementPage({
         </article>
       )}
 
-      <AgreementActions agreement={a} />
+      {user.actingFor ? (
+        Object.values(a.actions).some(Boolean) && (
+          <p className="host-only-note">
+            {(await getTranslations('contact'))('hostOnlyNote', { host: user.actingFor.hostName })}
+          </p>
+        )
+      ) : (
+        <AgreementActions agreement={a} />
+      )}
     </div>
   );
 }

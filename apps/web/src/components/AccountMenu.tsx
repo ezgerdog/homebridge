@@ -9,29 +9,37 @@ import { api } from '@/lib/api-client';
  * name that reveals Dashboard, My profile and Sign out. Plain links and a button (not an
  * ARIA menu), closes on Escape, outside click and navigation.
  */
+export interface AccountMenuItem {
+  href:
+    | '/dashboard'
+    | '/onboarding'
+    | '/search'
+    | '/listings/mine'
+    | '/applications'
+    | '/messages'
+    | '/contacts'
+    | '/settings';
+  label: string;
+  count?: number;
+}
+
 export function AccountMenu({
   name,
   photoUrl,
-  matchesHref,
-  counts,
+  pendingTotal,
+  items,
   labels,
 }: {
   name: string;
   photoUrl: string | null;
-  /** Students: their matches (search); hosts: their listings. */
-  matchesHref: '/search' | '/listings/mine';
   /** Things waiting for this person: unread messages, new applications, meeting answers. */
-  counts: { messages: number; applications: number };
+  pendingTotal: number;
+  /** Menu entries for this account type, in order (built by SiteHeader). */
+  items: AccountMenuItem[];
   labels: {
-    applications: string;
-    messages: string;
+    account: string;
     /** "{count} unread", already formatted with the count. */
     pending: string;
-    account: string;
-    dashboard: string;
-    profile: string;
-    matches: string;
-    settings: string;
     logout: string;
   };
 }) {
@@ -83,9 +91,9 @@ export function AccountMenu({
           <span className="visually-hidden">{labels.account}: </span>
           {name}
         </span>
-        {counts.messages + counts.applications > 0 && (
+        {pendingTotal > 0 && (
           <span className="account-badge">
-            {counts.messages + counts.applications}
+            {pendingTotal}
             <span className="visually-hidden"> {labels.pending}</span>
           </span>
         )}
@@ -106,26 +114,12 @@ export function AccountMenu({
         </svg>
       </button>
       <div id={panelId} className="account-panel" hidden={!open}>
-        <Link href="/dashboard" className="account-item">
-          {labels.dashboard}
-        </Link>
-        <Link href="/onboarding" className="account-item">
-          {labels.profile}
-        </Link>
-        <Link href={matchesHref} className="account-item">
-          {labels.matches}
-        </Link>
-        <Link href="/applications" className="account-item">
-          {labels.applications}
-          {counts.applications > 0 && <span className="item-count">{counts.applications}</span>}
-        </Link>
-        <Link href="/messages" className="account-item">
-          {labels.messages}
-          {counts.messages > 0 && <span className="item-count">{counts.messages}</span>}
-        </Link>
-        <Link href="/settings" className="account-item">
-          {labels.settings}
-        </Link>
+        {items.map((item) => (
+          <Link key={item.href} href={item.href} className="account-item">
+            {item.label}
+            {(item.count ?? 0) > 0 && <span className="item-count">{item.count}</span>}
+          </Link>
+        ))}
         <hr />
         <button
           type="button"

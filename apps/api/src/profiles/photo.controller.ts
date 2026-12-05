@@ -15,6 +15,7 @@ import {
   type AuthContext,
   type AuthedRequest,
   CurrentAuth,
+  HostOnly,
   Roles,
 } from '../auth/auth.decorators.js';
 import { ProblemException } from '../common/problem.js';
@@ -27,6 +28,7 @@ export class PhotoController {
   constructor(private readonly photos: PhotoService) {}
 
   @Roles('STUDENT', 'HOST')
+  @HostOnly()
   @Put()
   @HttpCode(HttpStatus.NO_CONTENT)
   async upload(
@@ -69,6 +71,7 @@ export class PhotoController {
   }
 
   @Roles('STUDENT', 'HOST')
+  @HostOnly()
   @Delete()
   @HttpCode(HttpStatus.NO_CONTENT)
   async remove(@CurrentAuth() auth: AuthContext, @Req() req: AuthedRequest): Promise<void> {

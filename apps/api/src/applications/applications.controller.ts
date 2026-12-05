@@ -24,7 +24,13 @@ import {
 } from '@homebridge/shared';
 import type { Response } from 'express';
 import { z } from 'zod';
-import { type AuthContext, CurrentAuth, Roles } from '../auth/auth.decorators.js';
+import {
+  type AuthContext,
+  ContactPermission,
+  CurrentAuth,
+  HostOnly,
+  Roles,
+} from '../auth/auth.decorators.js';
 import { ProblemException } from '../common/problem.js';
 import { ZodValidationPipe } from '../common/zod-validation.pipe.js';
 import { PhotoService } from '../profiles/photo.service.js';
@@ -60,7 +66,7 @@ export class ApplicationsController {
   @Get('applications')
   list(@CurrentAuth() auth: AuthContext) {
     return auth.role === 'HOST'
-      ? this.applications.listForHost(auth.userId)
+      ? this.applications.listForHost(auth.userId, auth.actorId)
       : this.applications.listForStudent(auth.userId);
   }
 
@@ -81,6 +87,7 @@ export class ApplicationsController {
   }
 
   @Roles('HOST')
+  @HostOnly()
   @Post('applications/:id/reject')
   @HttpCode(HttpStatus.NO_CONTENT)
   async reject(
@@ -92,6 +99,7 @@ export class ApplicationsController {
   }
 
   @Roles('HOST')
+  @HostOnly()
   @Post('applications/:id/offer')
   @HttpCode(HttpStatus.OK)
   offer(@CurrentAuth() auth: AuthContext, @Param('id', uuid('APPLICATION_NOT_FOUND')) id: string) {
@@ -179,6 +187,7 @@ export class ApplicationsController {
 }
 
 @ApiTags('messages')
+@ContactPermission('MESSAGE')
 @Controller('conversations')
 export class ConversationsController {
   constructor(private readonly conversations: ConversationsService) {}
@@ -186,13 +195,13 @@ export class ConversationsController {
   @Roles('STUDENT', 'HOST')
   @Get()
   inbox(@CurrentAuth() auth: AuthContext) {
-    return this.conversations.inbox(auth.userId);
+    return this.conversations.inbox(auth);
   }
 
   @Roles('STUDENT', 'HOST')
   @Get(':id')
   get(@CurrentAuth() auth: AuthContext, @Param('id', uuid('CONVERSATION_NOT_FOUND')) id: string) {
-    return this.conversations.get(auth.userId, id);
+    return this.conversations.get(auth, id);
   }
 
   @Roles('STUDENT', 'HOST')
@@ -202,7 +211,7 @@ export class ConversationsController {
     @Param('id', uuid('CONVERSATION_NOT_FOUND')) id: string,
     @Query(new ZodValidationPipe(AfterSchema)) query: { after?: string },
   ) {
-    return this.conversations.messages(auth.userId, id, query.after);
+    return this.conversations.messages(auth, id, query.after);
   }
 
   @Roles('STUDENT', 'HOST')
@@ -212,7 +221,7 @@ export class ConversationsController {
     @Param('id', uuid('CONVERSATION_NOT_FOUND')) id: string,
     @Body(new ZodValidationPipe(MessageCreateSchema)) body: { body: string },
   ) {
-    return this.conversations.send(auth.userId, id, body.body);
+    return this.conversations.send(auth, id, body.body);
   }
 
   @Roles('STUDENT', 'HOST')
@@ -222,6 +231,6 @@ export class ConversationsController {
     @Param('id', uuid('CONVERSATION_NOT_FOUND')) id: string,
     @Body(new ZodValidationPipe(ReportCreateSchema)) input: ReportCreate,
   ) {
-    return this.conversations.report(auth.userId, id, input);
+    return this.conversations.report(auth, id, input);
   }
 }

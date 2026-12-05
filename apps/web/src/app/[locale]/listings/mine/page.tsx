@@ -83,7 +83,7 @@ export default async function MyListingsPage({
                       {t('mine.preview')}
                     </Link>
                   )}
-                  <ListingActions id={l.id} status={l.status} />
+                  <ListingActions id={l.id} status={l.status} canRemove={!user.actingFor} />
                 </div>
               </li>
             );

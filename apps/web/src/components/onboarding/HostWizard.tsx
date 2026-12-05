@@ -19,9 +19,12 @@ const STEPS = ['about', 'home', 'review'] as const;
 export function HostWizard({
   initial,
   initialIndex,
+  canEditPhoto = true,
 }: {
   initial: HostProfile;
   initialIndex: number;
+  /** A trusted contact can't change the host's photo (ADR-0013). */
+  canEditPhoto?: boolean;
 }) {
   const t = useTranslations('onboarding');
   const tf = useTranslations('dashboard.fields');
@@ -124,7 +127,7 @@ export function HostWizard({
     >
       {step === 'about' && (
         <>
-          <PhotoPicker initialUrl={profile.photoUrl} name={displayName} />
+          {canEditPhoto && <PhotoPicker initialUrl={profile.photoUrl} name={displayName} />}
           <Field
             name="displayName"
             label={t('f.displayName')}

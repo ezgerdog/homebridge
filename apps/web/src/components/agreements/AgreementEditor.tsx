@@ -37,12 +37,15 @@ export function AgreementEditor({
   maxHours,
   mode,
   onCancel,
+  canSend = true,
 }: {
   agreementId: string;
   initial: AgreementTerms;
   maxHours: number;
   mode: Mode;
   onCancel?: () => void;
+  /** False for a trusted contact: they may prepare the draft, only the host sends it. */
+  canSend?: boolean;
 }) {
   const t = useTranslations('agreement');
   const to = useTranslations('onboarding');
@@ -139,7 +142,7 @@ export function AgreementEditor({
       aria-labelledby="editor-title"
       onSubmit={(e) => {
         e.preventDefault();
-        void submit('send');
+        void submit(canSend ? 'send' : 'save');
       }}
     >
       <h2 id="editor-title">

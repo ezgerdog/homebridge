@@ -24,6 +24,7 @@ import {
   type AuthContext,
   type AuthedRequest,
   CurrentAuth,
+  HostOnly,
   Roles,
 } from '../auth/auth.decorators.js';
 import { ProblemException } from '../common/problem.js';
@@ -107,6 +108,7 @@ export class ListingsController {
   }
 
   @Roles('HOST')
+  @HostOnly()
   @Post(':id/archive')
   @HttpCode(HttpStatus.OK)
   archive(@CurrentAuth() auth: AuthContext, @Param('id', uuid) id: string) {

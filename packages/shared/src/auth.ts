@@ -87,7 +87,7 @@ export const PasswordResetConfirmSchema = z
 export interface PublicUser {
   id: string;
   email: string;
-  role: 'STUDENT' | 'HOST' | 'ADMIN';
+  role: 'STUDENT' | 'HOST' | 'ADMIN' | 'CONTACT';
   status: 'PENDING_EMAIL' | 'ACTIVE' | 'SUSPENDED' | 'DELETED';
   locale: Locale;
   emailVerified: boolean;

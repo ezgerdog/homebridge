@@ -25,7 +25,13 @@ export default async function OnboardingPage({
   const fromUrl = Number.isInteger(requested) ? requested - 1 : profile.onboardingStep;
   const initialIndex = Math.min(Math.max(fromUrl, 0), total - 1);
 
-  if (profile.role === 'HOST') return <HostWizard initial={profile} initialIndex={initialIndex} />;
+  if (profile.role === 'HOST') {
+    if (user.actingFor && !user.actingFor.permissions.includes('EDIT'))
+      return redirect({ href: '/dashboard', locale });
+    return (
+      <HostWizard initial={profile} initialIndex={initialIndex} canEditPhoto={!user.actingFor} />
+    );
+  }
   const universities = (await serverGet<University[]>('/universities')).data ?? [];
   return (
     <StudentWizard initial={profile} universities={universities} initialIndex={initialIndex} />

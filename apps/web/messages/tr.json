@@ -25,7 +25,8 @@
     "applicationsStudent": "Başvurularım",
     "applicationsHost": "Başvurular",
     "messages": "Mesajlar",
-    "unread": "{count} okunmamış"
+    "unread": "{count} okunmamış",
+    "contacts": "Yakınlarım"
   },
   "landing": {
     "heroLine1": "Kampüse yakın bir oda.",
@@ -139,7 +140,14 @@
     "listingsCta": "İlanlarım",
     "searchTitle": "Sana uygun evler",
     "searchBody": "Ev sahiplerinin ilanları, profilindeki cevaplara göre sıralanır ve her birinde neden uyumlu olduğunuz yazar.",
-    "searchCta": "Evlere bak"
+    "searchCta": "Evlere bak",
+    "roleCONTACT": "Yakın hesabı",
+    "contactsTitle": "Yakınlarınız",
+    "contactsBody": "Bir aile üyeniz ya da arkadaşınız ilanınızı hazırlamanıza ve mesajları takip etmenize yardım edebilir. Kararları yine siz verirsiniz.",
+    "contactsCta": "Yakınlarım",
+    "contactLead": "{host} adına yardım ediyorsunuz. Kararları (başvuru kabulü, teklif, anlaşma) yalnızca {host} verebilir.",
+    "noHostTitle": "Henüz bir ev sahibine bağlı değilsiniz",
+    "noHostBody": "Size gönderilen davet bağlantısını açın. Ev sahibi sizi daha önce kaldırdıysa yeni bir bağlantı isteyin."
   },
   "errors": {
     "generic": "Bizim tarafımızda bir sorun oluştu. Lütfen tekrar dene.",
@@ -172,7 +180,14 @@
     "AGREEMENT_NOT_FOUND": "Anlaşma bulunamadı.",
     "VERSION_CHANGED": "Anlaşma bu arada değişti. Sayfayı yenileyip son hâlini oku.",
     "NO_CHANGES": "Önerdiğin hâl, yürürlükteki anlaşmayla aynı.",
-    "STAY_OVERLAP": "Bu tarihler başka bir onaylı kalışla çakışıyor."
+    "STAY_OVERLAP": "Bu tarihler başka bir onaylı kalışla çakışıyor.",
+    "HOST_ONLY": "Bu kararı yalnızca ev sahibi verebilir.",
+    "CONTACT_PERMISSION": "Ev sahibi size bu işlem için izin vermedi.",
+    "TOO_MANY_CONTACTS": "En fazla 3 yakın ekleyebilirsiniz.",
+    "INVITATION_INVALID": "Bu davet bağlantısı artık geçerli değil. Ev sahibinden yeni bir bağlantı isteyin.",
+    "CONTACT_ACCOUNT_REQUIRED": "Bu davet için ayrı bir yakın hesabı gerekir.",
+    "EMAIL_TAKEN": "Bu e-posta ile zaten bir hesap var. O hesapla giriş yapıp daveti açın.",
+    "CONTACT_NOT_FOUND": "Yakın bulunamadı."
   },
   "fieldErrors": {
     "required": "Bu alan zorunlu.",
@@ -934,7 +949,9 @@
       "PRIVACY_VIOLATION": "Kişisel bilgilerimle ilgili sorun",
       "SUSPICIOUS_BEHAVIOR": "Şüpheli davranış",
       "OTHER": "Başka bir şey"
-    }
+    },
+    "contactOf": "{name} ({host} adına)",
+    "yourContact": "{name} (yakınınız)"
   },
   "hostMatch": {
     "reason": {
@@ -1094,5 +1111,100 @@
     "goToAgreement": "Anlaşmaya git",
     "offerCreated": "Anlaşma taslağı oluşturuldu.",
     "signature": "imza ve tarih"
+  },
+  "contact": {
+    "banner": "{host} adına işlem yapıyorsunuz",
+    "bannerPermissions": "İzinler: {list}",
+    "bannerViewOnly": "yalnızca görüntüleme",
+    "hostOnlyNote": "Bu kararı yalnızca {host} verebilir.",
+    "relationship": {
+      "CHILD": "Çocuğum",
+      "GRANDCHILD": "Torunum",
+      "SIBLING": "Kardeşim",
+      "OTHER_RELATIVE": "Akrabam",
+      "FRIEND": "Arkadaşım",
+      "NEIGHBOUR": "Komşum",
+      "OTHER": "Diğer"
+    },
+    "permission": {
+      "VIEW": "İlanlarımı, başvuruları ve anlaşmayı görebilir",
+      "EDIT": "Profilimi, ilanımı, görüşmeleri ve anlaşma taslağını düzenleyebilir",
+      "MESSAGE": "Öğrencilerle olan mesajlarımı okuyup yazabilir"
+    },
+    "permissionShort": {
+      "EDIT": "düzenleme",
+      "MESSAGE": "mesajlar"
+    },
+    "never": "Hiçbir yakın sizin yerinize başvuru kabul edemez, reddedemez, oda teklif edemez ya da anlaşmayı onaylayamaz. Her yaptığı kaydedilir.",
+    "status": {
+      "INVITED": "Davet gönderildi",
+      "ACTIVE": "Bağlı",
+      "REVOKED": "Kaldırıldı"
+    }
+  },
+  "contacts": {
+    "title": "Yakınlarım",
+    "lead": "Bir aile üyenizi ya da arkadaşınızı ekleyin; ilanınızı hazırlamanıza ve mesajları takip etmenize yardım etsin. Kararlar yine sizindir.",
+    "invite": "Yakın ekle",
+    "name": "Adı",
+    "relationship": "Yakınlığınız",
+    "permissions": "Neler yapabilsin?",
+    "viewAlways": "Görüntüleme her zaman açıktır.",
+    "send": "Davet bağlantısı oluştur",
+    "sending": "Oluşturuluyor…",
+    "linkTitle": "Davet bağlantısı",
+    "linkBody": "Bu bağlantıyı {name} ile paylaşın (WhatsApp, SMS ya da e-posta). Bağlantı tek kullanımlıktır ve {date} tarihine kadar geçerlidir. Bir daha gösterilmez.",
+    "copy": "Bağlantıyı kopyala",
+    "copied": "Kopyalandı",
+    "empty": "Henüz yakın eklemediniz.",
+    "limit": "En fazla {max} yakın ekleyebilirsiniz.",
+    "save": "İzinleri kaydet",
+    "saved": "İzinler kaydedildi.",
+    "revoke": "Kaldır",
+    "revokeConfirm": "{name} artık sizin adınıza işlem yapamayacak. Emin misiniz?",
+    "renew": "Yeni bağlantı oluştur",
+    "expires": "Bağlantı {date} tarihine kadar geçerli",
+    "since": "{date} tarihinden beri bağlı",
+    "activity": "Yakınlarınızın son yaptıkları",
+    "noActivity": "Henüz bir işlem yok.",
+    "activityRow": "{name}: {action}",
+    "action": {
+      "POST /api/v1/listings": "Yeni ilan oluşturdu",
+      "PATCH /api/v1/listings/:id": "İlanı düzenledi",
+      "POST /api/v1/listings/:id/submit": "İlanı yayına gönderdi",
+      "POST /api/v1/listings/:id/pause": "İlanı duraklattı",
+      "POST /api/v1/listings/:id/resume": "İlanı yeniden yayınladı",
+      "PATCH /api/v1/profiles/me/host": "Profilinizi düzenledi",
+      "POST /api/v1/profiles/me/complete-onboarding": "Profilinizi tamamladı",
+      "POST /api/v1/applications/:id/meetings": "Görüşme önerdi",
+      "POST /api/v1/meetings/:id/confirm": "Görüşmeyi onayladı",
+      "POST /api/v1/meetings/:id/decline": "Görüşmeyi reddetti",
+      "POST /api/v1/meetings/:id/cancel": "Görüşmeyi iptal etti",
+      "POST /api/v1/meetings/:id/held": "Görüşmenin yapıldığını işaretledi",
+      "POST /api/v1/conversations/:id/messages": "Mesaj gönderdi",
+      "POST /api/v1/conversations/:id/reports": "Bildirim yaptı",
+      "PUT /api/v1/agreements/:id/draft": "Anlaşma taslağını düzenledi",
+      "other": "Bir değişiklik yaptı"
+    }
+  },
+  "invite": {
+    "title": "Yakın daveti",
+    "lead": "{host}, sizi Porchlight'ta yakını olarak eklemek istiyor.",
+    "youCan": "Yapabilecekleriniz",
+    "youCannot": "Yapamayacaklarınız",
+    "cannot": "Başvuru kabul etmek ya da reddetmek, oda teklif etmek, anlaşmayı onaylamak. Bu kararları yalnızca {host} verebilir.",
+    "expires": "Bu davet {date} tarihine kadar geçerli.",
+    "create": "Yakın hesabı oluştur",
+    "createLead": "Bu hesap yalnızca {host} için yardım amaçlıdır; öğrenci ya da ev sahibi hesabından ayrıdır.",
+    "name": "Adınız",
+    "submit": "Hesabı oluştur ve daveti kabul et",
+    "submitting": "Oluşturuluyor…",
+    "verify": "Hesabınız oluşturuldu. E-postanıza gelen bağlantıyla adresinizi doğrulayıp giriş yapın.",
+    "accept": "Daveti kabul et",
+    "haveAccount": "Zaten bir yakın hesabınız var mı?",
+    "login": "Giriş yapın",
+    "wrongAccount": "Şu anda {role} hesabıyla giriş yaptınız. Bu davet için ayrı bir yakın hesabı gerekir: çıkış yapıp yeni hesap oluşturun.",
+    "alreadyHelping": "Bu hesap zaten başka bir ev sahibine bağlı.",
+    "invalid": "Bu davet bağlantısı geçerli değil ya da süresi doldu. Ev sahibinden yeni bir bağlantı isteyin."
   }
 }

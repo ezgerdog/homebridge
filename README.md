@@ -54,13 +54,14 @@ A modular monolith: one deployable API, clear module boundaries, shared validati
 | Area                                                                  | Status         | Tests                         |
 | --------------------------------------------------------------------- | -------------- | ----------------------------- |
 | Compatibility engine (`packages/matching`)                            | Implemented    | 52 (incl. 7 property-based)   |
-| Validation schemas (`packages/shared`)                                | Implemented    | 18                            |
+| Validation schemas (`packages/shared`)                                | Implemented    | 33                            |
 | Database schema, 35 tables (`packages/db`)                            | Implemented    | 67 (incl. a concurrency race) |
 | API foundation: config, RFC 9457 errors, health, security, OpenAPI    | Implemented    | 26                            |
 | Registration, email verification, login, sessions, password reset     | Implemented    | 19                            |
 | Student and host profiles, onboarding                                 | Implemented    | 12                            |
 | Design system v0.1 (EN/TR, light/dark)                                | HTML prototype | axe: 0 violations             |
-| Listings, search, applications, messaging, agreements                 | Planned        |                               |
+| Listings, search, applications, messaging, agreements                 | Implemented    | API + e2e, axe: 0 violations  |
+| Trusted contacts (invite, act for host, host-only decisions, audit)   | Implemented    | 6 API + 1 e2e                 |
 | Web app: landing, register, verify, sign in, reset, dashboard (EN/TR) | Implemented    | 11 e2e, axe: 0 violations     |
 | Onboarding wizards (student 6 steps, host 3 steps), larger-text mode  | Implemented    | 5 e2e, axe: 0 violations      |
 

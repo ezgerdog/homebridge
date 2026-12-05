@@ -10,6 +10,8 @@ export default async function SettingsPage({ params }: { params: Promise<{ local
   setRequestLocale(locale);
   const user = await getCurrentUser();
   if (!user) return redirect({ href: '/login', locale });
+  // Settings belong to the signed-in person's own account; contacts have none to change here.
+  if (user.role === 'CONTACT' || user.actingFor) return redirect({ href: '/dashboard', locale });
   const t = await getTranslations('settings');
   const td = await getTranslations('dashboard');
 

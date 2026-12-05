@@ -26,7 +26,13 @@ import type { Response } from 'express';
 import type { z } from 'zod';
 import { ZodValidationPipe } from '../common/zod-validation.pipe.js';
 import { APP_CONFIG, type AppConfig } from '../config/env.js';
-import { type AuthContext, type AuthedRequest, CurrentAuth, Public } from './auth.decorators.js';
+import {
+  type AuthContext,
+  type AuthedRequest,
+  ContactPermission,
+  CurrentAuth,
+  Public,
+} from './auth.decorators.js';
 import { AuthService, type RequestMeta } from './auth.service.js';
 import { serializeSessionCookie } from './cookies.js';
 
@@ -106,13 +112,14 @@ export class AuthController {
   }
 
   @Post('logout')
+  @ContactPermission('NONE')
   @HttpCode(HttpStatus.NO_CONTENT)
   async logout(
     @CurrentAuth() auth: AuthContext,
     @Req() req: AuthedRequest,
     @Res({ passthrough: true }) res: Response,
   ) {
-    await this.auth.logout(auth.sessionId, auth.userId, meta(req));
+    await this.auth.logout(auth.sessionId, auth.actorId, meta(req));
     res.setHeader('Set-Cookie', serializeSessionCookie(this.config, '', 0));
   }
 
@@ -144,8 +151,22 @@ export class AuthController {
   async me(
     @CurrentAuth() auth: AuthContext,
     @Res({ passthrough: true }) res: Response,
-  ): Promise<{ user: PublicUser }> {
+  ): Promise<{
+    user: PublicUser;
+    actingFor?: { hostName: string; contactName: string; permissions: string[] };
+  }> {
     res.setHeader('Cache-Control', 'no-store');
-    return { user: await this.auth.me(auth.userId) };
+    // The signed-in person, plus whom they act for when they are a trusted contact.
+    const user = await this.auth.me(auth.actorId);
+    return auth.contact
+      ? {
+          user,
+          actingFor: {
+            hostName: auth.contact.hostName,
+            contactName: auth.contact.name,
+            permissions: auth.contact.permissions,
+          },
+        }
+      : { user };
   }
 }

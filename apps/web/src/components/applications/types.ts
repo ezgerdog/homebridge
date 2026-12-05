@@ -84,6 +84,9 @@ export interface ApplicationDetail extends Omit<
 
 export interface Conversation {
   id: string;
+  viewerRole?: 'HOST' | 'STUDENT' | 'CONTACT';
+  hostName?: string;
+  studentName?: string;
   applicationId: string;
   listingTitle: string;
   otherName: string;
@@ -97,6 +100,8 @@ export interface Conversation {
 export interface Message {
   id: string;
   mine: boolean;
+  senderRole: 'HOST' | 'STUDENT' | 'CONTACT';
+  contactName: string | null;
   body: string;
   safetyFlags: string[];
   createdAt: string;

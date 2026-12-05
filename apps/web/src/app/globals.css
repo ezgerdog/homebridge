@@ -1439,3 +1439,65 @@
   display: grid;
   gap: var(--space-3);
 }
+
+/* Trusted contacts (R7) */
+.acting-banner {
+  margin: 0;
+  padding: var(--space-2) var(--space-5);
+  text-align: center;
+  background: var(--color-accent-soft);
+  border-bottom: 1px solid var(--color-border);
+  font-size: var(--text-sm);
+}
+.host-only-note {
+  margin: 0;
+  padding: var(--space-3);
+  border-left: 3px solid var(--color-text-accent);
+  background: var(--color-surface-sunken);
+}
+.contacts-page {
+  padding-block: var(--space-7);
+  display: grid;
+  gap: var(--space-5);
+}
+.contacts-page .panel {
+  padding: var(--space-5);
+  display: grid;
+  gap: var(--space-3);
+}
+.contacts-page .panel h2 {
+  font-family: var(--font-body);
+  font-weight: var(--weight-bold);
+  font-size: var(--text-lg);
+}
+.contacts-page .panel p {
+  margin: 0;
+}
+.invite-link {
+  display: grid;
+  gap: var(--space-2);
+  padding: var(--space-4);
+  border: 2px dashed var(--color-text-accent);
+  border-radius: var(--radius-card);
+}
+.invite-link code {
+  overflow-wrap: anywhere;
+  font-size: var(--text-sm);
+}
+.contact-item {
+  display: grid;
+  gap: var(--space-2);
+  padding-block: var(--space-4);
+  border-top: 1px solid var(--color-border);
+}
+.activity-list {
+  margin: 0;
+  padding-left: var(--space-5);
+  display: grid;
+  gap: var(--space-1);
+}
+.invite-page {
+  padding-block: var(--space-7);
+  display: grid;
+  gap: var(--space-5);
+}

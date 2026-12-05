@@ -1,6 +1,6 @@
 import { getTranslations, setRequestLocale } from 'next-intl/server';
 import { Link, redirect } from '@/i18n/navigation';
-import { serverGet, type Me } from '@/lib/api-server';
+import { getCurrentUser, serverGet } from '@/lib/api-server';
 
 interface Profile {
   role: 'STUDENT' | 'HOST';
@@ -20,12 +20,26 @@ export default async function DashboardPage({
   const { welcome } = await searchParams;
   setRequestLocale(locale);
 
-  const me = await serverGet<{ user: Me }>('/auth/me');
-  if (me.status === 401 || !me.data) redirect({ href: '/login', locale });
-  const user = (me.data as { user: Me }).user;
+  const user = await getCurrentUser();
+  if (!user) return redirect({ href: '/login', locale });
+  const t = await getTranslations('dashboard');
+
+  // A trusted-contact account that isn't helping anyone (yet, or any more).
+  if (user.role === 'CONTACT') {
+    return (
+      <div className="shell narrow dashboard">
+        <section className="card panel" aria-labelledby="no-host">
+          <h1 className="page-title" id="no-host">
+            {t('noHostTitle')}
+          </h1>
+          <p>{t('noHostBody')}</p>
+        </section>
+      </div>
+    );
+  }
+  const acting = user.actingFor;
   const profile = (await serverGet<Profile>('/profiles/me')).data;
 
-  const t = await getTranslations('dashboard');
   const missing = profile?.missingForOnboarding ?? [];
 
   return (
@@ -36,14 +50,22 @@ export default async function DashboardPage({
         </p>
       )}
       <header className="stack">
-        <h1 className="page-title">{t('greeting', { name: profile?.displayName ?? '' })}</h1>
-        <p className="lead muted">{user.role === 'HOST' ? t('hostLead') : t('studentLead')}</p>
+        <h1 className="page-title">
+          {t('greeting', { name: acting ? acting.contactName : (profile?.displayName ?? '') })}
+        </h1>
+        <p className="lead muted">
+          {acting
+            ? t('contactLead', { host: acting.hostName })
+            : user.role === 'HOST'
+              ? t('hostLead')
+              : t('studentLead')}
+        </p>
       </header>
 
       <div className="dashboard-grid">
         <section className="card panel" aria-labelledby="account">
           <h2 id="account">{t('accountType')}</h2>
-          <p className="text-lg">{t(`role${user.role}`)}</p>
+          <p className="text-lg">{t(`role${user.accountRole}` as 'roleHOST')}</p>
           {user.emailVerified && <span className="badge badge-verified">{t('emailVerified')}</span>}
         </section>
 
@@ -81,7 +103,19 @@ export default async function DashboardPage({
               </Link>
             </div>
           </section>
-        ) : (
+        ) : null}
+        {user.role === 'HOST' && !acting && (
+          <section className="card panel" aria-labelledby="contacts">
+            <h2 id="contacts">{t('contactsTitle')}</h2>
+            <p>{t('contactsBody')}</p>
+            <div>
+              <Link href="/contacts" className="btn btn-secondary">
+                {t('contactsCta')}
+              </Link>
+            </div>
+          </section>
+        )}
+        {user.role === 'STUDENT' && (
           <section className="card panel" aria-labelledby="search">
             <h2 id="search">{t('searchTitle')}</h2>
             <p>{t('searchBody')}</p>

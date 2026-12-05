@@ -20,12 +20,13 @@ export function Thread({
   conversationId,
   initial,
   closed,
-  otherName,
+  names,
 }: {
   conversationId: string;
   initial: Message[];
   closed: boolean;
-  otherName: string;
+  /** Who's who, to label messages (a trusted contact's messages carry their own name). */
+  names: { viewer: 'HOST' | 'STUDENT' | 'CONTACT'; host: string; student: string };
 }) {
   const t = useTranslations('messages');
   const te = useTranslations('errors');
@@ -41,6 +42,16 @@ export function Thread({
   const [description, setDescription] = useState('');
   const [reported, setReported] = useState(false);
   const end = useRef<HTMLDivElement>(null);
+  const sender = (m: Message): string => {
+    if (m.mine) return t('you');
+    if (m.senderRole === 'CONTACT') {
+      const name = m.contactName ?? '';
+      return names.viewer === 'STUDENT'
+        ? t('contactOf', { name, host: names.host })
+        : t('yourContact', { name });
+    }
+    return m.senderRole === 'HOST' ? names.host : names.student;
+  };
   const last = messages.at(-1)?.createdAt;
 
   useEffect(() => {
@@ -124,7 +135,7 @@ export function Thread({
         {messages.map((m) => (
           <li key={m.id} className="message" data-mine={m.mine ? '' : undefined}>
             <p className="message-meta">
-              <span className="font-bold">{m.mine ? t('you') : otherName}</span>{' '}
+              <span className="font-bold">{sender(m)}</span>{' '}
               <time dateTime={m.createdAt} className="muted">
                 {shortDateTime(m.createdAt, locale)}
               </time>

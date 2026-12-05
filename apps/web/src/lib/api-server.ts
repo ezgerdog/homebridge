@@ -26,26 +26,45 @@ export async function serverGet<T>(path: string): Promise<{ status: number; data
   }
 }
 
+export interface ActingFor {
+  hostName: string;
+  contactName: string;
+  permissions: ('EDIT' | 'MESSAGE')[];
+}
+
+/**
+ * The signed-in person. A trusted contact acting for a host gets `role: 'HOST'` (what they
+ * act as, so host pages work) and `actingFor`; `accountRole` is always the real account type.
+ */
 export interface Me {
   id: string;
   email: string;
-  role: 'STUDENT' | 'HOST' | 'ADMIN';
+  role: 'STUDENT' | 'HOST' | 'ADMIN' | 'CONTACT';
+  accountRole: 'STUDENT' | 'HOST' | 'ADMIN' | 'CONTACT';
   status: string;
   locale: 'en' | 'tr';
   emailVerified: boolean;
+  actingFor?: ActingFor;
 }
 
 /** Cached per request, so the layout and the page share one /auth/me call. */
 export const getCurrentUser = cache(async (): Promise<Me | undefined> => {
-  const res = await serverGet<{ user: Me }>('/auth/me');
-  return res.data?.user;
+  const res = await serverGet<{ user: Omit<Me, 'accountRole'>; actingFor?: ActingFor }>('/auth/me');
+  if (!res.data) return undefined;
+  const { user, actingFor } = res.data;
+  return {
+    ...user,
+    accountRole: user.role,
+    role: actingFor ? 'HOST' : user.role,
+    ...(actingFor ? { actingFor } : {}),
+  };
 });
 
 /** Saved text-size choice; hosts get larger text until they choose otherwise (RESEARCH_HOMESHARE D8). */
 export async function getTextSize(): Promise<'normal' | 'large'> {
   const saved = (await cookies()).get('hb_text')?.value;
   if (saved === 'normal' || saved === 'large') return saved;
-  return (await getCurrentUser())?.role === 'HOST' ? 'large' : 'normal';
+  return (await getCurrentUser())?.accountRole === 'HOST' ? 'large' : 'normal';
 }
 
 export interface ProfileSummary {

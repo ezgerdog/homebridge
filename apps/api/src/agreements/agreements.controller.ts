@@ -16,7 +16,7 @@ import {
   AgreementTermsSchema,
   type AgreementTerms,
 } from '@homebridge/shared';
-import { type AuthContext, CurrentAuth, Roles } from '../auth/auth.decorators.js';
+import { type AuthContext, CurrentAuth, HostOnly, Roles } from '../auth/auth.decorators.js';
 import { ProblemException } from '../common/problem.js';
 import { ZodValidationPipe } from '../common/zod-validation.pipe.js';
 import { AgreementsService } from './agreements.service.js';
@@ -50,6 +50,7 @@ export class AgreementsController {
   }
 
   @Roles('STUDENT', 'HOST')
+  @HostOnly()
   @Post(':id/versions')
   propose(
     @CurrentAuth() auth: AuthContext,
@@ -60,6 +61,7 @@ export class AgreementsController {
   }
 
   @Roles('STUDENT', 'HOST')
+  @HostOnly()
   @Post(':id/accept')
   @HttpCode(HttpStatus.NO_CONTENT)
   async accept(
@@ -90,6 +92,7 @@ export class AgreementsController {
   }
 
   @Roles('HOST')
+  @HostOnly()
   @Post(':id/withdraw')
   @HttpCode(HttpStatus.NO_CONTENT)
   async withdraw(@CurrentAuth() auth: AuthContext, @Param('id', uuid) id: string) {
@@ -97,6 +100,7 @@ export class AgreementsController {
   }
 
   @Roles('STUDENT', 'HOST')
+  @HostOnly()
   @Post(':id/reject-change')
   @HttpCode(HttpStatus.NO_CONTENT)
   async rejectChange(@CurrentAuth() auth: AuthContext, @Param('id', uuid) id: string) {
@@ -104,6 +108,7 @@ export class AgreementsController {
   }
 
   @Roles('STUDENT', 'HOST')
+  @HostOnly()
   @Post(':id/withdraw-change')
   @HttpCode(HttpStatus.NO_CONTENT)
   async withdrawChange(@CurrentAuth() auth: AuthContext, @Param('id', uuid) id: string) {

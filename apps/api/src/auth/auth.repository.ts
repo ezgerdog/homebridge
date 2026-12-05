@@ -1,3 +1,4 @@
+import type { ContactLink } from './auth.decorators.js';
 import { Inject, Injectable } from '@nestjs/common';
 import type { Locale, PublicUser } from '@homebridge/shared';
 import type pg from 'pg';
@@ -8,7 +9,7 @@ export interface UserRow {
   id: string;
   email: string;
   password_hash: string | null;
-  role: 'STUDENT' | 'HOST' | 'ADMIN';
+  role: 'STUDENT' | 'HOST' | 'ADMIN' | 'CONTACT';
   status: 'PENDING_EMAIL' | 'ACTIVE' | 'SUSPENDED' | 'DELETED';
   locale: Locale;
   email_verified_at: Date | null;
@@ -60,7 +61,12 @@ export class AuthRepository {
 
   async insertUser(
     db: Queryable,
-    user: { email: string; passwordHash: string; role: 'STUDENT' | 'HOST'; locale: Locale },
+    user: {
+      email: string;
+      passwordHash: string;
+      role: 'STUDENT' | 'HOST' | 'CONTACT';
+      locale: Locale;
+    },
   ): Promise<UserRow> {
     const { rows } = await db.query<UserRow>(
       `INSERT INTO app_user (email, password_hash, role, locale, status, age_confirmed_at)
@@ -193,6 +199,35 @@ export class AuthRepository {
       [tokenHash],
     );
     return rows[0];
+  }
+
+  /** The host a trusted contact currently helps, with the permissions they were given. */
+  async findActiveContactLink(contactUserId: string): Promise<ContactLink | undefined> {
+    const { rows } = await this.pool.query<{
+      id: string;
+      host_id: string;
+      host_name: string;
+      contact_name: string;
+      permissions: string[];
+    }>(
+      `SELECT tc.id, tc.host_id, h.display_name AS host_name, tc.contact_name,
+              tc.permissions::text[] AS permissions
+       FROM trusted_contact tc
+       JOIN host_profile h ON h.user_id = tc.host_id
+       JOIN app_user u ON u.id = tc.host_id AND u.status = 'ACTIVE'
+       WHERE tc.contact_user_id = $1 AND tc.status = 'ACTIVE'`,
+      [contactUserId],
+    );
+    const r = rows[0];
+    return r
+      ? {
+          id: r.id,
+          hostId: r.host_id,
+          hostName: r.host_name,
+          name: r.contact_name,
+          permissions: r.permissions as ContactLink['permissions'],
+        }
+      : undefined;
   }
 
   async touchSession(sessionId: string): Promise<void> {

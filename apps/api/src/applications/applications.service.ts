@@ -13,6 +13,7 @@ import {
 import type pg from 'pg';
 import { AgreementsService } from '../agreements/agreements.service.js';
 import { AuditService } from '../audit/audit.service.js';
+import { ContactsService } from '../contacts/contacts.service.js';
 import type { AuthContext } from '../auth/auth.decorators.js';
 import { ProblemException } from '../common/problem.js';
 import { DB_POOL } from '../database/database.module.js';
@@ -83,6 +84,7 @@ export class ApplicationsService {
     private readonly profiles: ProfilesRepository,
     private readonly audit: AuditService,
     private readonly agreements: AgreementsService,
+    private readonly contacts: ContactsService,
   ) {}
 
   // --- Student ---------------------------------------------------------------
@@ -384,15 +386,15 @@ export class ApplicationsService {
     }));
   }
 
-  async listForHost(hostId: string) {
+  async listForHost(hostId: string, viewerId: string = hostId) {
     const { rows } = await this.pool.query<
       AppRow & { student_name: string; university: string | null; unread: string }
     >(
-      `${APP_SELECT.replace('FROM application a', `, s.display_name AS student_name, u.name_tr AS university, ${this.unreadSql('$1')} AS unread FROM application a`)}
+      `${APP_SELECT.replace('FROM application a', `, s.display_name AS student_name, u.name_tr AS university, ${this.unreadSql('$2')} AS unread FROM application a`)}
        JOIN student_profile s ON s.user_id = a.student_id
        LEFT JOIN university u ON u.id = s.university_id
        WHERE l.host_id = $1 ORDER BY (a.status IN ('SUBMITTED', 'UNDER_REVIEW', 'INTERVIEW_REQUESTED', 'CONDITIONALLY_ACCEPTED')) DESC, a.submitted_at DESC`,
-      [hostId],
+      [hostId, viewerId],
     );
     return rows.map((r) => ({
       ...this.summary(r),
@@ -516,14 +518,14 @@ export class ApplicationsService {
     const { rows } = await this.pool.query<{ unread: string; to_review: string; meetings: string }>(
       `SELECT
          (SELECT count(*) FROM message m
-            JOIN conversation_participant p ON p.conversation_id = m.conversation_id AND p.user_id = $1
-            WHERE m.sender_id <> $1 AND (p.last_read_at IS NULL OR m.created_at > p.last_read_at)) AS unread,
+            JOIN conversation_participant p ON p.conversation_id = m.conversation_id AND p.user_id = $2
+            WHERE m.sender_id <> $2 AND (p.last_read_at IS NULL OR m.created_at > p.last_read_at)) AS unread,
          (SELECT count(*) FROM application a JOIN listing l ON l.id = a.listing_id
             WHERE l.host_id = $1 AND a.status = 'SUBMITTED') AS to_review,
          (SELECT count(*) FROM meeting mt JOIN application a ON a.id = mt.application_id
             JOIN listing l ON l.id = a.listing_id
-            WHERE mt.status = 'PROPOSED' AND mt.proposed_by <> $1 AND ($1 IN (a.student_id, l.host_id))) AS meetings`,
-      [auth.userId],
+            WHERE mt.status = 'PROPOSED' AND mt.proposed_by NOT IN ($1, $2) AND ($1 IN (a.student_id, l.host_id))) AS meetings`,
+      [auth.userId, auth.actorId],
     );
     const r = rows[0] as { unread: string; to_review: string; meetings: string };
     return {
@@ -685,6 +687,7 @@ export class ApplicationsService {
        ON CONFLICT DO NOTHING`,
       [conversationId, app.host_id, app.student_id],
     );
+    await this.contacts.addContactsToConversation(db, conversationId, app.host_id);
   }
 
   private async transition(
