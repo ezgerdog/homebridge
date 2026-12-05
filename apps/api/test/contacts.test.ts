@@ -138,10 +138,12 @@ describe('trusted contacts', () => {
       on_behalf_of: host.userId,
     });
 
+    // Signing out is about the contact's own account, not a change for the host.
+    await contact.agent.post('/api/v1/auth/logout').expect(204);
     const list = await host.agent.get('/api/v1/contacts').expect(200);
-    expect(list.body.activity.map((a: { action: string }) => a.action)).toContain(
-      'POST /api/v1/listings',
-    );
+    const actions = list.body.activity.map((a: { action: string }) => a.action);
+    expect(actions).toContain('POST /api/v1/listings');
+    expect(actions).not.toContain('POST /api/v1/auth/logout');
   });
 
   it('decisions stay with the host; managing contacts too', async () => {

@@ -4,9 +4,10 @@ import {
   Injectable,
   type NestInterceptor,
 } from '@nestjs/common';
+import { Reflector } from '@nestjs/core';
 import { Observable, tap } from 'rxjs';
 import { AuditService } from '../audit/audit.service.js';
-import type { AuthedRequest } from '../auth/auth.decorators.js';
+import { type AuthedRequest, CONTACT_PERMISSION } from '../auth/auth.decorators.js';
 import { actorContext } from '../common/actor-context.js';
 
 /**
@@ -15,7 +16,10 @@ import { actorContext } from '../common/actor-context.js';
  */
 @Injectable()
 export class ContactAuditInterceptor implements NestInterceptor {
-  constructor(private readonly audit: AuditService) {}
+  constructor(
+    private readonly audit: AuditService,
+    private readonly reflector: Reflector,
+  ) {}
 
   intercept(context: ExecutionContext, next: CallHandler): Observable<unknown> {
     const req = context.switchToHttp().getRequest<AuthedRequest & { route?: { path?: string } }>();
@@ -27,6 +31,12 @@ export class ContactAuditInterceptor implements NestInterceptor {
       actorContext.run(store, () => next.handle().subscribe(subscriber)),
     );
     if (req.method === 'GET' || req.method === 'HEAD') return handled;
+    // Routes that act on the contact's own account (sign out) are not changes for the host.
+    const permission = this.reflector.getAllAndOverride<string>(CONTACT_PERMISSION, [
+      context.getHandler(),
+      context.getClass(),
+    ]);
+    if (permission === 'NONE') return handled;
     const route = `${req.method} ${req.route?.path ?? req.path}`;
     return handled.pipe(
       tap(() => {
