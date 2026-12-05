@@ -801,7 +801,8 @@
       "INTERVIEW_REQUESTED": "The host would like to meet you.",
       "CONDITIONALLY_ACCEPTED": "The host offered you the room. The written agreement step arrives in the next release.",
       "REJECTED": "The host chose someone else this time.",
-      "WITHDRAWN": "You withdrew this application."
+      "WITHDRAWN": "You withdrew this application.",
+      "CANCELLED": "The host removed the listing, so this application was cancelled."
     },
     "statusHelpHost": {
       "SUBMITTED": "New application.",
@@ -809,7 +810,8 @@
       "INTERVIEW_REQUESTED": "Agree on a meeting time together. After the meeting you can offer the room.",
       "CONDITIONALLY_ACCEPTED": "You offered the room to this student. The written agreement step arrives in the next release.",
       "REJECTED": "You marked it as not a fit.",
-      "WITHDRAWN": "The student withdrew."
+      "WITHDRAWN": "The student withdrew.",
+      "CANCELLED": "You removed the listing, so this application was cancelled."
     },
     "from": "{name}",
     "for": "{title}",

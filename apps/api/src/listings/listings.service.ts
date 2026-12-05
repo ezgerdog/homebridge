@@ -286,8 +286,50 @@ export class ListingsService {
         );
       }
       await this.repo.setStatus(db, id, l.status, to, hostId);
+      if (to === 'ARCHIVED') await this.cancelOpenApplications(db, id, hostId);
     });
     return ownerView((await this.repo.get(id)) as ListingRecord);
+  }
+
+  /**
+   * STATE_MACHINES §2: removing a listing cancels its open applications, their active
+   * meetings and makes their conversations read-only. Students are notified.
+   */
+  private async cancelOpenApplications(
+    db: Parameters<ListingsRepository['setStatus']>[0],
+    id: string,
+    actor: string,
+  ) {
+    const { rows } = await db.query<{ id: string; student_id: string; status: string }>(
+      `WITH open AS (
+         SELECT id, student_id, status FROM application
+         WHERE listing_id = $1 AND status IN ('SUBMITTED', 'UNDER_REVIEW', 'INTERVIEW_REQUESTED', 'CONDITIONALLY_ACCEPTED')
+         FOR UPDATE
+       )
+       UPDATE application a SET status = 'CANCELLED', decided_at = now(), updated_at = now() FROM open
+       WHERE a.id = open.id RETURNING a.id, open.student_id, open.status::text AS status`,
+      [id],
+    );
+    for (const app of rows) {
+      await db.query(
+        `INSERT INTO status_transition (entity_type, entity_id, from_status, to_status, actor_id, reason)
+         VALUES ('APPLICATION', $1, $2, 'CANCELLED', $3, 'LISTING_ARCHIVED')`,
+        [app.id, app.status, actor],
+      );
+      await db.query(
+        `UPDATE meeting SET status = 'CANCELLED', updated_at = now()
+         WHERE application_id = $1 AND status IN ('PROPOSED', 'CONFIRMED')`,
+        [app.id],
+      );
+      await db.query(
+        `UPDATE conversation SET closed_at = now() WHERE application_id = $1 AND closed_at IS NULL`,
+        [app.id],
+      );
+      await db.query(
+        `INSERT INTO notification (user_id, type, params, link) VALUES ($1, 'APPLICATION_CANCELLED', '{}', $2)`,
+        [app.student_id, `/applications/${app.id}`],
+      );
+    }
   }
 
   /** Owners see everything about their listing; students only see visible, allowed listings. */

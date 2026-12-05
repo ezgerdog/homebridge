@@ -36,7 +36,7 @@ Previous Phase 1 design files (`homebridge-design-doc.md`, `homebridge-landing.h
 
 Verified (commands actually run, results observed):
 
-- `pnpm check` passes from a clean build: Prettier, ESLint, build (including `next build`), `tsc --noEmit`, 228 tests (52 matching + 26 shared + 68 database + 82 API), against PostgreSQL 16.15. (2026-12-04)
+- `pnpm check` passes from a clean build: Prettier, ESLint, build (including `next build`), `tsc --noEmit`, 229 tests (52 matching + 26 shared + 68 database + 83 API), against PostgreSQL 16.15. (2026-12-04)
 - `pnpm test:e2e`: 16 Playwright tests pass (R6 added the student and host wizards, text size and the onboarding guard). Earlier 11 in Chrome against production builds and a throwaway database: register → link from log → verify → sign in → dashboard → sign out → protected redirect; unverified sign-in refused; generic wrong-password error with focus; shared-schema validation; password reset end to end; bogus verification link; locale negotiation; language switch; axe 0 violations (landing EN/TR/mobile, registration errors, dashboard). (2026-12-04)
 - The e2e suite caught two real bugs, both fixed: Next.js rewrites froze `API_URL` at build time (replaced by a runtime proxy route), and the error alert sometimes did not receive focus.
 - Auth mutation check: disabling the session guard, origin guard, account lockout and session revocation on password reset made 19 tests fail; restoring made all pass.

@@ -304,4 +304,23 @@ describe('applications: guards', () => {
     const again = await host.agent.post(`/api/v1/applications/${second.body.id}/offer`).expect(409);
     expect(again.body.code).toBe('ANOTHER_OFFER_PENDING');
   });
+
+  it('removing the listing cancels open applications and closes their conversations', async () => {
+    const { host, student, listingId, applicationId } = await setup();
+    await host.agent
+      .post(`/api/v1/applications/${applicationId}/meetings`)
+      .send({ startsAt: inTwoDays(), format: 'VIDEO' })
+      .expect(201);
+    await host.agent.post(`/api/v1/listings/${listingId}/archive`).expect(200);
+    const view = await student.agent.get(`/api/v1/applications/${applicationId}`).expect(200);
+    expect(view.body).toMatchObject({
+      status: 'CANCELLED',
+      conversationOpen: false,
+      meeting: null,
+    });
+    const meeting = await db.query(`SELECT status FROM meeting WHERE application_id = $1`, [
+      applicationId,
+    ]);
+    expect(meeting.rows[0].status).toBe('CANCELLED');
+  });
 });

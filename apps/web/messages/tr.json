@@ -801,7 +801,8 @@
       "INTERVIEW_REQUESTED": "Ev sahibi seninle tanışmak istiyor.",
       "CONDITIONALLY_ACCEPTED": "Ev sahibi odayı sana teklif etti. Yazılı anlaşma adımı bir sonraki sürümde geliyor.",
       "REJECTED": "Ev sahibi bu kez başka bir seçim yaptı.",
-      "WITHDRAWN": "Başvurunu geri çektin."
+      "WITHDRAWN": "Başvurunu geri çektin.",
+      "CANCELLED": "Ev sahibi ilanı kaldırdığı için başvuru iptal edildi."
     },
     "statusHelpHost": {
       "SUBMITTED": "Yeni başvuru.",
@@ -809,7 +810,8 @@
       "INTERVIEW_REQUESTED": "Görüşme zamanını birlikte netleştirin. Görüşme yapıldıktan sonra odayı teklif edebilirsiniz.",
       "CONDITIONALLY_ACCEPTED": "Odayı bu öğrenciye teklif ettiniz. Yazılı anlaşma adımı bir sonraki sürümde geliyor.",
       "REJECTED": "Uygun bulmadınız.",
-      "WITHDRAWN": "Öğrenci başvurusunu geri çekti."
+      "WITHDRAWN": "Öğrenci başvurusunu geri çekti.",
+      "CANCELLED": "İlanı kaldırdığınız için başvuru iptal edildi."
     },
     "from": "{name}",
     "for": "{title}",
