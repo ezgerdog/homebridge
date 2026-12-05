@@ -25,6 +25,8 @@ const KNOWN = new Set([
   'END_BEFORE_START',
   'MAX_BELOW_MIN',
   'DUPLICATE_RULE',
+  'LOCATION_REQUIRED',
+  'MEETING_TIME_RANGE',
 ]);
 
 function keyFor(message: string, code: string): string {

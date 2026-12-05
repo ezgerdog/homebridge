@@ -87,19 +87,27 @@ export function SelectField({
   placeholder,
   options,
   errorKey,
+  hint,
 }: {
   name: string;
   label: string;
   value: string;
   onChange: (value: string) => void;
-  placeholder: string;
+  /** Adds an empty first option; leave out when a value is always chosen. */
+  placeholder?: string;
   options: { value: string; label: string }[];
   errorKey?: string | undefined;
+  hint?: string;
 }) {
   const id = `f-${name}`;
   return (
     <div className="field">
       <label htmlFor={id}>{label}</label>
+      {hint && (
+        <p className="hint" id={`${id}-hint`}>
+          {hint}
+        </p>
+      )}
       <select
         id={id}
         name={name}
@@ -107,9 +115,9 @@ export function SelectField({
         value={value}
         onChange={(e) => onChange(e.target.value)}
         aria-invalid={errorKey ? true : undefined}
-        aria-describedby={describedBy(id, undefined, errorKey)}
+        aria-describedby={describedBy(id, hint, errorKey)}
       >
-        <option value="">{placeholder}</option>
+        {placeholder !== undefined && <option value="">{placeholder}</option>}
         {options.map((o) => (
           <option key={o.value} value={o.value}>
             {o.label}

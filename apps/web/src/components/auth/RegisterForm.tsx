@@ -213,6 +213,16 @@ export function messageFor(code: string, te: (key: string) => string): string {
     'LISTING_LOCKED',
     'LISTING_NOT_FOUND',
     'INVALID_TRANSITION',
+    'ALREADY_APPLIED',
+    'TOO_MANY_APPLICATIONS',
+    'NOT_ELIGIBLE',
+    'APPLICATION_NOT_FOUND',
+    'MEETING_REQUIRED',
+    'ANOTHER_OFFER_PENDING',
+    'MEETING_NOT_STARTED',
+    'MEETING_NOT_FOUND',
+    'CONVERSATION_CLOSED',
+    'CONVERSATION_NOT_FOUND',
   ];
   if (known.includes(code)) return te(code);
   if (code === 'NETWORK') return te('network');

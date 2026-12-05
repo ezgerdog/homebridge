@@ -1,5 +1,6 @@
 import { notFound } from 'next/navigation';
 import { getLocale, getTranslations, setRequestLocale } from 'next-intl/server';
+import { ACTIVE_STATUSES, type ApplicationSummary } from '@/components/applications/types';
 import { BandBadge } from '@/components/listings/BandBadge';
 import { explain } from '@/components/listings/explain';
 import { longDate, money } from '@/components/listings/format';
@@ -37,6 +38,12 @@ export default async function ListingPage({
   const to = await getTranslations('onboarding');
   const lang = await getLocale();
   const match = pub?.match ?? null;
+  const ta = await getTranslations('apply');
+  const existing = pub
+    ? (await serverGet<ApplicationSummary[]>('/applications')).data?.find(
+        (a) => a.listingId === l.id && ACTIVE_STATUSES.includes(a.status),
+      )
+    : undefined;
 
   const scale = (key: string, value: number | undefined) =>
     value === undefined ? null : (
@@ -255,17 +262,18 @@ export default async function ListingPage({
 
           {pub && (
             <div className="apply-box">
-              <button
-                type="button"
-                className="btn btn-primary"
-                disabled
-                aria-describedby="apply-soon"
-              >
-                {t('apply')}
-              </button>
-              <p className="muted" id="apply-soon">
-                {t('applySoon')}
-              </p>
+              {existing ? (
+                <>
+                  <p className="font-bold">{ta('already')}</p>
+                  <Link href={`/applications/${existing.id}`} className="btn btn-secondary">
+                    {ta('view')}
+                  </Link>
+                </>
+              ) : match && !match.eligible ? null : (
+                <Link href={`/listings/${l.id}/apply`} className="btn btn-primary">
+                  {ta('cta')}
+                </Link>
+              )}
             </div>
           )}
         </aside>

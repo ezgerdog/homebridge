@@ -13,13 +13,20 @@ export function AccountMenu({
   name,
   photoUrl,
   matchesHref,
+  counts,
   labels,
 }: {
   name: string;
   photoUrl: string | null;
   /** Students: their matches (search); hosts: their listings. */
   matchesHref: '/search' | '/listings/mine';
+  /** Things waiting for this person: unread messages, new applications, meeting answers. */
+  counts: { messages: number; applications: number };
   labels: {
+    applications: string;
+    messages: string;
+    /** "{count} unread", already formatted with the count. */
+    pending: string;
     account: string;
     dashboard: string;
     profile: string;
@@ -76,6 +83,12 @@ export function AccountMenu({
           <span className="visually-hidden">{labels.account}: </span>
           {name}
         </span>
+        {counts.messages + counts.applications > 0 && (
+          <span className="account-badge">
+            {counts.messages + counts.applications}
+            <span className="visually-hidden"> {labels.pending}</span>
+          </span>
+        )}
         <svg
           className="account-chevron"
           viewBox="0 0 12 8"
@@ -101,6 +114,14 @@ export function AccountMenu({
         </Link>
         <Link href={matchesHref} className="account-item">
           {labels.matches}
+        </Link>
+        <Link href="/applications" className="account-item">
+          {labels.applications}
+          {counts.applications > 0 && <span className="item-count">{counts.applications}</span>}
+        </Link>
+        <Link href="/messages" className="account-item">
+          {labels.messages}
+          {counts.messages > 0 && <span className="item-count">{counts.messages}</span>}
         </Link>
         <Link href="/settings" className="account-item">
           {labels.settings}

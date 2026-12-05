@@ -108,7 +108,7 @@ test.describe('listings and search (R8)', () => {
     await expect(page).toHaveURL(/\/en\/listings\/[0-9a-f-]+$/);
     await expect(page.getByRole('heading', { name: 'Why you might get on' })).toBeVisible();
     await expect(page.getByText('Monthly cost')).toBeVisible();
-    await expect(page.getByRole('button', { name: 'Apply' })).toBeDisabled();
+    await expect(page.getByRole('link', { name: 'Apply', exact: true })).toBeVisible();
     await expectNoA11yViolations(page);
   });
 

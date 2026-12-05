@@ -1,7 +1,7 @@
 import { getTranslations } from 'next-intl/server';
 import { Suspense } from 'react';
 import { Link } from '@/i18n/navigation';
-import { getCurrentUser, getProfileSummary } from '@/lib/api-server';
+import { getCurrentUser, getProfileSummary, serverGet } from '@/lib/api-server';
 import { AccountMenu } from './AccountMenu';
 import { LanguageSwitcher } from './LanguageSwitcher';
 import { Logo } from './Logo';
@@ -12,6 +12,20 @@ export async function SiteHeader({ textSize }: { textSize: TextSize }) {
   const user = await getCurrentUser();
   const profile = user ? await getProfileSummary() : undefined;
   const name = user ? (profile?.displayName ?? user.email) : undefined;
+  const activity =
+    user && user.role !== 'ADMIN'
+      ? (
+          await serverGet<{
+            unreadMessages: number;
+            applicationsToReview: number;
+            meetingsToAnswer: number;
+          }>('/me/activity')
+        ).data
+      : undefined;
+  const counts = {
+    messages: activity?.unreadMessages ?? 0,
+    applications: (activity?.applicationsToReview ?? 0) + (activity?.meetingsToAnswer ?? 0),
+  };
   return (
     <header className="site-header">
       <div className="shell">
@@ -39,7 +53,12 @@ export async function SiteHeader({ textSize }: { textSize: TextSize }) {
               name={name}
               photoUrl={profile?.photoUrl ?? null}
               matchesHref={user.role === 'HOST' ? '/listings/mine' : '/search'}
+              counts={counts}
               labels={{
+                applications:
+                  user.role === 'HOST' ? t('applicationsHost') : t('applicationsStudent'),
+                messages: t('messages'),
+                pending: t('unread', { count: counts.messages + counts.applications }),
                 account: t('account'),
                 dashboard: t('dashboard'),
                 profile: t('profile'),
