@@ -234,6 +234,16 @@ export function messageFor(code: string, te: (key: string) => string): string {
     'VERSION_CHANGED',
     'NO_CHANGES',
     'STAY_OVERLAP',
+    'CHECK_IN_NOT_FOUND',
+    'CHECK_IN_ANSWERED',
+    'CHECK_IN_NOT_DUE',
+    'REPORT_NOT_FOUND',
+    'REPORT_NOT_WAITING',
+    'REPORT_NOT_ASSIGNED_TO_YOU',
+    'REPORT_TRANSITION_NOT_ALLOWED',
+    'HOST_NOT_FOUND',
+    'PASSWORD_ALREADY_SET',
+    'FORBIDDEN_ROLE',
   ];
   if (known.includes(code)) return te(code);
   if (code === 'NETWORK') return te('network');

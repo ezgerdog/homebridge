@@ -19,6 +19,14 @@ import {
 import { ContactAuditInterceptor } from './contacts/contact-audit.interceptor.js';
 import { ContactsController } from './contacts/contacts.controller.js';
 import { ContactsService } from './contacts/contacts.service.js';
+import { CheckInsService } from './coordinator/check-ins.service.js';
+import {
+  CheckInsController,
+  CoordinatorController,
+  ReportsController,
+} from './coordinator/coordinator.controller.js';
+import { CoordinatorService } from './coordinator/coordinator.service.js';
+import { ReportsService } from './coordinator/reports.service.js';
 import { AgreementsController } from './agreements/agreements.controller.js';
 import { AgreementsService } from './agreements/agreements.service.js';
 import { ApplicationsService } from './applications/applications.service.js';
@@ -88,6 +96,9 @@ export class AppModule {
         ConversationsController,
         AgreementsController,
         ContactsController,
+        CheckInsController,
+        ReportsController,
+        CoordinatorController,
         UniversitiesController,
       ],
       providers: [
@@ -107,6 +118,9 @@ export class AppModule {
         ConversationsService,
         AgreementsService,
         ContactsService,
+        CheckInsService,
+        ReportsService,
+        CoordinatorService,
         // Guards run in this order: reject foreign origins, then rate-limit, then authenticate.
         { provide: APP_GUARD, useClass: OriginGuard },
         { provide: APP_GUARD, useClass: ThrottlerGuard },

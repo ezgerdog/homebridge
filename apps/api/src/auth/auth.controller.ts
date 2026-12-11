@@ -154,6 +154,7 @@ export class AuthController {
   ): Promise<{
     user: PublicUser;
     actingFor?: { hostName: string; contactName: string; permissions: string[] };
+    adminRoles?: string[];
   }> {
     res.setHeader('Cache-Control', 'no-store');
     // The signed-in person, plus whom they act for when they are a trusted contact.
@@ -167,6 +168,8 @@ export class AuthController {
             permissions: auth.contact.permissions,
           },
         }
-      : { user };
+      : auth.adminRoles
+        ? { user, adminRoles: auth.adminRoles }
+        : { user };
   }
 }

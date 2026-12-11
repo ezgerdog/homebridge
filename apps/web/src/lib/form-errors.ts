@@ -29,6 +29,10 @@ const KNOWN = new Set([
   'MEETING_TIME_RANGE',
   'HOURS_ABOVE_LISTING',
   'TRIAL_DAYS',
+  'CONSENT_REQUIRED',
+  'QUESTION_REQUIRED',
+  'RESOLUTION_REQUIRED',
+  'ACTION_NOTE_REQUIRED',
 ]);
 
 function keyFor(message: string, code: string): string {

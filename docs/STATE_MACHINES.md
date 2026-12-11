@@ -210,3 +210,18 @@ stateDiagram-v2
 ```
 
 Only the host changes permissions or removes a contact. An expired link stays `INVITED` until renewed or removed; using it returns `INVITATION_INVALID`. Every transition writes a `status_transition` row (ADR-0013).
+
+## 9. Check-in
+
+```mermaid
+stateDiagram-v2
+  [*] --> SCHEDULED: stay created (1 week, 1, 3, 6, 12 months after move-in)
+  SCHEDULED --> SCHEDULED: stay dates change (due date moves)
+  SCHEDULED --> DUE: due date reached
+  DUE --> ANSWERED: good / fine
+  DUE --> ANSWERED_PROBLEM: problem (opens a SUPPORT report, §7)
+  SCHEDULED --> [*]: stay cancelled (unanswered ones removed)
+  DUE --> [*]: stay cancelled or completed
+```
+
+`SCHEDULED` and `DUE` are both an unanswered `check_in` row; the difference is only the date. Unanswered more than 7 days after the due date counts as overdue in the coordinator console. Answers are never changed (ADR-0014).

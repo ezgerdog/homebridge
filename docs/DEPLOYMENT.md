@@ -20,6 +20,15 @@ Browser ──> Vercel: apps/web ──/api/* (same-origin proxy)──> Render:
 - `API_DOCS_ENABLED=true`, so reviewers can open Swagger at `<api>/api/docs`.
 - The free Render service sleeps when idle. The first request after a while can take 30 to 60 seconds.
 
+## Coordinator accounts
+
+There is no public sign-up for coordinators (ADR-0014). Create one with the API's script, which prints a one-time link (valid 7 days) for the coordinator to choose their own password:
+
+```
+DATABASE_URL=<owner connection string> WEB_BASE_URL=https://<web host> \
+  pnpm --filter @homebridge/api build && pnpm --filter @homebridge/api coordinator:create -- coordinator@example.org tr
+```
+
 ## Database
 
 On Supabase the tables live in a dedicated `homebridge` schema rather than `public`, so they are not exposed through Supabase's auto-generated REST API. The migration in `packages/db/prisma/migrations` is applied with two changes:

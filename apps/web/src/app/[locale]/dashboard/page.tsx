@@ -1,6 +1,7 @@
 import { getTranslations, setRequestLocale } from 'next-intl/server';
+import { CheckInCard, type DueCheckIn } from '@/components/coordinator/CheckInCard';
 import { Link, redirect } from '@/i18n/navigation';
-import { getCurrentUser, serverGet } from '@/lib/api-server';
+import { getCurrentUser, isCoordinator, serverGet } from '@/lib/api-server';
 
 interface Profile {
   role: 'STUDENT' | 'HOST';
@@ -37,8 +38,24 @@ export default async function DashboardPage({
       </div>
     );
   }
+  if (isCoordinator(user)) return redirect({ href: '/coordinator', locale });
+  if (user.role === 'ADMIN') {
+    return (
+      <div className="shell narrow dashboard">
+        <section className="card panel" aria-labelledby="account">
+          <h1 className="page-title" id="account">
+            {t('accountType')}
+          </h1>
+          <p className="text-lg">{t('roleADMIN')}</p>
+        </section>
+      </div>
+    );
+  }
   const acting = user.actingFor;
   const profile = (await serverGet<Profile>('/profiles/me')).data;
+  // "How is it going?" (ADR-0014); a trusted contact can answer for the host only with EDIT.
+  const canAnswer = !acting || acting.permissions.includes('EDIT');
+  const checkIns = canAnswer ? ((await serverGet<DueCheckIn[]>('/check-ins')).data ?? []) : [];
 
   const missing = profile?.missingForOnboarding ?? [];
 
@@ -61,6 +78,10 @@ export default async function DashboardPage({
               : t('studentLead')}
         </p>
       </header>
+
+      {checkIns.map((c) => (
+        <CheckInCard key={c.id} checkIn={c} />
+      ))}
 
       <div className="dashboard-grid">
         <section className="card panel" aria-labelledby="account">

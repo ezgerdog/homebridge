@@ -25,8 +25,13 @@
     "applicationsStudent": "Başvurularım",
     "applicationsHost": "Başvurular",
     "messages": "Mesajlar",
-    "unread": "{count} okunmamış",
-    "contacts": "Yakınlarım"
+    "unread": "{count} bekleyen",
+    "contacts": "Yakınlarım",
+    "reports": "Bildirimlerim",
+    "coordinator": "Koordinatör paneli",
+    "coordinatorReports": "Bildirimler",
+    "coordinatorCheckIns": "Check-in'ler",
+    "coordinatorHosts": "Ev sahibi ekle"
   },
   "landing": {
     "heroLine1": "Kampüse yakın bir oda.",
@@ -106,7 +111,11 @@
     "newPassword": "Yeni şifre",
     "submit": "Yeni şifreyi kaydet",
     "done": "Şifren güncellendi. Güvenliğin için tüm cihazlardan çıkış yapıldı.",
-    "goLogin": "Giriş yap"
+    "goLogin": "Giriş yap",
+    "welcomeTitle": "Porchlight'a hoş geldiniz",
+    "welcomeLead": "Hesabınızı, sizinle konuştuktan sonra bir koordinatör açtı. Şimdi kendi şifrenizi belirleyin; bu şifreyi sizden başka kimse bilmez.",
+    "welcomeSubmit": "Şifremi kaydet",
+    "welcomeDone": "Şifreniz kaydedildi. Artık e-posta adresiniz ve bu şifreyle giriş yapabilirsiniz."
   },
   "dashboard": {
     "greeting": "Merhaba {name}",
@@ -115,7 +124,7 @@
     "accountType": "Hesap türü",
     "roleSTUDENT": "Öğrenci",
     "roleHOST": "Ev sahibi",
-    "roleADMIN": "Yönetici",
+    "roleADMIN": "Koordinatör",
     "emailVerified": "E-posta doğrulandı",
     "profileTitle": "Profilin",
     "profileComplete": "Profilin tamam.",
@@ -187,7 +196,17 @@
     "INVITATION_INVALID": "Bu davet bağlantısı artık geçerli değil. Ev sahibinden yeni bir bağlantı isteyin.",
     "CONTACT_ACCOUNT_REQUIRED": "Bu davet için ayrı bir yakın hesabı gerekir.",
     "EMAIL_TAKEN": "Bu e-posta ile zaten bir hesap var. O hesapla giriş yapıp daveti açın.",
-    "CONTACT_NOT_FOUND": "Yakın bulunamadı."
+    "CONTACT_NOT_FOUND": "Yakın bulunamadı.",
+    "CHECK_IN_NOT_FOUND": "Bu check-in bulunamadı.",
+    "CHECK_IN_ANSWERED": "Bu soruyu zaten yanıtladınız.",
+    "CHECK_IN_NOT_DUE": "Bu soru henüz sorulmadı.",
+    "REPORT_NOT_FOUND": "Bildirim bulunamadı.",
+    "REPORT_NOT_WAITING": "Bu bildirim şu anda yanıt beklemiyor.",
+    "REPORT_NOT_ASSIGNED_TO_YOU": "Durumu değiştirmeden önce bildirimi üstlenin.",
+    "REPORT_TRANSITION_NOT_ALLOWED": "Bildirim bu duruma geçemez. Sayfayı yenileyip tekrar deneyin.",
+    "HOST_NOT_FOUND": "Ev sahibi bulunamadı.",
+    "PASSWORD_ALREADY_SET": "Bu ev sahibi şifresini zaten belirledi.",
+    "FORBIDDEN_ROLE": "Bu işlem hesap türünüz için kullanılamıyor."
   },
   "fieldErrors": {
     "required": "Bu alan zorunlu.",
@@ -210,7 +229,11 @@
     "LOCATION_REQUIRED": "Yüz yüze görüşme için bir buluşma yeri yazın.",
     "MEETING_TIME_RANGE": "Önümüzdeki 60 gün içinde, en az yarım saat sonrası için bir zaman seçin.",
     "HOURS_ABOVE_LISTING": "Yardım saati, ilanda istenen saati geçemez.",
-    "TRIAL_DAYS": "Deneme süresi 7, 14, 28 ya da 42 gün olabilir."
+    "TRIAL_DAYS": "Deneme süresi 7, 14, 28 ya da 42 gün olabilir.",
+    "CONSENT_REQUIRED": "Ev sahibinin onayını aldığınızı işaretleyin.",
+    "QUESTION_REQUIRED": "Bildirene sormak istediğinizi yazın.",
+    "RESOLUTION_REQUIRED": "Nasıl çözüldüğünü seçin.",
+    "ACTION_NOTE_REQUIRED": "Alınan önlemi kısaca yazın."
   },
   "onboarding": {
     "title": "Profilin",
@@ -1206,5 +1229,271 @@
     "wrongAccount": "Şu anda {role} hesabıyla giriş yaptınız. Bu davet için ayrı bir yakın hesabı gerekir: çıkış yapıp yeni hesap oluşturun.",
     "alreadyHelping": "Bu hesap zaten başka bir ev sahibine bağlı.",
     "invalid": "Bu davet bağlantısı geçerli değil ya da süresi doldu. Ev sahibinden yeni bir bağlantı isteyin."
+  },
+  "checkIn": {
+    "title": "Nasıl gidiyor?",
+    "lead": "{milestone}: {name} ile birlikte yaşamanız nasıl gidiyor?",
+    "place": "{listing} · {date} tarihinde taşınıldı",
+    "answer": {
+      "GOOD": "İyi gidiyor",
+      "OK": "Fena değil",
+      "PROBLEM": "Bir sorun var"
+    },
+    "noteLabel": "Ne oluyor?",
+    "noteHint": "Yalnızca koordinatör görür. Acil bir tehlike varsa önce 112'yi arayın.",
+    "noteOptional": "Eklemek istediğiniz bir şey var mı?",
+    "send": "Gönder",
+    "sending": "Gönderiliyor…",
+    "back": "Geri",
+    "thanks": "Teşekkürler, yanıtınız kaydedildi.",
+    "thanksProblem": "Teşekkürler. Koordinatörünüz bildirimi aldı ve sizinle iletişime geçecek. Durumu Bildirimlerim sayfasından izleyebilirsiniz.",
+    "milestone": {
+      "WEEK_1": "İlk hafta",
+      "MONTH_1": "1. ay",
+      "MONTH_3": "3. ay",
+      "MONTH_6": "6. ay",
+      "MONTH_12": "12. ay"
+    },
+    "myReports": "Bildirimlerim"
+  },
+  "reports": {
+    "title": "Bildirimlerim",
+    "lead": "Bildirdiğiniz konular ve koordinatörün yanıtları.",
+    "empty": "Henüz bir bildiriminiz yok.",
+    "sentOn": "{date} tarihinde gönderildi",
+    "updatedOn": "Son güncelleme {date}",
+    "status": {
+      "SUBMITTED": "Alındı",
+      "ASSIGNED": "Koordinatöre verildi",
+      "UNDER_REVIEW": "İnceleniyor",
+      "INFO_REQUESTED": "Yanıtınız bekleniyor",
+      "ACTION_TAKEN": "Önlem alındı",
+      "RESOLVED": "Çözüldü",
+      "CLOSED": "Kapandı"
+    },
+    "category": {
+      "HARASSMENT": "Taciz",
+      "INAPPROPRIATE_ASSISTANCE_REQUEST": "Uygunsuz yardım isteği",
+      "PRIVACY_VIOLATION": "Mahremiyet ihlali",
+      "MISLEADING_LISTING": "Yanıltıcı ilan",
+      "PAYMENT_ISSUE": "Para ile ilgili sorun",
+      "HOUSEHOLD_CONFLICT": "Ev içi anlaşmazlık",
+      "AGREEMENT_DISPUTE": "Anlaşma anlaşmazlığı",
+      "UNSAFE_CONDITIONS": "Güvensiz koşullar",
+      "SUSPICIOUS_BEHAVIOR": "Şüpheli davranış",
+      "SUPPORT": "Destek isteği",
+      "OTHER": "Diğer"
+    },
+    "resolution": {
+      "RESOLVED_BY_TALKING": "Konuşarak çözüldü",
+      "NO_ACTION_NEEDED": "Önlem gerekmedi",
+      "WARNING_GIVEN": "Uyarı verildi",
+      "LISTING_REMOVED": "İlan kaldırıldı",
+      "STAY_ENDED": "Konaklama sona erdi",
+      "ACCOUNT_SUSPENDED": "Hesap askıya alındı",
+      "DUPLICATE": "Aynı konu başka bildirimde",
+      "OTHER": "Diğer"
+    },
+    "statusHelp": {
+      "SUBMITTED": "Bir koordinatör en kısa sürede bakacak.",
+      "ASSIGNED": "Bir koordinatör bildiriminizi üstlendi.",
+      "UNDER_REVIEW": "Koordinatör konuyu inceliyor.",
+      "INFO_REQUESTED": "Koordinatör size bir soru sordu. Aşağıdan yanıtlayabilirsiniz.",
+      "ACTION_TAKEN": "Koordinatör bir önlem aldı.",
+      "RESOLVED": "Konu çözüldü olarak kapatıldı.",
+      "CLOSED": "Bu bildirim kapandı."
+    },
+    "yourReport": "Bildiriminiz",
+    "conversation": "Koordinatörle yazışma",
+    "noNotes": "Koordinatör henüz bir not paylaşmadı.",
+    "you": "Siz",
+    "coordinator": "Koordinatör",
+    "replyLabel": "Yanıtınız",
+    "replySend": "Yanıtı gönder",
+    "replySending": "Gönderiliyor…",
+    "replied": "Yanıtınız koordinatöre iletildi.",
+    "back": "Bildirimlerim",
+    "howResolved": "Sonuç: {resolution}"
+  },
+  "coordinator": {
+    "title": "Koordinatör paneli",
+    "lead": "Bildirimler, check-in uyarıları ve destekli kayıtlar.",
+    "demo": "Prototip: buradaki kişiler, konaklamalar ve bildirimler kurgusaldır.",
+    "tiles": {
+      "urgent": "Acil bildirim",
+      "high": "Yüksek öncelikli",
+      "normal": "Normal öncelikli",
+      "unassigned": "Üstlenilmemiş",
+      "mine": "Sizdeki açık bildirim",
+      "problems": "Sorun bildiren check-in",
+      "overdue": "Gecikmiş check-in",
+      "upcoming": "Önümüzdeki 7 günde",
+      "stays": "Süren konaklama",
+      "assisted": "Destekli kayıt"
+    },
+    "sections": {
+      "reports": "Bildirimler",
+      "checkIns": "Check-in'ler",
+      "people": "Kişiler"
+    },
+    "goReports": "Bildirim kuyruğunu aç",
+    "goCheckIns": "Check-in'leri aç",
+    "goHosts": "Ev sahibi ekle",
+    "urgentNote": "Acil bildirimlerde kişiye hemen ulaşın; hayati tehlike varsa 112'ye yönlendirin.",
+    "reports": {
+      "title": "Bildirimler",
+      "lead": "Önce aciliyete, sonra bekleme süresine göre sıralı.",
+      "views": {
+        "open": "Açık",
+        "mine": "Bende",
+        "closed": "Kapanan"
+      },
+      "empty": "Bu görünümde bildirim yok.",
+      "from": "{role}: {name}",
+      "fromCheckIn": "Check-in'den",
+      "waitingSince": "{date} tarihinden beri",
+      "assignedTo": "Üstlenen: {who}",
+      "assignedToMe": "Sizde",
+      "unassigned": "Kimse üstlenmedi"
+    },
+    "report": {
+      "back": "Bildirimler",
+      "reporter": "Bildiren",
+      "subject": "Konu",
+      "description": "Bildirilen",
+      "stay": "Konaklama",
+      "stayLine": "{host} ve {student} · {listing}",
+      "stayDates": "{from} – {to}",
+      "message": "Bildirilen mesaj",
+      "messageFrom": "Gönderen: {name}",
+      "person": "Bildirilen kişi",
+      "notes": "Notlar",
+      "noNotes": "Henüz not yok.",
+      "shared": "Bildirenle paylaşıldı",
+      "internal": "İç not",
+      "byReporter": "Bildirenden",
+      "history": "Geçmiş",
+      "historyRow": "{from} → {to}",
+      "created": "Oluşturuldu",
+      "take": "Bildirimi üstlen",
+      "takeOver": "Bana aktar",
+      "taking": "Üstleniliyor…",
+      "severity": "Öncelik",
+      "saveSeverity": "Önceliği kaydet",
+      "next": "Sonraki adım",
+      "notYours": "Durumu değiştirmek için bildirimi üstlenin.",
+      "noMoves": "Bu bildirim kapandı.",
+      "noteLabel": "Not",
+      "noteFor": {
+        "INFO_REQUESTED": "Bildirene sorunuz",
+        "ACTION_TAKEN": "Alınan önlem",
+        "RESOLVED": "Bildirene açıklama (isteğe bağlı)",
+        "UNDER_REVIEW": "Not (isteğe bağlı)",
+        "CLOSED": "Not (isteğe bağlı)"
+      },
+      "resolution": "Sonuç",
+      "apply": "Kaydet",
+      "addNote": "Not ekle",
+      "noteBody": "Not",
+      "share": "Bildirenle paylaş",
+      "saving": "Kaydediliyor…",
+      "saved": "Kaydedildi.",
+      "severityLabel": "Bu bildirimin önceliği"
+    },
+    "status": {
+      "SUBMITTED": "Yeni",
+      "ASSIGNED": "Üstlenildi",
+      "UNDER_REVIEW": "İnceleniyor",
+      "INFO_REQUESTED": "Bildirenden yanıt bekleniyor",
+      "ACTION_TAKEN": "Önlem alındı",
+      "RESOLVED": "Çözüldü",
+      "CLOSED": "Kapandı"
+    },
+    "severity": {
+      "URGENT": "Acil",
+      "HIGH": "Yüksek",
+      "NORMAL": "Normal"
+    },
+    "subjectType": {
+      "USER": "Kişi",
+      "LISTING": "İlan",
+      "MESSAGE": "Mesaj",
+      "AGREEMENT": "Anlaşma",
+      "STAY": "Konaklama"
+    },
+    "role": {
+      "STUDENT": "Öğrenci",
+      "HOST": "Ev sahibi",
+      "CONTACT": "Yakın",
+      "ADMIN": "Koordinatör"
+    },
+    "transition": {
+      "UNDER_REVIEW": "İncelemeye başla",
+      "INFO_REQUESTED": "Bildirene soru sor",
+      "ACTION_TAKEN": "Alınan önlemi kaydet",
+      "RESOLVED": "Çözüldü olarak işaretle",
+      "CLOSED": "Kapat"
+    },
+    "reopen": "Yeniden aç",
+    "checkIns": {
+      "title": "Check-in'ler",
+      "lead": "Taşınmadan 1 hafta, 1, 3, 6 ve 12 ay sonra her iki tarafa \"Nasıl gidiyor?\" sorulur. {days} günden uzun süre yanıtlanmayanlar gecikmiş sayılır.",
+      "views": {
+        "problems": "Sorun bildirenler",
+        "overdue": "Gecikenler",
+        "upcoming": "Yaklaşanlar",
+        "answered": "Yanıtlananlar"
+      },
+      "empty": "Bu görünümde check-in yok.",
+      "who": {
+        "HOST": "Ev sahibi",
+        "STUDENT": "Öğrenci"
+      },
+      "row": "{person} ({who}) · {listing}",
+      "due": "{date} tarihinde soruldu",
+      "dueFuture": "{date} tarihinde sorulacak",
+      "answeredOn": "{date} tarihinde yanıtlandı",
+      "byContact": "yakını yanıtladı",
+      "openReport": "Bildirimi aç",
+      "answer": {
+        "GOOD": "İyi gidiyor",
+        "OK": "Fena değil",
+        "PROBLEM": "Bir sorun var"
+      }
+    },
+    "hosts": {
+      "title": "Ev sahibi ekle",
+      "lead": "Telefonda ya da ziyarette, ev sahibinin onayıyla onun adına hesap açın. Ev sahibi şifresini kendisi belirler; siz şifre görmez ve girmezsiniz.",
+      "form": "Yeni ev sahibi",
+      "name": "Adı soyadı",
+      "email": "E-posta adresi",
+      "emailHint": "Şifre belirleme bağlantısı bu adrese gider. Bir yakının adresi de olabilir, ama bağlantıyı ev sahibi kullanmalı.",
+      "language": "E-posta dili",
+      "area": "Semt",
+      "areaHint": "Yalnızca genel bölge, açık adres değil.",
+      "household": "Ev ve yaşam hakkında kısa bilgi",
+      "method": "Onay nasıl alındı?",
+      "methods": {
+        "PHONE": "Telefonda",
+        "VISIT": "Ziyarette"
+      },
+      "consentTitle": "Ev sahibine okuyun",
+      "consentText": "Sizin adınıza bir Porchlight hesabı açacağım. Adınız, e-postanız, semtiniz ve evinizle ilgili verdiğiniz bilgiler kaydedilecek. Şifrenizi kendiniz belirleyeceksiniz; ben bilmeyeceğim. İstediğiniz zaman hesabınızı kapatabilirsiniz. Onaylıyor musunuz?",
+      "consent": "Metni okudum ve ev sahibi açıkça onay verdi.",
+      "note": "Görüşme notu",
+      "noteHint": "Örneğin: \"Kızı da telefondaydı.\"",
+      "submit": "Hesabı aç ve bağlantıyı gönder",
+      "submitting": "Hesap açılıyor…",
+      "created": "{name} için hesap açıldı. Şifre belirleme bağlantısı {email} adresine gönderildi; 7 gün geçerli.",
+      "demoLink": "Prototip: e-posta gönderilmediği için bağlantı burada gösteriliyor. Gerçek kullanımda yalnızca ev sahibine gider.",
+      "list": "Destekli kayıtlar",
+      "empty": "Henüz destekli kayıt yok.",
+      "waiting": "Şifre bekleniyor",
+      "active": "Hesap etkin",
+      "onboarded": "Profil tamam",
+      "recorded": "{date} · {method}",
+      "resend": "Yeni bağlantı gönder",
+      "resent": "Yeni bağlantı gönderildi."
+    }
   }
 }

@@ -255,13 +255,28 @@ export class AuthService {
   async confirmPasswordReset(token: string, newPassword: string, meta: RequestMeta): Promise<void> {
     const passwordHash = await hashPassword(newPassword);
     await withTransaction(this.repo.pool, async (db) => {
-      const userId = await this.repo.consumeEmailToken(db, sha256(token), 'RESET_PASSWORD');
+      const hash = sha256(token);
+      let userId = await this.repo.consumeEmailToken(db, hash, 'RESET_PASSWORD');
+      let firstPassword = false;
+      if (!userId) {
+        // A first-password link (assisted host or coordinator account, ADR-0014). It went to
+        // the person's inbox, so using it also confirms the email address.
+        userId = await this.repo.consumeEmailToken(db, hash, 'SET_PASSWORD');
+        firstPassword = userId !== undefined;
+      }
       if (!userId) throw invalidToken();
       await this.repo.updatePassword(db, userId, passwordHash);
+      if (firstPassword) {
+        await this.repo.markEmailVerified(
+          db,
+          userId,
+          `EMAIL-${randomBytes(9).toString('base64url')}`,
+        );
+      }
       await this.repo.deleteAllSessions(db, userId);
       await this.audit.record(
         {
-          action: 'PASSWORD_RESET_COMPLETED',
+          action: firstPassword ? 'FIRST_PASSWORD_SET' : 'PASSWORD_RESET_COMPLETED',
           actorId: userId,
           targetType: 'USER',
           targetId: userId,

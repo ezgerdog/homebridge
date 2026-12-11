@@ -78,7 +78,10 @@ export function ResetPasswordForm() {
   const t = useTranslations('reset');
   const tr = useTranslations('register');
   const te = useTranslations('errors');
-  const token = useSearchParams().get('token') ?? '';
+  const search = useSearchParams();
+  const token = search.get('token') ?? '';
+  // A first-password link from assisted onboarding (ADR-0014) gets a welcome instead.
+  const welcome = search.get('welcome') === '1';
   const [errors, setErrors] = useState<FieldErrors>({});
   const [alert, setAlert] = useState<string>();
   const [done, setDone] = useState(false);
@@ -112,8 +115,8 @@ export function ResetPasswordForm() {
   if (done) {
     return (
       <div className="card form-card" role="status">
-        <h1 className="page-title">{t('title')}</h1>
-        <p>{t('done')}</p>
+        <h1 className="page-title">{welcome ? t('welcomeTitle') : t('title')}</h1>
+        <p>{welcome ? t('welcomeDone') : t('done')}</p>
         <div>
           <Link href="/login" className="btn btn-primary">
             {t('goLogin')}
@@ -131,8 +134,9 @@ export function ResetPasswordForm() {
       aria-labelledby="reset-title"
     >
       <h1 className="page-title" id="reset-title">
-        {t('title')}
+        {welcome ? t('welcomeTitle') : t('title')}
       </h1>
+      {welcome && <p className="lead">{t('welcomeLead')}</p>}
       <FormAlert key={attempt} message={alert} />
       <Field
         name="newPassword"
@@ -145,7 +149,7 @@ export function ResetPasswordForm() {
       />
       <div>
         <button type="submit" className="btn btn-primary" disabled={busy}>
-          {t('submit')}
+          {welcome ? t('welcomeSubmit') : t('submit')}
         </button>
       </div>
     </form>

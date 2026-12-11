@@ -45,20 +45,30 @@ export interface Me {
   locale: 'en' | 'tr';
   emailVerified: boolean;
   actingFor?: ActingFor;
+  /** Admin roles of an ADMIN account; COORDINATOR opens the coordinator console (ADR-0014). */
+  adminRoles?: string[];
 }
 
 /** Cached per request, so the layout and the page share one /auth/me call. */
 export const getCurrentUser = cache(async (): Promise<Me | undefined> => {
-  const res = await serverGet<{ user: Omit<Me, 'accountRole'>; actingFor?: ActingFor }>('/auth/me');
+  const res = await serverGet<{
+    user: Omit<Me, 'accountRole'>;
+    actingFor?: ActingFor;
+    adminRoles?: string[];
+  }>('/auth/me');
   if (!res.data) return undefined;
-  const { user, actingFor } = res.data;
+  const { user, actingFor, adminRoles } = res.data;
   return {
     ...user,
     accountRole: user.role,
     role: actingFor ? 'HOST' : user.role,
     ...(actingFor ? { actingFor } : {}),
+    ...(adminRoles ? { adminRoles } : {}),
   };
 });
+
+export const isCoordinator = (user: Me | undefined): boolean =>
+  user?.role === 'ADMIN' && (user.adminRoles ?? []).includes('COORDINATOR');
 
 /** Saved text-size choice; hosts get larger text until they choose otherwise (RESEARCH_HOMESHARE D8). */
 export async function getTextSize(): Promise<'normal' | 'large'> {

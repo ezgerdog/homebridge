@@ -1,7 +1,8 @@
 import { Injectable, Logger } from '@nestjs/common';
 import type { Locale } from '@homebridge/shared';
 
-export type MailTemplate = 'VERIFY_EMAIL' | 'PASSWORD_RESET' | 'ACCOUNT_ALREADY_EXISTS';
+export type MailTemplate =
+  'VERIFY_EMAIL' | 'PASSWORD_RESET' | 'ACCOUNT_ALREADY_EXISTS' | 'SET_PASSWORD';
 
 export interface MailMessage {
   to: string;
@@ -44,6 +45,16 @@ const TEMPLATES: Record<
     tr: (p) => ({
       subject: 'Porchlight şifreni sıfırla',
       text: `Bu hesap için şifre sıfırlama istendi. Bağlantı tek kullanımlıktır ve 30 dakika içinde geçerliliğini yitirir:\n${p['link']}\n\nİsteği sen yapmadıysan bu e-postayı dikkate alma. Şifren değişmeyecek.`,
+    }),
+  },
+  SET_PASSWORD: {
+    en: (p) => ({
+      subject: 'Your Porchlight account is ready',
+      text: `Hello ${p['name']},\n\n${p['opener']} opened a Porchlight account for you, as you agreed. Choose your own password with this link. It works once and is valid for 7 days:\n${p['link']}\n\nNobody else knows this password. If you did not agree to this, ignore this email and the account stays unused.`,
+    }),
+    tr: (p) => ({
+      subject: 'Porchlight hesabınız hazır',
+      text: `Merhaba ${p['name']},\n\nKonuştuğumuz gibi Porchlight hesabınızı açtık (${p['opener']}). Kendi şifrenizi bu bağlantıyla belirleyin. Bağlantı tek kullanımlıktır ve 7 gün geçerlidir:\n${p['link']}\n\nŞifrenizi sizden başka kimse bilmez. Böyle bir şeye onay vermediyseniz bu e-postayı dikkate almayın; hesap kullanılmadan kalır.`,
     }),
   },
   ACCOUNT_ALREADY_EXISTS: {

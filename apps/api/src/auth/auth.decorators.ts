@@ -20,6 +20,8 @@ export interface AuthContext {
   sessionId: string;
   actorId: string;
   contact?: ContactLink;
+  /** Admin roles (admin_role keys) of an ADMIN account, e.g. COORDINATOR. */
+  adminRoles?: string[];
 }
 
 export type AuthedRequest = Request & { auth?: AuthContext; id?: string };
@@ -28,12 +30,16 @@ export const IS_PUBLIC = 'hb:isPublic';
 export const ROLES = 'hb:roles';
 export const HOST_ONLY = 'hb:hostOnly';
 export const CONTACT_PERMISSION = 'hb:contactPermission';
+export const ADMIN_ROLE = 'hb:adminRole';
 
 /** Marks a route (or controller) as reachable without a session. Everything else requires one. */
 export const Public = () => SetMetadata(IS_PUBLIC, true);
 
 /** Restricts a route to the given account roles. */
 export const Roles = (...roles: AuthContext['role'][]) => SetMetadata(ROLES, roles);
+
+/** Restricts a route to ADMIN accounts holding the given admin role (ADR-0014). */
+export const AdminRole = (key: 'COORDINATOR') => SetMetadata(ADMIN_ROLE, key);
 
 /** Decisions that only the host can make, never a trusted contact acting for them. */
 export const HostOnly = () => SetMetadata(HOST_ONLY, true);

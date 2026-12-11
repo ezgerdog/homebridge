@@ -515,7 +515,7 @@ export class ApplicationsService {
   }
 
   async activity(auth: AuthContext) {
-    const { rows } = await this.pool.query<{ unread: string; to_review: string; meetings: string }>(
+    const { rows } = await this.pool.query<Record<string, string>>(
       `SELECT
          (SELECT count(*) FROM message m
             JOIN conversation_participant p ON p.conversation_id = m.conversation_id AND p.user_id = $2
@@ -524,14 +524,22 @@ export class ApplicationsService {
             WHERE l.host_id = $1 AND a.status = 'SUBMITTED') AS to_review,
          (SELECT count(*) FROM meeting mt JOIN application a ON a.id = mt.application_id
             JOIN listing l ON l.id = a.listing_id
-            WHERE mt.status = 'PROPOSED' AND mt.proposed_by NOT IN ($1, $2) AND ($1 IN (a.student_id, l.host_id))) AS meetings`,
+            WHERE mt.status = 'PROPOSED' AND mt.proposed_by NOT IN ($1, $2) AND ($1 IN (a.student_id, l.host_id))) AS meetings,
+         (SELECT count(*) FROM check_in c JOIN stay s ON s.id = c.stay_id
+            WHERE c.user_id = $1 AND c.answer IS NULL AND c.due_on <= current_date
+              AND s.status IN ('CONFIRMED', 'ACTIVE', 'ENDING')) AS check_ins,
+         (SELECT count(*) FROM report WHERE reporter_id = $1 AND status = 'INFO_REQUESTED') AS reports_waiting,
+         (SELECT count(*) FROM report WHERE reporter_id = $1) AS reports`,
       [auth.userId, auth.actorId],
     );
-    const r = rows[0] as { unread: string; to_review: string; meetings: string };
+    const r = rows[0] as Record<string, string>;
     return {
-      unreadMessages: Number(r.unread),
-      applicationsToReview: Number(r.to_review),
-      meetingsToAnswer: Number(r.meetings),
+      unreadMessages: Number(r['unread']),
+      applicationsToReview: Number(r['to_review']),
+      meetingsToAnswer: Number(r['meetings']),
+      checkInsDue: Number(r['check_ins']),
+      reportsWaiting: Number(r['reports_waiting']),
+      hasReports: Number(r['reports']) > 0,
     };
   }
 

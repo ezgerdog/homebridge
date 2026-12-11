@@ -10,7 +10,8 @@
     "start:local": "pnpm run build && node --env-file-if-exists=../../.env dist/main.js",
     "typecheck": "tsc -p tsconfig.json --noEmit",
     "pretest": "pnpm --filter @homebridge/db build",
-    "test": "vitest run"
+    "test": "vitest run",
+    "coordinator:create": "node dist/scripts/create-coordinator.js"
   },
   "dependencies": {
     "@homebridge/matching": "workspace:*",

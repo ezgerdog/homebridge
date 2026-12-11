@@ -1,6 +1,7 @@
 import { beforeAll, describe, expect, it } from 'vitest';
 import { InMemoryMailer, useDb } from './fixtures/auth.js';
-import { publishedListing, readyHost, readyStudent, type Agent } from './fixtures/people.js';
+import { readyHost, readyStudent, type Agent } from './fixtures/people.js';
+import { apply, offered as offeredFixture } from './fixtures/stays.js';
 import { bootApp } from './helpers.js';
 
 const mailer = new InMemoryMailer();
@@ -17,47 +18,7 @@ beforeAll(async () => {
   universityId = rows[0].id;
 });
 
-const INTRO =
-  'Merhaba, ben Deniz. Sessiz ve düzenli biriyim; market alışverişinde seve seve yardım ederim. Teşekkürler!';
-const inTwoDays = () => new Date(Date.now() + 2 * 86_400_000).toISOString();
-
-async function apply(student: Agent, listingId: string): Promise<string> {
-  const res = await student
-    .post(`/api/v1/listings/${listingId}/applications`)
-    .send({ moveIn: '2027-02-01', desiredMonths: 9, offeredHours: 3, introMessage: INTRO })
-    .expect(201);
-  return res.body.id;
-}
-
-async function meet(host: Agent, student: Agent, applicationId: string) {
-  const proposed = await host
-    .post(`/api/v1/applications/${applicationId}/meetings`)
-    .send({ startsAt: inTwoDays(), format: 'VIDEO' })
-    .expect(201);
-  await student.post(`/api/v1/meetings/${proposed.body.meetingId}/confirm`).expect(204);
-  await db.query(`UPDATE meeting SET starts_at = now() - interval '1 hour' WHERE id = $1`, [
-    proposed.body.meetingId,
-  ]);
-  await host
-    .post(`/api/v1/meetings/${proposed.body.meetingId}/held`)
-    .send({ held: true })
-    .expect(204);
-  await student
-    .post(`/api/v1/meetings/${proposed.body.meetingId}/held`)
-    .send({ held: true })
-    .expect(204);
-}
-
-/** Host + student who met; the host has offered the room, so a draft agreement exists. */
-async function offered() {
-  const host = await readyHost(app, mailer);
-  const listingId = await publishedListing(host.agent);
-  const student = await readyStudent(app, mailer, universityId);
-  const applicationId = await apply(student.agent, listingId);
-  await meet(host.agent, student.agent, applicationId);
-  const offer = await host.agent.post(`/api/v1/applications/${applicationId}/offer`).expect(200);
-  return { host, student, listingId, applicationId, agreementId: offer.body.agreementId as string };
-}
+const offered = () => offeredFixture(app, mailer, db, universityId);
 
 async function draftOf(host: Agent, agreementId: string) {
   return (await host.get(`/api/v1/agreements/${agreementId}`).expect(200)).body.draftTerms;

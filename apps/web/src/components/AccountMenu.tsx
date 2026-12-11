@@ -18,6 +18,11 @@ export interface AccountMenuItem {
     | '/applications'
     | '/messages'
     | '/contacts'
+    | '/reports'
+    | '/coordinator'
+    | '/coordinator/reports'
+    | '/coordinator/check-ins'
+    | '/coordinator/hosts'
     | '/settings';
   label: string;
   count?: number;

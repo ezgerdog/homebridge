@@ -9,6 +9,7 @@ import { Reflector } from '@nestjs/core';
 import { ProblemException } from '../common/problem.js';
 import { APP_CONFIG, type AppConfig } from '../config/env.js';
 import {
+  ADMIN_ROLE,
   type AuthContext,
   type AuthedRequest,
   CONTACT_PERMISSION,
@@ -72,6 +73,7 @@ export class SessionGuard implements CanActivate {
         this.checkContact(context, req.method, link.permissions);
       }
     }
+    if (session.role === 'ADMIN') auth.adminRoles = await this.repo.findAdminRoles(session.user_id);
     req.auth = auth;
 
     const roles = this.reflector.getAllAndOverride<AuthContext['role'][] | undefined>(
@@ -79,6 +81,10 @@ export class SessionGuard implements CanActivate {
       targets,
     );
     if (roles && !roles.includes(auth.role)) {
+      throw forbidden('FORBIDDEN_ROLE', 'This action is not available for your account type');
+    }
+    const adminRole = this.reflector.getAllAndOverride<string | undefined>(ADMIN_ROLE, targets);
+    if (adminRole && !auth.adminRoles?.includes(adminRole)) {
       throw forbidden('FORBIDDEN_ROLE', 'This action is not available for your account type');
     }
     return true;

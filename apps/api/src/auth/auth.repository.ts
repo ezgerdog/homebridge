@@ -23,7 +23,7 @@ export interface SessionRow {
   role: UserRow['role'];
 }
 
-export type TokenPurpose = 'VERIFY_EMAIL' | 'RESET_PASSWORD';
+export type TokenPurpose = 'VERIFY_EMAIL' | 'RESET_PASSWORD' | 'SET_PASSWORD';
 
 export function toPublicUser(row: UserRow): PublicUser {
   return {
@@ -199,6 +199,14 @@ export class AuthRepository {
       [tokenHash],
     );
     return rows[0];
+  }
+
+  async findAdminRoles(userId: string): Promise<string[]> {
+    const { rows } = await this.pool.query<{ role_key: string }>(
+      `SELECT role_key FROM user_admin_role WHERE user_id = $1 ORDER BY role_key`,
+      [userId],
+    );
+    return rows.map((r) => r.role_key);
   }
 
   /** The host a trusted contact currently helps, with the permissions they were given. */

@@ -12,7 +12,9 @@ const EXPECTED_TABLES = [
   'agreement_version',
   'app_user',
   'application',
+  'assisted_onboarding',
   'audit_log',
+  'check_in',
   'compatibility_model_version',
   'compatibility_result',
   'conversation',
@@ -52,6 +54,7 @@ describe('schema', () => {
       '20261205000000_listing_drafts',
       '20261205010000_agreement_drafts',
       '20261206000000_trusted_contacts',
+      '20261211000000_coordinator_console',
     ]);
   });
 

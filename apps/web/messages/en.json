@@ -25,8 +25,13 @@
     "applicationsStudent": "My applications",
     "applicationsHost": "Applications",
     "messages": "Messages",
-    "unread": "{count} unread",
-    "contacts": "Trusted contacts"
+    "unread": "{count} waiting",
+    "contacts": "Trusted contacts",
+    "reports": "My reports",
+    "coordinator": "Coordinator console",
+    "coordinatorReports": "Reports",
+    "coordinatorCheckIns": "Check-ins",
+    "coordinatorHosts": "Add a host"
   },
   "landing": {
     "heroLine1": "A room near campus.",
@@ -106,7 +111,11 @@
     "newPassword": "New password",
     "submit": "Save new password",
     "done": "Your password is updated. For your security, you've been signed out everywhere.",
-    "goLogin": "Sign in"
+    "goLogin": "Sign in",
+    "welcomeTitle": "Welcome to Porchlight",
+    "welcomeLead": "A coordinator opened your account after talking with you. Now choose your own password; nobody else will know it.",
+    "welcomeSubmit": "Save my password",
+    "welcomeDone": "Your password is saved. You can now sign in with your email address and this password."
   },
   "dashboard": {
     "greeting": "Hello, {name}",
@@ -115,7 +124,7 @@
     "accountType": "Account type",
     "roleSTUDENT": "Student",
     "roleHOST": "Host",
-    "roleADMIN": "Administrator",
+    "roleADMIN": "Coordinator",
     "emailVerified": "Email verified",
     "profileTitle": "Your profile",
     "profileComplete": "Your profile is complete.",
@@ -187,7 +196,17 @@
     "INVITATION_INVALID": "This invitation link is no longer valid. Ask the host for a new one.",
     "CONTACT_ACCOUNT_REQUIRED": "This invitation needs a separate trusted-contact account.",
     "EMAIL_TAKEN": "An account with this email already exists. Sign in with it and open the invitation.",
-    "CONTACT_NOT_FOUND": "Contact not found."
+    "CONTACT_NOT_FOUND": "Contact not found.",
+    "CHECK_IN_NOT_FOUND": "This check-in was not found.",
+    "CHECK_IN_ANSWERED": "You have already answered this.",
+    "CHECK_IN_NOT_DUE": "This question has not been asked yet.",
+    "REPORT_NOT_FOUND": "Report not found.",
+    "REPORT_NOT_WAITING": "This report is not waiting for an answer right now.",
+    "REPORT_NOT_ASSIGNED_TO_YOU": "Take the report before changing its status.",
+    "REPORT_TRANSITION_NOT_ALLOWED": "The report cannot move to that status. Refresh the page and try again.",
+    "HOST_NOT_FOUND": "Host not found.",
+    "PASSWORD_ALREADY_SET": "This host has already chosen a password.",
+    "FORBIDDEN_ROLE": "This action is not available for your account type."
   },
   "fieldErrors": {
     "required": "This field is required.",
@@ -210,7 +229,11 @@
     "LOCATION_REQUIRED": "Add a meeting place for an in-person meeting.",
     "MEETING_TIME_RANGE": "Choose a time at least half an hour from now and within the next 60 days.",
     "HOURS_ABOVE_LISTING": "Help hours can't exceed what the listing asks for.",
-    "TRIAL_DAYS": "The trial can be 7, 14, 28 or 42 days."
+    "TRIAL_DAYS": "The trial can be 7, 14, 28 or 42 days.",
+    "CONSENT_REQUIRED": "Confirm that you have the host's consent.",
+    "QUESTION_REQUIRED": "Write what you want to ask the reporter.",
+    "RESOLUTION_REQUIRED": "Choose how it was resolved.",
+    "ACTION_NOTE_REQUIRED": "Briefly describe the action taken."
   },
   "onboarding": {
     "title": "Your profile",
@@ -1206,5 +1229,271 @@
     "wrongAccount": "You're signed in with a {role} account. This invitation needs a separate trusted-contact account: sign out and create one.",
     "alreadyHelping": "This account is already connected to another host.",
     "invalid": "This invitation link isn't valid or has expired. Ask the host for a new one."
+  },
+  "checkIn": {
+    "title": "How is it going?",
+    "lead": "{milestone}: how is living with {name} going?",
+    "place": "{listing} · moved in on {date}",
+    "answer": {
+      "GOOD": "It is going well",
+      "OK": "It is fine",
+      "PROBLEM": "There is a problem"
+    },
+    "noteLabel": "What is happening?",
+    "noteHint": "Only the coordinator sees this. If there is immediate danger, call 112 first.",
+    "noteOptional": "Anything you would like to add?",
+    "send": "Send",
+    "sending": "Sending…",
+    "back": "Back",
+    "thanks": "Thank you, your answer is saved.",
+    "thanksProblem": "Thank you. Your coordinator has your report and will get in touch. You can follow it on My reports.",
+    "milestone": {
+      "WEEK_1": "First week",
+      "MONTH_1": "Month 1",
+      "MONTH_3": "Month 3",
+      "MONTH_6": "Month 6",
+      "MONTH_12": "Month 12"
+    },
+    "myReports": "My reports"
+  },
+  "reports": {
+    "title": "My reports",
+    "lead": "What you reported and the coordinator's answers.",
+    "empty": "You have no reports.",
+    "sentOn": "Sent on {date}",
+    "updatedOn": "Last update {date}",
+    "status": {
+      "SUBMITTED": "Received",
+      "ASSIGNED": "With a coordinator",
+      "UNDER_REVIEW": "Being looked at",
+      "INFO_REQUESTED": "Waiting for your answer",
+      "ACTION_TAKEN": "Action taken",
+      "RESOLVED": "Resolved",
+      "CLOSED": "Closed"
+    },
+    "category": {
+      "HARASSMENT": "Harassment",
+      "INAPPROPRIATE_ASSISTANCE_REQUEST": "Inappropriate request for help",
+      "PRIVACY_VIOLATION": "Privacy violation",
+      "MISLEADING_LISTING": "Misleading listing",
+      "PAYMENT_ISSUE": "Money problem",
+      "HOUSEHOLD_CONFLICT": "Household conflict",
+      "AGREEMENT_DISPUTE": "Agreement dispute",
+      "UNSAFE_CONDITIONS": "Unsafe conditions",
+      "SUSPICIOUS_BEHAVIOR": "Suspicious behaviour",
+      "SUPPORT": "Support request",
+      "OTHER": "Other"
+    },
+    "resolution": {
+      "RESOLVED_BY_TALKING": "Resolved by talking",
+      "NO_ACTION_NEEDED": "No action needed",
+      "WARNING_GIVEN": "Warning given",
+      "LISTING_REMOVED": "Listing removed",
+      "STAY_ENDED": "Stay ended",
+      "ACCOUNT_SUSPENDED": "Account suspended",
+      "DUPLICATE": "Duplicate of another report",
+      "OTHER": "Other"
+    },
+    "statusHelp": {
+      "SUBMITTED": "A coordinator will look at it soon.",
+      "ASSIGNED": "A coordinator has taken your report.",
+      "UNDER_REVIEW": "The coordinator is looking into it.",
+      "INFO_REQUESTED": "The coordinator has asked you a question. You can answer below.",
+      "ACTION_TAKEN": "The coordinator has taken action.",
+      "RESOLVED": "This was closed as resolved.",
+      "CLOSED": "This report is closed."
+    },
+    "yourReport": "Your report",
+    "conversation": "Conversation with the coordinator",
+    "noNotes": "The coordinator has not shared a note yet.",
+    "you": "You",
+    "coordinator": "Coordinator",
+    "replyLabel": "Your answer",
+    "replySend": "Send answer",
+    "replySending": "Sending…",
+    "replied": "Your answer was passed on to the coordinator.",
+    "back": "My reports",
+    "howResolved": "Outcome: {resolution}"
+  },
+  "coordinator": {
+    "title": "Coordinator console",
+    "lead": "Reports, check-in alerts and assisted sign-ups.",
+    "demo": "Prototype: the people, stays and reports here are fictional.",
+    "tiles": {
+      "urgent": "Urgent reports",
+      "high": "High priority",
+      "normal": "Normal priority",
+      "unassigned": "Not taken",
+      "mine": "Open reports with you",
+      "problems": "Check-ins reporting a problem",
+      "overdue": "Overdue check-ins",
+      "upcoming": "Due in the next 7 days",
+      "stays": "Ongoing stays",
+      "assisted": "Assisted sign-ups"
+    },
+    "sections": {
+      "reports": "Reports",
+      "checkIns": "Check-ins",
+      "people": "People"
+    },
+    "goReports": "Open the report queue",
+    "goCheckIns": "Open check-ins",
+    "goHosts": "Add a host",
+    "urgentNote": "For urgent reports contact the person straight away; if a life is at risk, direct them to 112.",
+    "reports": {
+      "title": "Reports",
+      "lead": "Sorted by urgency, then by how long they have waited.",
+      "views": {
+        "open": "Open",
+        "mine": "With me",
+        "closed": "Closed"
+      },
+      "empty": "No reports in this view.",
+      "from": "{role}: {name}",
+      "fromCheckIn": "From a check-in",
+      "waitingSince": "Since {date}",
+      "assignedTo": "Taken by {who}",
+      "assignedToMe": "With you",
+      "unassigned": "Not taken"
+    },
+    "report": {
+      "back": "Reports",
+      "reporter": "Reported by",
+      "subject": "Subject",
+      "description": "What was reported",
+      "stay": "Stay",
+      "stayLine": "{host} and {student} · {listing}",
+      "stayDates": "{from} – {to}",
+      "message": "Reported message",
+      "messageFrom": "From {name}",
+      "person": "Reported person",
+      "notes": "Notes",
+      "noNotes": "No notes yet.",
+      "shared": "Shared with the reporter",
+      "internal": "Internal note",
+      "byReporter": "From the reporter",
+      "history": "History",
+      "historyRow": "{from} → {to}",
+      "created": "Created",
+      "take": "Take this report",
+      "takeOver": "Move to me",
+      "taking": "Taking…",
+      "severity": "Priority",
+      "saveSeverity": "Save priority",
+      "next": "Next step",
+      "notYours": "Take the report to change its status.",
+      "noMoves": "This report is closed.",
+      "noteLabel": "Note",
+      "noteFor": {
+        "INFO_REQUESTED": "Your question for the reporter",
+        "ACTION_TAKEN": "Action taken",
+        "RESOLVED": "Explanation for the reporter (optional)",
+        "UNDER_REVIEW": "Note (optional)",
+        "CLOSED": "Note (optional)"
+      },
+      "resolution": "Outcome",
+      "apply": "Save",
+      "addNote": "Add a note",
+      "noteBody": "Note",
+      "share": "Share with the reporter",
+      "saving": "Saving…",
+      "saved": "Saved.",
+      "severityLabel": "Priority of this report"
+    },
+    "status": {
+      "SUBMITTED": "New",
+      "ASSIGNED": "Taken",
+      "UNDER_REVIEW": "Under review",
+      "INFO_REQUESTED": "Waiting for reporter",
+      "ACTION_TAKEN": "Action taken",
+      "RESOLVED": "Resolved",
+      "CLOSED": "Closed"
+    },
+    "severity": {
+      "URGENT": "Urgent",
+      "HIGH": "High",
+      "NORMAL": "Normal"
+    },
+    "subjectType": {
+      "USER": "Person",
+      "LISTING": "Listing",
+      "MESSAGE": "Message",
+      "AGREEMENT": "Agreement",
+      "STAY": "Stay"
+    },
+    "role": {
+      "STUDENT": "Student",
+      "HOST": "Host",
+      "CONTACT": "Trusted contact",
+      "ADMIN": "Coordinator"
+    },
+    "transition": {
+      "UNDER_REVIEW": "Start review",
+      "INFO_REQUESTED": "Ask the reporter",
+      "ACTION_TAKEN": "Record action taken",
+      "RESOLVED": "Mark as resolved",
+      "CLOSED": "Close"
+    },
+    "reopen": "Reopen",
+    "checkIns": {
+      "title": "Check-ins",
+      "lead": "Both people are asked \"How is it going?\" 1 week and 1, 3, 6 and 12 months after move-in. Unanswered for more than {days} days counts as overdue.",
+      "views": {
+        "problems": "Problems",
+        "overdue": "Overdue",
+        "upcoming": "Coming up",
+        "answered": "Answered"
+      },
+      "empty": "No check-ins in this view.",
+      "who": {
+        "HOST": "Host",
+        "STUDENT": "Student"
+      },
+      "row": "{person} ({who}) · {listing}",
+      "due": "Asked on {date}",
+      "dueFuture": "Will be asked on {date}",
+      "answeredOn": "Answered on {date}",
+      "byContact": "answered by their contact",
+      "openReport": "Open the report",
+      "answer": {
+        "GOOD": "It is going well",
+        "OK": "It is fine",
+        "PROBLEM": "There is a problem"
+      }
+    },
+    "hosts": {
+      "title": "Add a host",
+      "lead": "During a call or a visit, open an account for the host with their consent. The host chooses their own password; you never see or type it.",
+      "form": "New host",
+      "name": "Full name",
+      "email": "Email address",
+      "emailHint": "The link to choose a password goes to this address. It can be a relative's address, but the host should use the link.",
+      "language": "Email language",
+      "area": "Neighbourhood",
+      "areaHint": "General area only, not the address.",
+      "household": "A few words about the home and daily life",
+      "method": "How was consent given?",
+      "methods": {
+        "PHONE": "By phone",
+        "VISIT": "During a visit"
+      },
+      "consentTitle": "Read this to the host",
+      "consentText": "I will open a Porchlight account for you. Your name, email, neighbourhood and what you told me about your home will be saved. You will choose your own password; I will not know it. You can close the account whenever you want. Do you agree?",
+      "consent": "I read the text and the host clearly agreed.",
+      "note": "Call note",
+      "noteHint": "For example: \"Her daughter was on the call too.\"",
+      "submit": "Open the account and send the link",
+      "submitting": "Opening the account…",
+      "created": "Account opened for {name}. The link to choose a password was sent to {email}; it is valid for 7 days.",
+      "demoLink": "Prototype: no email is sent, so the link is shown here. In real use it only goes to the host.",
+      "list": "Assisted sign-ups",
+      "empty": "No assisted sign-ups yet.",
+      "waiting": "Waiting for password",
+      "active": "Account active",
+      "onboarded": "Profile complete",
+      "recorded": "{date} · {method}",
+      "resend": "Send a new link",
+      "resent": "A new link was sent."
+    }
   }
 }
